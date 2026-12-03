@@ -120,6 +120,86 @@ class JobTranslationSummary(BaseModel):
     translation_error: str | None = None
 
 
+class JobPDFBoundingBoxComparison(BaseModel):
+    page_number: int = Field(..., ge=1)
+    element_id: str
+    original_bbox: tuple[float, float, float, float]
+    translated_bbox: tuple[float, float, float, float]
+    anchor_shift_pt: float = Field(..., ge=0)
+
+
+class JobPDFValidationSummary(BaseModel):
+    readable: bool = False
+    content_checked: bool = False
+    status: Literal["passed", "warning", "critical"] = "passed"
+    original_page_count: int = Field(default=0, ge=0)
+    page_count: int = Field(default=0, ge=0)
+    page_count_preserved: bool = False
+    original_text_elements: int = Field(default=0, ge=0)
+    output_text_blocks: int = Field(default=0, ge=0)
+    translated_text_elements_expected: int = Field(default=0, ge=0)
+    translated_text_elements_found: int = Field(default=0, ge=0)
+    translated_text_elements_missing: int = Field(default=0, ge=0)
+    bbox_elements_measured: int = Field(default=0, ge=0)
+    bbox_comparisons_truncated: bool = False
+    bbox_comparisons: list[JobPDFBoundingBoxComparison] = Field(
+        default_factory=list
+    )
+    mean_bbox_anchor_shift_pt: float | None = Field(default=None, ge=0)
+    max_bbox_anchor_shift_pt: float | None = Field(default=None, ge=0)
+    critical_values_checked: int = Field(default=0, ge=0)
+    critical_values_missing: int = Field(default=0, ge=0)
+    numeric_mismatch_pages: int = Field(default=0, ge=0)
+    font_size_reductions: int = Field(default=0, ge=0)
+    elements_expanded: int = Field(default=0, ge=0)
+    elements_truncated: int = Field(default=0, ge=0)
+    overlap_count: int = Field(default=0, ge=0)
+    text_overflow_elements: int = Field(default=0, ge=0)
+    images_before: int = Field(default=0, ge=0)
+    images_after: int = Field(default=0, ge=0)
+    drawings_before: int = Field(default=0, ge=0)
+    drawings_after: int = Field(default=0, ge=0)
+    issue_counts: dict[str, int] = Field(default_factory=dict)
+    issues: list["JobPDFValidationIssue"] = Field(default_factory=list)
+    pages: list["JobPDFPageValidationSummary"] = Field(default_factory=list)
+
+
+class JobPDFValidationIssue(BaseModel):
+    severity: Literal["critical", "warning", "informational"]
+    code: str
+    message: str
+    page_number: int | None = Field(default=None, ge=1)
+    element_id: str | None = None
+
+
+class JobPDFPageValidationSummary(BaseModel):
+    page_number: int = Field(..., ge=1)
+    original_width: float | None = Field(default=None, ge=0)
+    original_height: float | None = Field(default=None, ge=0)
+    translated_width: float | None = Field(default=None, ge=0)
+    translated_height: float | None = Field(default=None, ge=0)
+    original_rotation: int | None = None
+    translated_rotation: int | None = None
+    original_text_elements: int = Field(default=0, ge=0)
+    output_text_blocks: int = Field(default=0, ge=0)
+    translated_text_elements_expected: int = Field(default=0, ge=0)
+    translated_text_elements_found: int = Field(default=0, ge=0)
+    translated_text_elements_missing: int = Field(default=0, ge=0)
+    bbox_elements_measured: int = Field(default=0, ge=0)
+    mean_bbox_anchor_shift_pt: float | None = Field(default=None, ge=0)
+    max_bbox_anchor_shift_pt: float | None = Field(default=None, ge=0)
+    table_like_elements: int = Field(default=0, ge=0)
+    images_before: int = Field(default=0, ge=0)
+    images_after: int = Field(default=0, ge=0)
+    drawings_before: int = Field(default=0, ge=0)
+    drawings_after: int = Field(default=0, ge=0)
+    font_size_reductions: int = Field(default=0, ge=0)
+    elements_expanded: int = Field(default=0, ge=0)
+    elements_truncated: int = Field(default=0, ge=0)
+    overlap_count: int = Field(default=0, ge=0)
+    text_overflow_elements: int = Field(default=0, ge=0)
+
+
 class JobReconstructionSummary(BaseModel):
     page_count: int = Field(default=0, ge=0)
     elements_inserted: int = Field(default=0, ge=0)
@@ -136,6 +216,7 @@ class JobReconstructionSummary(BaseModel):
     drawings_before: int = Field(default=0, ge=0)
     drawings_after: int = Field(default=0, ge=0)
     elapsed_seconds: float = Field(default=0.0, ge=0)
+    validation: JobPDFValidationSummary | None = None
 
 
 class JobPageSummary(BaseModel):

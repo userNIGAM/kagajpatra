@@ -16,12 +16,15 @@ from __future__ import annotations
 
 import json
 import logging
+import math
 import os
 import re
 import shutil
 import threading
 import time
+import unicodedata
 import uuid
+from collections import Counter
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
@@ -33,6 +36,7 @@ from app.services import layout_service, reconstruction_service
 
 # Imported directly on purpose: tests replace this symbol with a fake engine.
 from app.services.translation_service import (
+    extract_critical_literals,
     get_translation_service,
     parse_direction,
 )
@@ -50,6 +54,24 @@ _JOB_ID_RE = re.compile(r"^[0-9a-f]{32}$")
 _TERMINAL_STATES = {"completed", "failed", "cancelled"}
 _ACTIVE_STATES = {"queued", "analyzing", "translating", "reconstructing"}
 _MAX_WARNINGS = 250
+_MAX_BBOX_COMPARISONS = 250
+_PDF_NUMERIC_VALUE_RE = re.compile(
+    r"(?<![\w])\d[\d,]*(?:\.\d+)?%?(?![\w])"
+)
+_DEVANAGARI_TO_ASCII = str.maketrans(
+    "\u0966\u0967\u0968\u0969\u096a\u096b\u096c\u096d\u096e\u096f",
+    "0123456789",
+)
+_PDF_DASHES = str.maketrans(
+    {
+        0x2010: "-",
+        0x2011: "-",
+        0x2012: "-",
+        0x2013: "-",
+        0x2014: "-",
+        0x2015: "-",
+    }
+)
 
 # Progress shares for the three pipeline phases (percent of total).
 _ANALYSIS_START = 2.0
@@ -200,6 +222,580 @@ def _validate_pdf_structure(content: bytes) -> None:
             raise InvalidPDFError("The PDF does not contain any pages.")
     finally:
         document.close()
+
+
+def _compact_content(text: str) -> str:
+    normalized = unicodedata.normalize("NFKC", text).casefold()
+    return "".join(
+        char
+        for char in normalized
+        if unicodedata.category(char)[0] in {"L", "M", "N"}
+    )
+
+
+def _numeric_value_counts(text: str) -> Counter[str]:
+    text = text.translate(_PDF_DASHES)
+    for values in extract_critical_literals(text).values():
+        for value in values:
+            text = text.replace(value, " ")
+    values = (
+        match.group()
+        .translate(_DEVANAGARI_TO_ASCII)
+        .replace(",", "")
+        for match in _PDF_NUMERIC_VALUE_RE.finditer(text)
+    )
+    return Counter(values)
+
+
+def _text_block_records(page: pymupdf.Page) -> list[tuple[str, pymupdf.Rect]]:
+    records: list[tuple[str, pymupdf.Rect]] = []
+    try:
+        blocks = page.get_text("dict").get("blocks", [])
+    except Exception:  # pragma: no cover - malformed text layer
+        return records
+    for block in blocks:
+        if block.get("type") != 0:
+            continue
+        lines = [
+            " ".join(
+                span.get("text", "")
+                for span in line.get("spans", [])
+                if span.get("text", "").strip()
+            )
+            for line in block.get("lines", [])
+        ]
+        text = " ".join(line for line in lines if line).strip()
+        if text:
+            records.append(
+                (text, pymupdf.Rect(block.get("bbox", (0, 0, 0, 0))))
+            )
+    return records
+
+
+def _text_span_records(page: pymupdf.Page) -> list[tuple[str, pymupdf.Rect]]:
+    records: list[tuple[str, pymupdf.Rect]] = []
+    try:
+        blocks = page.get_text("dict").get("blocks", [])
+    except Exception:  # pragma: no cover - malformed text layer
+        return records
+    for block in blocks:
+        if block.get("type") != 0:
+            continue
+        for line in block.get("lines", []):
+            for span in line.get("spans", []):
+                text = span.get("text", "").strip()
+                if text:
+                    records.append(
+                        (text, pymupdf.Rect(span.get("bbox", (0, 0, 0, 0))))
+                    )
+    return records
+
+
+def _bbox_anchor(rect: pymupdf.Rect, alignment: str) -> tuple[float, float]:
+    if alignment == "center":
+        return (rect.x0 + rect.x1) / 2.0, rect.y0
+    if alignment == "right":
+        return rect.x1, rect.y0
+    return rect.x0, rect.y0
+
+
+def _validation_status(issues: list[dict]) -> str:
+    if any(issue["severity"] == "critical" for issue in issues):
+        return "critical"
+    if any(issue["severity"] == "warning" for issue in issues):
+        return "warning"
+    return "passed"
+
+
+def _validate_reconstructed_pdf(
+    original_content: bytes,
+    translated_content: bytes,
+    layout,
+    *,
+    require_translated_text: bool,
+) -> tuple[dict, list[str]]:
+    original = None
+    try:
+        original = pymupdf.open(stream=original_content, filetype="pdf")
+        translated = pymupdf.open(stream=translated_content, filetype="pdf")
+    except Exception as exc:
+        if original is not None:
+            original.close()
+        raise reconstruction_service.ReconstructionOpenError(
+            "The generated PDF could not be reopened for content validation."
+        ) from exc
+
+    issues: list[dict] = []
+    translated_expected = 0
+    translated_found = 0
+    critical_checked = 0
+    critical_missing = 0
+    numeric_mismatch_pages = 0
+    original_text_elements = sum(len(page.elements) for page in layout.pages)
+    output_text_blocks = 0
+    bbox_shifts: list[float] = []
+    bbox_comparisons: list[dict] = []
+    page_reports: list[dict] = []
+    validate_text_content = require_translated_text or (
+        translated_content != original_content
+    )
+
+    def add_issue(
+        severity: str,
+        code: str,
+        message: str,
+        page_number: int | None = None,
+        element_id: str | None = None,
+    ) -> None:
+        if len(issues) >= _MAX_WARNINGS:
+            return
+        issues.append(
+            {
+                "severity": severity,
+                "code": code,
+                "message": message,
+                "page_number": page_number,
+                "element_id": element_id,
+            }
+        )
+
+    try:
+        if translated.needs_pass or translated.page_count <= 0:
+            raise reconstruction_service.ReconstructionOpenError(
+                "The generated PDF is encrypted or has no readable pages."
+            )
+
+        if translated.page_count != original.page_count:
+            add_issue(
+                "critical",
+                "page_count_changed",
+                "PDF validation: output page count differs from the original "
+                f"({translated.page_count} vs {original.page_count}).",
+            )
+
+        for index, layout_page in enumerate(layout.pages):
+            page_number = layout_page.page_number
+            if index >= original.page_count or index >= translated.page_count:
+                add_issue(
+                    "critical",
+                    "page_missing",
+                    f"Page {page_number}: the original or reconstructed page is missing.",
+                    page_number,
+                )
+                numeric_mismatch_pages += 1
+                page_reports.append(
+                    {
+                        "page_number": page_number,
+                        "original_text_elements": len(layout_page.elements),
+                        "table_like_elements": sum(
+                            any(
+                                "table-like" in note.casefold()
+                                for note in getattr(element, "notes", [])
+                            )
+                            for element in layout_page.elements
+                        ),
+                    }
+                )
+                continue
+
+            original_page = original.load_page(index)
+            translated_page = translated.load_page(index)
+            source_rect = original_page.mediabox
+            output_rect = translated_page.mediabox
+            if (
+                abs(source_rect.width - output_rect.width) > 0.1
+                or abs(source_rect.height - output_rect.height) > 0.1
+                or original_page.rotation != translated_page.rotation
+            ):
+                add_issue(
+                    "critical",
+                    "page_geometry_changed",
+                    f"Page {page_number}: reconstructed page dimensions or "
+                    "orientation differ from the original.",
+                    page_number,
+                )
+
+            translated_page_text = translated_page.get_text("text")
+            compact_page_text = _compact_content(translated_page_text)
+            output_blocks = _text_block_records(translated_page)
+            output_spans = _text_span_records(translated_page)
+            output_text_blocks += len(output_blocks)
+            page_expected = 0
+            page_found = 0
+            page_shifts: list[float] = []
+            for element in layout_page.elements:
+                if any(
+                    "Non-horizontal text orientation is unsupported" in note
+                    for note in getattr(element, "notes", [])
+                ):
+                    add_issue(
+                        "warning",
+                        "unsupported_orientation",
+                        f"Page {page_number}: element {element.id} was kept in "
+                        "its original orientation and was not translated.",
+                        page_number,
+                        element.id,
+                    )
+
+            if validate_text_content:
+                element_occurrences: Counter[str] = Counter()
+                for element in layout_page.elements:
+                    if element.translation_status not in {"success", "skipped"}:
+                        continue
+                    expected_text = (element.translated_text or "").strip()
+                    compact_expected = _compact_content(expected_text)
+                    if not compact_expected:
+                        continue
+                    translated_expected += 1
+                    page_expected += 1
+                    available_occurrences = compact_page_text.count(
+                        compact_expected
+                    )
+                    if element_occurrences[compact_expected] < available_occurrences:
+                        translated_found += 1
+                        page_found += 1
+                        element_occurrences[compact_expected] += 1
+                    else:
+                        add_issue(
+                            "critical",
+                            "missing_translated_text",
+                            f"Page {page_number}: translated text for element "
+                            f"{element.id} was not found in the generated PDF.",
+                            page_number,
+                            element.id,
+                        )
+                        continue
+
+                    matching_spans = [
+                        (text, bbox)
+                        for text, bbox in output_spans
+                        if compact_expected in _compact_content(text)
+                    ]
+                    if matching_spans:
+                        source_bbox_value = getattr(element, "bbox", None)
+                        if source_bbox_value is not None:
+                            source_bbox = pymupdf.Rect(source_bbox_value)
+                            alignment = getattr(element, "alignment", "left")
+                            source_anchor = _bbox_anchor(source_bbox, alignment)
+                            output_bbox = min(
+                                (bbox for _text, bbox in matching_spans),
+                                key=lambda bbox: math.hypot(
+                                    _bbox_anchor(bbox, alignment)[0]
+                                    - source_anchor[0],
+                                    _bbox_anchor(bbox, alignment)[1]
+                                    - source_anchor[1],
+                                ),
+                            )
+                            output_anchor = _bbox_anchor(output_bbox, alignment)
+                            shift = math.hypot(
+                                source_anchor[0] - output_anchor[0],
+                                source_anchor[1] - output_anchor[1],
+                            )
+                            bbox_shifts.append(shift)
+                            page_shifts.append(shift)
+                            if len(bbox_comparisons) < _MAX_BBOX_COMPARISONS:
+                                bbox_comparisons.append(
+                                    {
+                                        "page_number": page_number,
+                                        "element_id": element.id,
+                                        "original_bbox": tuple(
+                                            round(value, 2)
+                                            for value in source_bbox
+                                        ),
+                                        "translated_bbox": tuple(
+                                            round(value, 2)
+                                            for value in output_bbox
+                                        ),
+                                        "anchor_shift_pt": round(shift, 2),
+                                    }
+                                )
+
+                source_text = "\n".join(
+                    element.content for element in layout_page.elements
+                )
+                normalized_output = unicodedata.normalize(
+                    "NFKC", translated_page_text
+                ).translate(_PDF_DASHES)
+                for element in layout_page.elements:
+                    for kind, values in extract_critical_literals(
+                        element.content
+                    ).items():
+                        for value in values:
+                            critical_checked += 1
+                            if (
+                                unicodedata.normalize("NFKC", value).translate(
+                                    _PDF_DASHES
+                                )
+                                not in normalized_output
+                            ):
+                                critical_missing += 1
+                                add_issue(
+                                    "critical",
+                                    "critical_value_missing",
+                                    f"Page {page_number}: element {element.id} "
+                                    f"is missing its original {kind[:-1]} "
+                                    f"{value!r} in the generated PDF.",
+                                    page_number,
+                                    element.id,
+                                )
+
+                original_numeric = _numeric_value_counts(source_text)
+                translated_numeric = _numeric_value_counts(translated_page_text)
+                missing_numeric = original_numeric - translated_numeric
+                extra_numeric = translated_numeric - original_numeric
+                if missing_numeric or extra_numeric:
+                    numeric_mismatch_pages += 1
+                    details = []
+                    if missing_numeric:
+                        details.append(
+                            "missing "
+                            + ", ".join(sorted(missing_numeric.elements()))
+                        )
+                    if extra_numeric:
+                        details.append(
+                            "unexpected "
+                            + ", ".join(sorted(extra_numeric.elements()))
+                        )
+                    add_issue(
+                        "critical",
+                        "numeric_values_changed",
+                        f"Page {page_number}: numeric values differ after PDF "
+                        f"reconstruction ({'; '.join(details)}).",
+                        page_number,
+                    )
+
+            images_before = len(original_page.get_image_info())
+            images_after = len(translated_page.get_image_info())
+            drawings_before = len(original_page.get_drawings())
+            drawings_after = len(translated_page.get_drawings())
+            if images_after < images_before:
+                add_issue(
+                    "warning",
+                    "images_missing",
+                    f"Page {page_number}: {images_before - images_after} "
+                    "original image(s) are missing from the reconstructed PDF.",
+                    page_number,
+                )
+            if drawings_after < drawings_before:
+                add_issue(
+                    "warning",
+                    "vector_drawings_missing",
+                    f"Page {page_number}: vector drawing count changed from "
+                    f"{drawings_before} to {drawings_after}.",
+                    page_number,
+                )
+
+            page_reports.append(
+                {
+                    "page_number": page_number,
+                    "original_width": round(float(source_rect.width), 2),
+                    "original_height": round(float(source_rect.height), 2),
+                    "translated_width": round(float(output_rect.width), 2),
+                    "translated_height": round(float(output_rect.height), 2),
+                    "original_rotation": int(original_page.rotation),
+                    "translated_rotation": int(translated_page.rotation),
+                    "original_text_elements": len(layout_page.elements),
+                    "output_text_blocks": len(output_blocks),
+                    "translated_text_elements_expected": page_expected,
+                    "translated_text_elements_found": page_found,
+                    "translated_text_elements_missing": page_expected - page_found,
+                    "bbox_elements_measured": len(page_shifts),
+                    "mean_bbox_anchor_shift_pt": (
+                        round(sum(page_shifts) / len(page_shifts), 2)
+                        if page_shifts
+                        else None
+                    ),
+                    "max_bbox_anchor_shift_pt": (
+                        round(max(page_shifts), 2) if page_shifts else None
+                    ),
+                    "table_like_elements": sum(
+                        any(
+                            "table-like" in note.casefold()
+                            for note in getattr(element, "notes", [])
+                        )
+                        for element in layout_page.elements
+                    ),
+                    "images_before": images_before,
+                    "images_after": images_after,
+                    "drawings_before": drawings_before,
+                    "drawings_after": drawings_after,
+                    "text_overflow_elements": 0,
+                }
+            )
+
+        if require_translated_text and (
+            translated_expected == 0 or translated_found == 0
+        ):
+            add_issue(
+                "critical",
+                "no_translated_text",
+                "PDF validation found no translated text in the generated file.",
+            )
+
+        validation = {
+            "readable": True,
+            "status": _validation_status(issues),
+            "original_page_count": original.page_count,
+            "page_count": translated.page_count,
+            "page_count_preserved": translated.page_count == original.page_count,
+            "original_text_elements": original_text_elements,
+            "output_text_blocks": output_text_blocks,
+            "translated_text_elements_expected": translated_expected,
+            "translated_text_elements_found": translated_found,
+            "translated_text_elements_missing": translated_expected
+            - translated_found,
+            "bbox_elements_measured": len(bbox_shifts),
+            "bbox_comparisons_truncated": (
+                len(bbox_shifts) > _MAX_BBOX_COMPARISONS
+            ),
+            "bbox_comparisons": bbox_comparisons,
+            "mean_bbox_anchor_shift_pt": (
+                round(sum(bbox_shifts) / len(bbox_shifts), 2)
+                if bbox_shifts
+                else None
+            ),
+            "max_bbox_anchor_shift_pt": (
+                round(max(bbox_shifts), 2) if bbox_shifts else None
+            ),
+            "critical_values_checked": critical_checked,
+            "critical_values_missing": critical_missing,
+            "numeric_mismatch_pages": numeric_mismatch_pages,
+            "content_checked": validate_text_content,
+            "images_before": sum(page.get("images_before", 0) for page in page_reports),
+            "images_after": sum(page.get("images_after", 0) for page in page_reports),
+            "drawings_before": sum(
+                page.get("drawings_before", 0) for page in page_reports
+            ),
+            "drawings_after": sum(
+                page.get("drawings_after", 0) for page in page_reports
+            ),
+            "issue_counts": {
+                severity: sum(
+                    issue["severity"] == severity for issue in issues
+                )
+                for severity in ("critical", "warning", "informational")
+            },
+            "issues": issues,
+            "pages": page_reports,
+        }
+        return validation, _dedupe(
+            [
+                issue["message"]
+                for issue in issues
+                if issue["severity"] != "informational"
+            ]
+        )
+    finally:
+        original.close()
+        translated.close()
+
+
+def _merge_reconstruction_metrics(validation: dict, result) -> None:
+    metadata = result.metadata
+    metric_names = {
+        "font_size_reductions": "elements_font_reduced",
+        "elements_expanded": "elements_expanded",
+        "elements_truncated": "elements_truncated",
+        "overlap_count": "overlaps",
+        "images_before": "images_before",
+        "images_after": "images_after",
+        "drawings_before": "drawings_before",
+        "drawings_after": "drawings_after",
+    }
+    for output_name, source_name in metric_names.items():
+        validation[output_name] = int(metadata.get(source_name, 0) or 0)
+
+    validation_pages = {
+        page["page_number"]: page for page in validation.get("pages", [])
+    }
+    for reconstruction_page in result.pages:
+        page_report = validation_pages.get(reconstruction_page.page_number)
+        if page_report is not None:
+            page_report.update(
+                {
+                    "font_size_reductions": reconstruction_page.elements_font_reduced,
+                    "elements_expanded": reconstruction_page.elements_expanded,
+                    "elements_truncated": reconstruction_page.elements_truncated,
+                    "overlap_count": reconstruction_page.overlaps,
+                }
+            )
+
+    severity_by_code = {
+        "unresolved": "critical",
+        "clipping": "critical",
+        "missing-glyph": "critical",
+        "overlap": "warning",
+        "visual-overlap": "warning",
+        "significant-shrink": "warning",
+        "minor-shrink": "informational",
+        "layout-expanded": "informational",
+        "spacing-adjusted": "informational",
+    }
+    for warning in result.warnings:
+        match = re.search(r"\[(?P<code>[a-z-]+)\]", warning)
+        if not match:
+            continue
+        code = match.group("code")
+        severity = severity_by_code.get(code)
+        if severity is None or len(validation["issues"]) >= _MAX_WARNINGS:
+            continue
+        page_match = re.search(r"\bPage\s+(\d+)\b", warning)
+        element_match = re.search(r"\bElement\s+([^:]+):", warning)
+        validation["issues"].append(
+            {
+                "severity": severity,
+                "code": code.replace("-", "_"),
+                "message": warning,
+                "page_number": int(page_match.group(1)) if page_match else None,
+                "element_id": element_match.group(1) if element_match else None,
+            }
+        )
+
+    overflow_by_page: Counter[int] = Counter(
+        issue["page_number"]
+        for issue in validation["issues"]
+        if issue["code"] == "clipping" and issue["page_number"] is not None
+    )
+    validation["text_overflow_elements"] = sum(
+        issue["code"] == "clipping" for issue in validation["issues"]
+    )
+    for page_number, page_report in validation_pages.items():
+        page_report["text_overflow_elements"] = overflow_by_page[page_number]
+
+    validation["issue_counts"] = {
+        severity: sum(
+            issue["severity"] == severity for issue in validation["issues"]
+        )
+        for severity in ("critical", "warning", "informational")
+    }
+    validation["status"] = _validation_status(validation["issues"])
+
+
+def _reconstruction_summary(result, validation: dict) -> dict:
+    return {
+        "page_count": result.page_count,
+        "elements_inserted": result.elements_inserted,
+        "elements_skipped": result.elements_skipped,
+        "elements_expanded": int(result.metadata.get("elements_expanded", 0)),
+        "elements_font_reduced": int(
+            result.metadata.get("elements_font_reduced", 0)
+        ),
+        "elements_spacing_adjusted": int(
+            result.metadata.get("elements_spacing_adjusted", 0)
+        ),
+        "elements_shifted": int(result.metadata.get("elements_shifted", 0)),
+        "elements_truncated": int(
+            result.metadata.get("elements_truncated", 0)
+        ),
+        "overlaps": int(result.metadata.get("overlaps", 0)),
+        "output_size": result.output_size,
+        "images_before": int(result.metadata.get("images_before", 0)),
+        "images_after": int(result.metadata.get("images_after", 0)),
+        "drawings_before": int(result.metadata.get("drawings_before", 0)),
+        "drawings_after": int(result.metadata.get("drawings_after", 0)),
+        "elapsed_seconds": round(result.elapsed_seconds, 3),
+        "validation": validation,
+    }
 
 
 
@@ -524,6 +1120,29 @@ class JobManager:
                     message="No elements required translation; writing output PDF…",
                     progress=_TRANSLATION_END,
                 )
+                validation, validation_warnings = _validate_reconstructed_pdf(
+                    original,
+                    original,
+                    layout,
+                    require_translated_text=False,
+                )
+                if validation["status"] == "critical":
+                    with job.lock:
+                        job.reconstruction = {
+                            "page_count": layout.total_pages,
+                            "elements_inserted": 0,
+                            "elements_skipped": total_elements,
+                            "output_size": len(original),
+                            "validation": validation,
+                        }
+                        job.warnings = _dedupe(
+                            [*job.warnings, *validation_warnings]
+                        )
+                    self._fail(
+                        job,
+                        "Critical PDF validation errors prevented download.",
+                    )
+                    return
                 try:
                     _write_atomic(self._translated_path(job.id), original)
                 except OSError as exc:
@@ -535,6 +1154,7 @@ class JobManager:
                             *job.warnings,
                             "No text elements required translation; the output "
                             "PDF is an unchanged copy of the original.",
+                            *validation_warnings,
                         ]
                     )
                     job.reconstruction = {
@@ -561,6 +1181,7 @@ class JobManager:
                             page.drawing_count for page in layout.pages
                         ),
                         "elapsed_seconds": 0.0,
+                        "validation": validation,
                     }
                     job.download_available = True
                     job.status = "completed"
@@ -601,43 +1222,36 @@ class JobManager:
                 settings=_settings,
                 progress=reconstruct_progress,
             )
+            validation, validation_warnings = _validate_reconstructed_pdf(
+                original,
+                result.content,
+                layout,
+                require_translated_text=True,
+            )
+            _merge_reconstruction_metrics(validation, result)
+            if validation["status"] == "critical":
+                with job.lock:
+                    job.reconstruction = _reconstruction_summary(
+                        result, validation
+                    )
+                    job.warnings = _dedupe(
+                        [*job.warnings, *result.warnings, *validation_warnings]
+                    )
+                    job.pages = _page_summaries(layout)
+                self._fail(
+                    job,
+                    "Critical PDF validation errors prevented download.",
+                )
+                return
             _write_atomic(self._translated_path(job.id), result.content)
 
             with job.lock:
-                job.reconstruction = {
-                    "page_count": result.page_count,
-                    "elements_inserted": result.elements_inserted,
-                    "elements_skipped": result.elements_skipped,
-                    "elements_expanded": int(
-                        result.metadata.get("elements_expanded", 0)
-                    ),
-                    "elements_font_reduced": int(
-                        result.metadata.get("elements_font_reduced", 0)
-                    ),
-                    "elements_spacing_adjusted": int(
-                        result.metadata.get("elements_spacing_adjusted", 0)
-                    ),
-                    "elements_shifted": int(
-                        result.metadata.get("elements_shifted", 0)
-                    ),
-                    "elements_truncated": int(
-                        result.metadata.get("elements_truncated", 0)
-                    ),
-                    "overlaps": int(result.metadata.get("overlaps", 0)),
-                    "output_size": result.output_size,
-                    "images_before": int(
-                        result.metadata.get("images_before", 0)
-                    ),
-                    "images_after": int(result.metadata.get("images_after", 0)),
-                    "drawings_before": int(
-                        result.metadata.get("drawings_before", 0)
-                    ),
-                    "drawings_after": int(
-                        result.metadata.get("drawings_after", 0)
-                    ),
-                    "elapsed_seconds": round(result.elapsed_seconds, 3),
-                }
-                job.warnings = _dedupe([*job.warnings, *result.warnings])
+                job.reconstruction = _reconstruction_summary(
+                    result, validation
+                )
+                job.warnings = _dedupe(
+                    [*job.warnings, *result.warnings, *validation_warnings]
+                )
                 job.download_available = True
                 job.pages = _page_summaries(layout)
                 reconstruction_warnings = {
@@ -783,7 +1397,7 @@ class JobManager:
 def _translated_filename(filename: str) -> str:
     stem = filename[:-4] if filename.lower().endswith(".pdf") else filename
     stem = stem or "document"
-    return f"{stem}_translated.pdf"
+    return f"{stem}-translated.pdf"
 
 
 def _analysis_summary(layout) -> dict:

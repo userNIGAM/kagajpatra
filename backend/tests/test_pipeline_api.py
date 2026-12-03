@@ -5,6 +5,7 @@ from __future__ import annotations
 import io
 import time
 from dataclasses import replace
+from types import SimpleNamespace
 
 import pymupdf
 import pytest
@@ -143,7 +144,16 @@ def test_analyze_rejects_invalid_direction(client, multipage_pdf_bytes):
 def test_job_digital_translation_download_and_layout(
     client, fake_job_environment, monkeypatch
 ):
-    manager, _ = fake_job_environment
+    manager, service = fake_job_environment
+    monkeypatch.setattr(
+        service.engine,
+        "translate",
+        lambda text, _direction: (
+            "नेपाली अनुवाद 1,250,000"
+            if "1,250,000" in text
+            else "नेपाली अनुवाद"
+        ),
+    )
     content = make_visual_pdf()
 
     response = client.post(
@@ -169,6 +179,15 @@ def test_job_digital_translation_download_and_layout(
     assert "elements_shifted" in status["reconstruction"]
     assert "elements_truncated" in status["reconstruction"]
     assert "overlaps" in status["reconstruction"]
+    assert "validation" in status["reconstruction"], status["reconstruction"]
+    assert status["reconstruction"]["validation"]["readable"] is True
+    assert (
+        status["reconstruction"]["validation"][
+            "translated_text_elements_found"
+        ]
+        >= 3
+    )
+    assert status["reconstruction"]["validation"]["status"] == "passed"
     assert status["original_text"] and status["translated_text"]
     assert status["download_available"] is True
     assert status["layout_available"] is True
@@ -177,28 +196,30 @@ def test_job_digital_translation_download_and_layout(
     assert download.status_code == 200
     assert download.headers["content-type"].startswith("application/pdf")
     assert "attachment" in download.headers["content-disposition"]
-    assert "report_translated.pdf" in download.headers["content-disposition"]
+    assert "report-translated.pdf" in download.headers["content-disposition"]
 
     output = pymupdf.open(stream=download.content, filetype="pdf")
     try:
         assert output.page_count == 1
         assert len(output[0].get_image_info()) == 1
         assert len(output[0].get_drawings()) >= 1
-        text = output[0].get_text("text")
-        assert "Monthly" in text and "Report" in text
+        text = " ".join(output[0].get_text("text").split())
+        assert "नेपाली अनुवाद" in text
+        assert "Monthly Financial Report" not in text
+        assert "Revenue was 1,250,000 NPR." not in text
     finally:
         output.close()
 
     restarted_manager = job_service.JobManager(settings=manager.settings)
     persisted_pdf, persisted_filename = restarted_manager.get_pdf_bytes(job_id)
     assert persisted_pdf == download.content
-    assert persisted_filename == "report_translated.pdf"
+    assert persisted_filename == "report-translated.pdf"
     monkeypatch.setattr(
         job_service, "get_job_manager", lambda: restarted_manager
     )
     persisted_download = client.get(status["download_url"])
     assert persisted_download.status_code == 200
-    assert "report_translated.pdf" in persisted_download.headers["content-disposition"]
+    assert "report-translated.pdf" in persisted_download.headers["content-disposition"]
 
     layout = client.get(status["layout_url"])
     assert layout.status_code == 200
@@ -230,6 +251,169 @@ def test_job_digital_translation_download_and_layout(
 
     metadata_exists = any((manager._base_dir / job_id).glob("metadata.json"))
     assert metadata_exists
+
+
+def test_pdf_validation_warns_when_critical_source_content_is_missing():
+    original = pymupdf.open()
+    original_page = original.new_page(width=400, height=500)
+    original_page.insert_text(
+        (40, 60), "Document ID: CDP-2026-014", fontsize=12
+    )
+    original_page.insert_text(
+        (40, 90), "Telephone: +977-01-5550123", fontsize=12
+    )
+    original_page.insert_text(
+        (40, 120), "Budget 1,000,000 NPR and 10%.", fontsize=12
+    )
+    original_bytes = original.tobytes()
+    original.close()
+
+    translated = pymupdf.open()
+    translated.new_page(width=400, height=500).insert_text(
+        (40, 60), "Translated content", fontsize=12
+    )
+    translated_bytes = translated.tobytes()
+    translated.close()
+
+    layout = SimpleNamespace(
+        pages=[
+            SimpleNamespace(
+                page_number=1,
+                elements=[
+                    SimpleNamespace(
+                        id="p1-e1",
+                        content=(
+                            "Document ID: CDP-2026-014; "
+                            "Telephone: +977-01-5550123; "
+                            "Budget 1,000,000 NPR and 10%."
+                        ),
+                        translated_text="Translated content",
+                        translation_status="success",
+                        bbox=(35, 40, 260, 70),
+                    )
+                ],
+            )
+        ]
+    )
+
+    validation, warnings = job_service._validate_reconstructed_pdf(
+        original_bytes,
+        translated_bytes,
+        layout,
+        require_translated_text=True,
+    )
+
+    assert validation["readable"] is True
+    assert validation["status"] == "critical"
+    assert validation["translated_text_elements_found"] == 1
+    assert validation["bbox_elements_measured"] == 1
+    assert validation["bbox_comparisons"][0]["element_id"] == "p1-e1"
+    assert validation["bbox_comparisons"][0]["original_bbox"] == (
+        35.0,
+        40.0,
+        260.0,
+        70.0,
+    )
+    assert validation["critical_values_missing"] >= 2
+    assert validation["numeric_mismatch_pages"] == 1
+    assert any("phone" in warning for warning in warnings)
+    assert any("numeric values differ" in warning for warning in warnings)
+
+    empty_output = pymupdf.open()
+    empty_output.new_page(width=400, height=500)
+    empty_output_bytes = empty_output.tobytes()
+    empty_output.close()
+    empty_validation, empty_warnings = job_service._validate_reconstructed_pdf(
+        original_bytes,
+        empty_output_bytes,
+        layout,
+        require_translated_text=True,
+    )
+    assert empty_validation["status"] == "critical"
+    assert empty_validation["translated_text_elements_missing"] == 1
+    assert any("no translated text" in warning for warning in empty_warnings)
+
+    with pytest.raises(
+        job_service.reconstruction_service.ReconstructionOpenError,
+        match="could not be reopened",
+    ):
+        job_service._validate_reconstructed_pdf(
+            original_bytes,
+            b"not a PDF",
+            layout,
+            require_translated_text=True,
+        )
+
+
+def test_reconstruction_warnings_are_counted_and_classified_by_page():
+    validation = {
+        "issues": [],
+        "pages": [{"page_number": 1, "text_overflow_elements": 0}],
+    }
+    result = SimpleNamespace(
+        metadata={
+            "elements_font_reduced": 1,
+            "elements_expanded": 1,
+            "elements_truncated": 1,
+            "overlaps": 1,
+        },
+        pages=[
+            SimpleNamespace(
+                page_number=1,
+                elements_font_reduced=1,
+                elements_expanded=1,
+                elements_truncated=1,
+                overlaps=1,
+            )
+        ],
+        warnings=[
+            "Page 1, Element p1-e1: [clipping] text reaches the page edge.",
+            "Page 1, Element p1-e1: [significant-shrink] font reduced.",
+            "Page 1, Element p1-e2: [overlap] text boxes overlap.",
+        ],
+    )
+
+    job_service._merge_reconstruction_metrics(validation, result)
+
+    assert validation["text_overflow_elements"] == 1
+    assert validation["pages"][0]["text_overflow_elements"] == 1
+    assert validation["pages"][0]["font_size_reductions"] == 1
+    assert validation["pages"][0]["elements_expanded"] == 1
+    assert validation["pages"][0]["elements_truncated"] == 1
+    assert validation["pages"][0]["overlap_count"] == 1
+    assert validation["issue_counts"] == {
+        "critical": 1,
+        "warning": 2,
+        "informational": 0,
+    }
+    assert validation["status"] == "critical"
+
+
+def test_job_critical_validation_errors_prevent_pdf_download(
+    client, fake_job_environment, monkeypatch
+):
+    _manager, service = fake_job_environment
+    monkeypatch.setattr(
+        service.engine,
+        "translate",
+        lambda _text, _direction: "नेपाली अनुवाद",
+    )
+
+    response = client.post(
+        "/api/pdf/jobs",
+        files=upload(make_visual_pdf(), "missing-number.pdf"),
+        data={"direction": "en_to_ne"},
+    )
+    assert response.status_code == 202, response.text
+    status = wait_for_job(client, response.json()["job_id"])
+
+    assert status["status"] == "failed"
+    assert status["download_available"] is False
+    assert status["reconstruction"]["validation"]["status"] == "critical"
+    assert (
+        status["reconstruction"]["validation"]["numeric_mismatch_pages"] == 1
+    )
+    assert any("numeric values differ" in warning for warning in status["warnings"])
 
 
 def test_job_scanned_page_uses_ocr_and_preserves_image(

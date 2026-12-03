@@ -31,7 +31,48 @@ required.
 - OCR is raster-based: scanned text pixels are covered with sampled background color before inserting translated text. This preserves the rest of the page image but is not perfect inpainting.
 - NLLB-200 distilled 600M is **CC-BY-NC-4.0** (non-commercial). Review license before commercial use.
 - Translation can expand text. The reconstructor keeps the original font size first, wraps the text, expands the box horizontally/vertically into free space, tightens line spacing, then applies small font reductions; truncation is the explicit last resort.
+- Non-horizontal text is retained in its original orientation and reported as untranslated; the current text reconstruction path only replaces horizontal text.
+- Table preservation is structural/visual rather than semantic: vector rules and fills are retained, but cell relationships and nested tables are not reconstructed as editable tables.
 - No permanent user accounts/database. Job artifacts are temporary and cleaned by TTL.
+
+## Layout validation and regression tests
+
+Every reconstructed job includes a structured PDF validation report in its job
+status and layout JSON. It records page count and geometry, text element/block
+counts, critical number/contact checks, translated-text presence, image/vector
+counts, and text bounding-box comparisons. Bounding-box detail is capped at 250
+matched elements for response size; per-page average and maximum alignment-anchor
+shifts are still reported, so longer wrapped text does not falsely count its
+increased width as a position shift.
+
+Reconstruction adjustments are also counted: font reductions, expanded boxes,
+truncation, detected overlaps, and possible clipping. Issues are classified as
+critical, warning, or informational. Critical text, numeric/contact, page
+geometry, readability, glyph, clipping, or unresolved reconstruction failures
+prevent a job from becoming downloadable. Warnings such as missing graphics or
+overlaps remain visible in the result panel and exported layout.
+
+The deterministic synthetic regression suite covers simple styled text, vector
+tables (including a nested-grid fixture), four-page mixed geometry and a rotated
+page, scanned-page reconstruction with mocked OCR, mixed text/images/contacts,
+and two-column/rotated-watermark formatting. It tests the existing translation
+to layout wiring with a fixture translator; it does not assert NLLB translation
+quality. The API suite additionally exercises actual Tesseract English and
+Nepali OCR when those language packs are installed (otherwise those tests skip).
+
+Run backend tests from `backend`:
+
+```powershell
+.\venv\Scripts\python.exe -m pytest -q -rs
+```
+
+The NLLB model remains lazy-loaded and shared as a singleton, translation text
+is chunked to model token limits, and OCR runs one page at a time. PDF parsing
+and reconstruction still operate on the whole uploaded document in memory;
+uploads are capped at 25 MB, but no large-document memory benchmark has been
+performed. Visual/layout checks are best-effort heuristics: image/vector counts
+and table-like region detection do not establish semantic equality, and
+font-specific visual differences need human review.
 
 ## Architecture
 

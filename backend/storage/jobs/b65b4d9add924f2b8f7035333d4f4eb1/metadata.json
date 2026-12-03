@@ -1,0 +1,1139 @@
+{
+  "job_id": "b65b4d9add924f2b8f7035333d4f4eb1",
+  "filename": "translation_engine_layout_test.pdf",
+  "direction": "en_to_ne",
+  "status": "completed",
+  "stage": "completed",
+  "message": "Translation and reconstruction completed.",
+  "progress": 100.0,
+  "pages_processed": 1,
+  "total_pages": 1,
+  "created_at": "2026-12-03T09:21:11.780498+00:00",
+  "updated_at": "2026-12-03T09:26:51.678358+00:00",
+  "elapsed_seconds": 339.898,
+  "error": null,
+  "warnings": [
+    "Page 1: Element p1-e3: [layout-expanded] Text box expanded from (116.6, 47.2, 478.7, 73.4) to (179.7, 47.2, 415.2, 72.4) (adjusted) at 19.0 pt (original 19.0 pt). Reason: the translated text needed more space than the original box. Overlap status: none detected.",
+    "Page 1: Element p1-e4: [layout-expanded] Text box expanded from (175.3, 74.8, 419.9, 87.2) to (189.3, 74.8, 405.8, 86.8) (adjusted) at 9.0 pt (original 9.0 pt). Reason: the translated text needed more space than the original box. Overlap status: none detected.",
+    "Page 1: Element p1-e7: [layout-expanded] Text box expanded from (384.0, 108.2, 449.4, 118.5) to (384.0, 108.2, 464.4, 118.1) (widened by 15.0 pt) at 7.5 pt (original 7.5 pt). Reason: the translated text needed more space than the original box. Overlap status: none detected.",
+    "Page 1: Element p1-e8: [layout-expanded] Text box expanded from (60.9, 128.2, 192.2, 138.5) to (60.9, 128.2, 197.1, 138.1) (widened by 5.0 pt) at 7.5 pt (original 7.5 pt). Reason: the translated text needed more space than the original box. Overlap status: none detected.",
+    "Page 1: Element p1-e15: [layout-expanded] Text box expanded from (57.0, 265.1, 436.2, 277.0) to (57.0, 265.1, 466.1, 276.5) (widened by 29.9 pt) at 8.6 pt (original 8.6 pt). Reason: the translated text needed more space than the original box. Overlap status: none detected.",
+    "Page 1: Element p1-e23: [layout-expanded] Text box expanded from (181.7, 346.1, 220.3, 356.7) to (181.7, 346.1, 224.4, 356.4) (widened by 4.2 pt) at 7.7 pt (original 7.7 pt). Reason: the translated text needed more space than the original box. Overlap status: none detected.",
+    "Page 1: Element p1-e29: [layout-expanded] Text box expanded from (374.5, 366.1, 458.8, 376.7) to (374.5, 366.1, 499.1, 376.4) (widened by 40.2 pt) at 7.7 pt (original 7.7 pt). Reason: the translated text needed more space than the original box. Overlap status: none detected.",
+    "Page 1: Element p1-e31: [layout-expanded] Text box expanded from (181.7, 386.1, 225.4, 396.7) to (181.7, 386.1, 234.6, 396.4) (widened by 9.2 pt) at 7.7 pt (original 7.7 pt). Reason: the translated text needed more space than the original box. Overlap status: none detected.",
+    "Page 1: Element p1-e33: [layout-expanded] Text box expanded from (374.5, 386.1, 441.7, 396.7) to (374.5, 386.1, 461.9, 396.4) (widened by 20.2 pt) at 7.7 pt (original 7.7 pt). Reason: the translated text needed more space than the original box. Overlap status: none detected."
+  ],
+  "analysis": {
+    "total_pages": 1,
+    "text_elements": 56,
+    "digital_pages": 1,
+    "scanned_pages": 0,
+    "mixed_pages": 0,
+    "empty_pages": 0,
+    "ocr_pages": 0,
+    "mean_ocr_confidence": null,
+    "source_language": "eng",
+    "target_language": "npi",
+    "warnings": []
+  },
+  "translation": {
+    "status": "success",
+    "total": 56,
+    "translated": 56,
+    "skipped": 0,
+    "failed": 0,
+    "empty": 0,
+    "model": "facebook/nllb-200-distilled-600M",
+    "provider": "nllb",
+    "elapsed_seconds": 339.048,
+    "translation_error": null
+  },
+  "reconstruction": {
+    "page_count": 1,
+    "elements_inserted": 46,
+    "elements_skipped": 0,
+    "elements_expanded": 9,
+    "elements_font_reduced": 0,
+    "elements_spacing_adjusted": 0,
+    "elements_shifted": 0,
+    "elements_truncated": 0,
+    "overlaps": 0,
+    "output_size": 109622,
+    "images_before": 0,
+    "images_after": 0,
+    "drawings_before": 43,
+    "drawings_after": 43,
+    "elapsed_seconds": 0.611,
+    "validation": {
+      "readable": true,
+      "status": "passed",
+      "original_page_count": 1,
+      "page_count": 1,
+      "page_count_preserved": true,
+      "original_text_elements": 56,
+      "output_text_blocks": 32,
+      "translated_text_elements_expected": 56,
+      "translated_text_elements_found": 56,
+      "translated_text_elements_missing": 0,
+      "bbox_elements_measured": 53,
+      "bbox_comparisons_truncated": false,
+      "bbox_comparisons": [
+        {
+          "page_number": 1,
+          "element_id": "p1-e1",
+          "original_bbox": [
+            51.02,
+            814.52,
+            222.94,
+            824.14
+          ],
+          "translated_bbox": [
+            51.02,
+            814.52,
+            147.44,
+            823.83
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e2",
+          "original_bbox": [
+            522.07,
+            814.52,
+            544.25,
+            824.14
+          ],
+          "translated_bbox": [
+            522.07,
+            814.52,
+            540.41,
+            823.83
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e3",
+          "original_bbox": [
+            116.6,
+            47.19,
+            478.68,
+            73.35
+          ],
+          "translated_bbox": [
+            179.75,
+            47.19,
+            415.23,
+            72.44
+          ],
+          "anchor_shift_pt": 0.15
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e4",
+          "original_bbox": [
+            175.34,
+            74.84,
+            419.93,
+            87.21
+          ],
+          "translated_bbox": [
+            189.26,
+            74.85,
+            405.76,
+            86.81
+          ],
+          "anchor_shift_pt": 0.13
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e5",
+          "original_bbox": [
+            60.86,
+            108.16,
+            161.71,
+            118.52
+          ],
+          "translated_bbox": [
+            60.86,
+            108.16,
+            141.41,
+            118.13
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e6",
+          "original_bbox": [
+            222.43,
+            108.16,
+            323.31,
+            118.52
+          ],
+          "translated_bbox": [
+            222.43,
+            108.16,
+            316.87,
+            118.13
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e7",
+          "original_bbox": [
+            384.01,
+            108.16,
+            449.43,
+            118.52
+          ],
+          "translated_bbox": [
+            384.01,
+            108.16,
+            464.42,
+            118.13
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e8",
+          "original_bbox": [
+            60.86,
+            128.16,
+            192.15,
+            138.52
+          ],
+          "translated_bbox": [
+            60.86,
+            128.16,
+            197.11,
+            138.13
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e9",
+          "original_bbox": [
+            222.43,
+            128.16,
+            332.05,
+            138.52
+          ],
+          "translated_bbox": [
+            222.43,
+            128.16,
+            296.66,
+            138.13
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e10",
+          "original_bbox": [
+            384.01,
+            128.16,
+            426.53,
+            138.52
+          ],
+          "translated_bbox": [
+            384.01,
+            128.16,
+            425.54,
+            138.13
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e11",
+          "original_bbox": [
+            57.02,
+            149.88,
+            184.42,
+            166.4
+          ],
+          "translated_bbox": [
+            57.02,
+            149.88,
+            159.84,
+            165.83
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e13",
+          "original_bbox": [
+            57.02,
+            225.88,
+            237.77,
+            242.4
+          ],
+          "translated_bbox": [
+            57.02,
+            225.88,
+            214.1,
+            241.83
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e14",
+          "original_bbox": [
+            57.02,
+            247.07,
+            422.82,
+            258.96
+          ],
+          "translated_bbox": [
+            57.02,
+            247.08,
+            400.52,
+            258.5
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e15",
+          "original_bbox": [
+            57.02,
+            265.07,
+            436.18,
+            276.96
+          ],
+          "translated_bbox": [
+            57.02,
+            265.08,
+            466.07,
+            276.5
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e16",
+          "original_bbox": [
+            57.02,
+            283.07,
+            447.19,
+            294.96
+          ],
+          "translated_bbox": [
+            57.02,
+            283.08,
+            413.44,
+            294.5
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e17",
+          "original_bbox": [
+            57.02,
+            301.88,
+            215.74,
+            318.4
+          ],
+          "translated_bbox": [
+            57.02,
+            301.88,
+            191.69,
+            317.83
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e18",
+          "original_bbox": [
+            59.86,
+            326.16,
+            88.75,
+            337.18
+          ],
+          "translated_bbox": [
+            59.86,
+            326.16,
+            88.68,
+            336.79
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e19",
+          "original_bbox": [
+            181.75,
+            326.16,
+            247.09,
+            337.18
+          ],
+          "translated_bbox": [
+            181.75,
+            326.16,
+            235.57,
+            336.79
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e20",
+          "original_bbox": [
+            292.3,
+            326.16,
+            324.76,
+            337.18
+          ],
+          "translated_bbox": [
+            292.3,
+            326.16,
+            324.12,
+            336.79
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e21",
+          "original_bbox": [
+            374.5,
+            326.16,
+            438.51,
+            337.18
+          ],
+          "translated_bbox": [
+            374.5,
+            326.16,
+            437.87,
+            336.79
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e22",
+          "original_bbox": [
+            59.86,
+            346.14,
+            142.02,
+            356.72
+          ],
+          "translated_bbox": [
+            59.86,
+            346.14,
+            120.24,
+            356.38
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e23",
+          "original_bbox": [
+            181.75,
+            346.14,
+            220.26,
+            356.72
+          ],
+          "translated_bbox": [
+            181.75,
+            346.14,
+            224.44,
+            356.38
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e24",
+          "original_bbox": [
+            292.3,
+            346.14,
+            326.96,
+            356.72
+          ],
+          "translated_bbox": [
+            292.3,
+            346.14,
+            321.98,
+            356.38
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e25",
+          "original_bbox": [
+            374.5,
+            346.14,
+            473.8,
+            356.72
+          ],
+          "translated_bbox": [
+            374.5,
+            346.14,
+            474.13,
+            356.38
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e26",
+          "original_bbox": [
+            59.86,
+            366.14,
+            130.45,
+            376.72
+          ],
+          "translated_bbox": [
+            59.86,
+            366.14,
+            97.06,
+            376.38
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e27",
+          "original_bbox": [
+            181.75,
+            366.14,
+            236.52,
+            376.72
+          ],
+          "translated_bbox": [
+            181.75,
+            366.14,
+            228.29,
+            376.38
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e28",
+          "original_bbox": [
+            292.3,
+            366.14,
+            328.68,
+            376.72
+          ],
+          "translated_bbox": [
+            292.3,
+            366.14,
+            325.46,
+            376.38
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e29",
+          "original_bbox": [
+            374.5,
+            366.14,
+            458.81,
+            376.72
+          ],
+          "translated_bbox": [
+            374.5,
+            366.14,
+            499.05,
+            376.38
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e30",
+          "original_bbox": [
+            59.86,
+            386.14,
+            136.9,
+            396.72
+          ],
+          "translated_bbox": [
+            59.86,
+            386.14,
+            136.97,
+            396.38
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e31",
+          "original_bbox": [
+            181.75,
+            386.14,
+            225.39,
+            396.72
+          ],
+          "translated_bbox": [
+            181.75,
+            386.14,
+            234.63,
+            396.38
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e32",
+          "original_bbox": [
+            292.3,
+            386.14,
+            328.68,
+            396.72
+          ],
+          "translated_bbox": [
+            292.3,
+            386.14,
+            326.14,
+            396.38
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e33",
+          "original_bbox": [
+            374.5,
+            386.14,
+            441.69,
+            396.72
+          ],
+          "translated_bbox": [
+            374.5,
+            386.14,
+            461.91,
+            396.38
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e34",
+          "original_bbox": [
+            57.02,
+            407.88,
+            170.39,
+            424.4
+          ],
+          "translated_bbox": [
+            57.02,
+            407.88,
+            150.46,
+            423.83
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e35",
+          "original_bbox": [
+            59.86,
+            431.16,
+            106.08,
+            442.18
+          ],
+          "translated_bbox": [
+            59.86,
+            431.16,
+            106.85,
+            441.79
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e36",
+          "original_bbox": [
+            320.65,
+            431.16,
+            403.32,
+            442.18
+          ],
+          "translated_bbox": [
+            320.65,
+            431.16,
+            400.41,
+            441.79
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e37",
+          "original_bbox": [
+            456.71,
+            431.16,
+            478.94,
+            442.18
+          ],
+          "translated_bbox": [
+            456.71,
+            431.16,
+            479.44,
+            441.79
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e38",
+          "original_bbox": [
+            59.86,
+            449.14,
+            131.75,
+            459.72
+          ],
+          "translated_bbox": [
+            59.86,
+            449.14,
+            115.1,
+            459.38
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e39",
+          "original_bbox": [
+            320.65,
+            449.14,
+            348.47,
+            459.72
+          ],
+          "translated_bbox": [
+            320.65,
+            449.14,
+            348.47,
+            459.72
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e40",
+          "original_bbox": [
+            456.71,
+            449.14,
+            472.12,
+            459.72
+          ],
+          "translated_bbox": [
+            456.71,
+            449.14,
+            472.12,
+            459.72
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e41",
+          "original_bbox": [
+            59.86,
+            467.14,
+            141.59,
+            477.72
+          ],
+          "translated_bbox": [
+            59.86,
+            467.14,
+            142.33,
+            477.38
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e42",
+          "original_bbox": [
+            320.65,
+            467.14,
+            348.47,
+            477.72
+          ],
+          "translated_bbox": [
+            320.65,
+            467.14,
+            348.47,
+            477.72
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e43",
+          "original_bbox": [
+            456.71,
+            467.14,
+            472.12,
+            477.72
+          ],
+          "translated_bbox": [
+            456.71,
+            467.14,
+            472.12,
+            477.72
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e44",
+          "original_bbox": [
+            59.86,
+            485.14,
+            151.87,
+            495.72
+          ],
+          "translated_bbox": [
+            59.86,
+            485.14,
+            117.5,
+            495.38
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e45",
+          "original_bbox": [
+            320.65,
+            485.14,
+            348.47,
+            495.72
+          ],
+          "translated_bbox": [
+            320.65,
+            485.14,
+            348.47,
+            495.72
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e46",
+          "original_bbox": [
+            456.71,
+            485.14,
+            472.12,
+            495.72
+          ],
+          "translated_bbox": [
+            456.71,
+            485.14,
+            472.12,
+            495.72
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e47",
+          "original_bbox": [
+            59.86,
+            503.14,
+            143.31,
+            513.72
+          ],
+          "translated_bbox": [
+            59.86,
+            503.14,
+            122.63,
+            513.38
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e48",
+          "original_bbox": [
+            320.65,
+            503.14,
+            348.47,
+            513.72
+          ],
+          "translated_bbox": [
+            320.65,
+            503.14,
+            348.47,
+            513.72
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e49",
+          "original_bbox": [
+            456.71,
+            503.14,
+            472.12,
+            513.72
+          ],
+          "translated_bbox": [
+            456.71,
+            503.14,
+            472.12,
+            513.72
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e50",
+          "original_bbox": [
+            59.86,
+            521.18,
+            78.25,
+            531.78
+          ],
+          "translated_bbox": [
+            59.86,
+            521.18,
+            72.72,
+            531.41
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e51",
+          "original_bbox": [
+            320.65,
+            521.18,
+            354.9,
+            531.78
+          ],
+          "translated_bbox": [
+            320.65,
+            521.18,
+            354.9,
+            531.78
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e52",
+          "original_bbox": [
+            456.71,
+            521.18,
+            476.4,
+            531.78
+          ],
+          "translated_bbox": [
+            456.71,
+            521.18,
+            476.4,
+            531.78
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e53",
+          "original_bbox": [
+            57.02,
+            541.88,
+            187.06,
+            558.4
+          ],
+          "translated_bbox": [
+            57.02,
+            541.88,
+            176.36,
+            557.83
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e56",
+          "original_bbox": [
+            57.02,
+            667.16,
+            417.26,
+            677.46
+          ],
+          "translated_bbox": [
+            57.02,
+            667.16,
+            414.77,
+            677.13
+          ],
+          "anchor_shift_pt": 0.0
+        }
+      ],
+      "mean_bbox_anchor_shift_pt": 0.01,
+      "max_bbox_anchor_shift_pt": 0.15,
+      "critical_values_checked": 3,
+      "critical_values_missing": 0,
+      "numeric_mismatch_pages": 0,
+      "content_checked": true,
+      "images_before": 0,
+      "images_after": 0,
+      "drawings_before": 43,
+      "drawings_after": 43,
+      "issue_counts": {
+        "critical": 0,
+        "warning": 0,
+        "informational": 9
+      },
+      "issues": [
+        {
+          "severity": "informational",
+          "code": "layout_expanded",
+          "message": "Page 1: Element p1-e3: [layout-expanded] Text box expanded from (116.6, 47.2, 478.7, 73.4) to (179.7, 47.2, 415.2, 72.4) (adjusted) at 19.0 pt (original 19.0 pt). Reason: the translated text needed more space than the original box. Overlap status: none detected.",
+          "page_number": 1,
+          "element_id": "p1-e3"
+        },
+        {
+          "severity": "informational",
+          "code": "layout_expanded",
+          "message": "Page 1: Element p1-e4: [layout-expanded] Text box expanded from (175.3, 74.8, 419.9, 87.2) to (189.3, 74.8, 405.8, 86.8) (adjusted) at 9.0 pt (original 9.0 pt). Reason: the translated text needed more space than the original box. Overlap status: none detected.",
+          "page_number": 1,
+          "element_id": "p1-e4"
+        },
+        {
+          "severity": "informational",
+          "code": "layout_expanded",
+          "message": "Page 1: Element p1-e7: [layout-expanded] Text box expanded from (384.0, 108.2, 449.4, 118.5) to (384.0, 108.2, 464.4, 118.1) (widened by 15.0 pt) at 7.5 pt (original 7.5 pt). Reason: the translated text needed more space than the original box. Overlap status: none detected.",
+          "page_number": 1,
+          "element_id": "p1-e7"
+        },
+        {
+          "severity": "informational",
+          "code": "layout_expanded",
+          "message": "Page 1: Element p1-e8: [layout-expanded] Text box expanded from (60.9, 128.2, 192.2, 138.5) to (60.9, 128.2, 197.1, 138.1) (widened by 5.0 pt) at 7.5 pt (original 7.5 pt). Reason: the translated text needed more space than the original box. Overlap status: none detected.",
+          "page_number": 1,
+          "element_id": "p1-e8"
+        },
+        {
+          "severity": "informational",
+          "code": "layout_expanded",
+          "message": "Page 1: Element p1-e15: [layout-expanded] Text box expanded from (57.0, 265.1, 436.2, 277.0) to (57.0, 265.1, 466.1, 276.5) (widened by 29.9 pt) at 8.6 pt (original 8.6 pt). Reason: the translated text needed more space than the original box. Overlap status: none detected.",
+          "page_number": 1,
+          "element_id": "p1-e15"
+        },
+        {
+          "severity": "informational",
+          "code": "layout_expanded",
+          "message": "Page 1: Element p1-e23: [layout-expanded] Text box expanded from (181.7, 346.1, 220.3, 356.7) to (181.7, 346.1, 224.4, 356.4) (widened by 4.2 pt) at 7.7 pt (original 7.7 pt). Reason: the translated text needed more space than the original box. Overlap status: none detected.",
+          "page_number": 1,
+          "element_id": "p1-e23"
+        },
+        {
+          "severity": "informational",
+          "code": "layout_expanded",
+          "message": "Page 1: Element p1-e29: [layout-expanded] Text box expanded from (374.5, 366.1, 458.8, 376.7) to (374.5, 366.1, 499.1, 376.4) (widened by 40.2 pt) at 7.7 pt (original 7.7 pt). Reason: the translated text needed more space than the original box. Overlap status: none detected.",
+          "page_number": 1,
+          "element_id": "p1-e29"
+        },
+        {
+          "severity": "informational",
+          "code": "layout_expanded",
+          "message": "Page 1: Element p1-e31: [layout-expanded] Text box expanded from (181.7, 386.1, 225.4, 396.7) to (181.7, 386.1, 234.6, 396.4) (widened by 9.2 pt) at 7.7 pt (original 7.7 pt). Reason: the translated text needed more space than the original box. Overlap status: none detected.",
+          "page_number": 1,
+          "element_id": "p1-e31"
+        },
+        {
+          "severity": "informational",
+          "code": "layout_expanded",
+          "message": "Page 1: Element p1-e33: [layout-expanded] Text box expanded from (374.5, 386.1, 441.7, 396.7) to (374.5, 386.1, 461.9, 396.4) (widened by 20.2 pt) at 7.7 pt (original 7.7 pt). Reason: the translated text needed more space than the original box. Overlap status: none detected.",
+          "page_number": 1,
+          "element_id": "p1-e33"
+        }
+      ],
+      "pages": [
+        {
+          "page_number": 1,
+          "original_width": 595.28,
+          "original_height": 841.89,
+          "translated_width": 595.28,
+          "translated_height": 841.89,
+          "original_rotation": 0,
+          "translated_rotation": 0,
+          "original_text_elements": 56,
+          "output_text_blocks": 32,
+          "translated_text_elements_expected": 56,
+          "translated_text_elements_found": 56,
+          "translated_text_elements_missing": 0,
+          "bbox_elements_measured": 53,
+          "mean_bbox_anchor_shift_pt": 0.01,
+          "max_bbox_anchor_shift_pt": 0.15,
+          "table_like_elements": 42,
+          "images_before": 0,
+          "images_after": 0,
+          "drawings_before": 43,
+          "drawings_after": 43,
+          "text_overflow_elements": 0,
+          "font_size_reductions": 0,
+          "elements_expanded": 9,
+          "elements_truncated": 0,
+          "overlap_count": 0
+        }
+      ],
+      "font_size_reductions": 0,
+      "elements_expanded": 9,
+      "elements_truncated": 0,
+      "overlap_count": 0,
+      "text_overflow_elements": 0
+    }
+  },
+  "pages": [
+    {
+      "page_number": 1,
+      "page_type": "digital",
+      "source": "digital",
+      "width": 595.28,
+      "height": 841.89,
+      "rotation": 0,
+      "ocr_used": false,
+      "ocr_confidence": null,
+      "ocr_languages": null,
+      "element_count": 56,
+      "translated_elements": 56,
+      "failed_elements": 0,
+      "skipped_elements": 0,
+      "original_text": "COMMUNITY DEVELOPMENT PROJECT — SAMPLE\nPage 1\nCOMMUNITY DEVELOPMENT PROJECT\nProject Overview, Implementation Plan and Budget Summary\nDocument ID:CDP-2026-014\nIssue date:3 December 2026\nStatus:For Review\nPrepared by:Project Coordination Unit\nLocation:Koshi Province, Nepal\nVersion:1.0\n1. Executive Summary\nThe Community Development Project aims to improve access to essential public services through practical infrastructure, digital support and local training. The first phase will focus on three communities and will be completed within six months. Project activities will be coordinated with local representatives to ensure that resources are used transparently and that the results respond to residents' needs.\n2. Objectives and Key Activities\n•Improve service access:Repair shared facilities and establish clear public information points.\n•Build local capacity:Deliver practical workshops for volunteers, students and community groups.\n•Strengthen accountability:Publish progress updates and maintain a documented expense register.\n3. Implementation Schedule\nActivity\nResponsible Unit\nTimeline\nExpected Output\nCommunity consultation\nField Team\nWeek 1–2\nApproved needs assessment\nFacility improvement\nTechnical Team\nMonth 2–4\nThree facilities upgraded\nTraining and handover\nTraining Unit\nMonth 5–6\nLocal teams trained\n4. Indicative Budget\nBudget Item\nEstimated Cost (NPR)\nShare\nMaterials and repairs\n450,000\n45%\nTraining and workshops\n250,000\n25%\nTransport and coordination\n180,000\n18%\nMonitoring and reporting\n120,000\n12%\nTotal\n1,000,000\n100%\n5. Risks and Mitigation\nPotential delays in material delivery may affect the schedule. The project team will maintain a list of alternative suppliers and review progress every two weeks. Any change exceeding 10% of an approved budget line must be documented and authorized before the expense is made.\nIMPORTANT NOTE All figures in this sample document are illustrative. Final activities, costs and dates must be confirmed by the responsible authority.\nPrepared for translation-engine testing | Contact: project.office@example.org | Telephone: +977-01-5550123",
+      "translated_text": "सामुदायिक विकास परियोजना  नमूना\nपृष्ठ १\nसामुदायिक विकास परियोजना\nपरियोजनाको सिंहावलोकन, कार्यान्वयन योजना र बजेट सारांश\nकागजात CDP-2026-014\nजारी गर्ने मितिः३ डिसेम्बर २०२६\nस्थितिःपुनरावलोकनका लागि\nपरियोजना समन्वय इकाई द्वारा तयार पारिएको\nस्थानःकोशी प्रान्त, नेपाल\nसंस्करण:1.0\n१. कार्यकारी सारांश\nसामुदायिक विकास परियोजनाको उद्देश्य व्यावहारिक पूर्वाधार, डिजिटल समर्थन र स्थानीय प्रशिक्षणको माध्यमबाट आवश्यक सार्वजनिक सेवाहरूको पहुँच सुधार गर्नु हो। पहिलो चरण तीन समुदायहरूमा केन्द्रित हुनेछ र छ महिना भित्र सम्पन्न हुनेछ। परियोजनाका गतिविधिहरू स्थानीय प्रतिनिधिहरूसँग समन्वय गरिनेछ ताकि स्रोतहरू पारदर्शी रूपमा प्रयोग हुन्छन् र परिणामहरू बासिन्दाहरूको आवश्यकतालाई जवाफ दिन्छ।\n२. उद्देश्य र मुख्य गतिविधिहरू\n•सेवाको पहुँचमा सुधारःसाझा सुविधाहरूको मर्मत र स्पष्ट सार्वजनिक सूचना बिन्दुहरू स्थापना गर्नुहोस्।\n•स्थानीय क्षमताको विकासः स्वयंसेवक, विद्यार्थी र सामुदायिक समूहका लागि व्यावहारिक कार्यशालाहरू प्रदान गर्नुहोस्।\n•जवाफदेहिता सुदृढ बनाउने: प्रगति अपडेटहरू प्रकाशित गर्नु र दस्तावेजीकृत व्यय रजिस्टर कायम राख्नु।\n३. कार्यान्वयनको तालिका\nगतिविधि\nजिम्मेवार इकाई\nसमयरेखा\nअपेक्षित उत्पादन\nसामुदायिक परामर्श\nक्षेत्रीय टोली\nहप्ता १–२\nअनुमोदित आवश्यकता मूल्यांकन\nसुविधा सुधार\nप्राविधिक टोली\nमहिना २–४\nतीनवटा सुविधाहरू स्तरोन्नति गरिएका छन्\nप्रशिक्षण र हस्तान्तरण\nप्रशिक्षण इकाई\nमहिना ५–६\nस्थानीय टोलीलाई प्रशिक्षण\n४. अनुमानित बजेट\nबजेटको बिन्दु\nअनुमानित लागत (NPR)\nहिस्सा\nसामग्री र मरम्मत\n450,000\n45%\nप्रशिक्षण र कार्यशालाहरू\n250,000\n25%\nयातायात र समन्वय\n180,000\n18%\nअनुगमन र रिपोर्टिङ\n120,000\n12%\nकुल\n1,000,000\n100%\n५. जोखिम र न्यूनीकरण\nसामग्री वितरणमा सम्भावित ढिलाइले तालिकालाई असर गर्न सक्छ। परियोजना टोलीले वैकल्पिक आपूर्तिकर्ताहरूको सूची राख्नेछ र प्रत्येक दुई हप्तामा प्रगति समीक्षा गर्नेछ। अनुमोदित बजेट लाइनको १०% भन्दा बढीको कुनै पनि परिवर्तन खर्च गर्नु अघि दस्तावेज र स्वीकृति दिनुपर्नेछ।\nमहत्वपूर्ण नोट यस नमूना कागजातमा सबै तथ्याङ्कहरू चित्रणात्मक छन्। अन्तिम गतिविधिहरू, लागतहरू र मितिहरू जिम्मेवार प्राधिकरणले पुष्टि गर्नुपर्दछ।\nअनुवाद इन्जिन परीक्षणका लागि तयार गरिएको | सम्पर्कः project.office@example.org | टेलिफोन: +977-01-5550123",
+      "warnings": [
+        "Page 1: Element p1-e3: [layout-expanded] Text box expanded from (116.6, 47.2, 478.7, 73.4) to (179.7, 47.2, 415.2, 72.4) (adjusted) at 19.0 pt (original 19.0 pt). Reason: the translated text needed more space than the original box. Overlap status: none detected.",
+        "Page 1: Element p1-e4: [layout-expanded] Text box expanded from (175.3, 74.8, 419.9, 87.2) to (189.3, 74.8, 405.8, 86.8) (adjusted) at 9.0 pt (original 9.0 pt). Reason: the translated text needed more space than the original box. Overlap status: none detected.",
+        "Page 1: Element p1-e7: [layout-expanded] Text box expanded from (384.0, 108.2, 449.4, 118.5) to (384.0, 108.2, 464.4, 118.1) (widened by 15.0 pt) at 7.5 pt (original 7.5 pt). Reason: the translated text needed more space than the original box. Overlap status: none detected.",
+        "Page 1: Element p1-e8: [layout-expanded] Text box expanded from (60.9, 128.2, 192.2, 138.5) to (60.9, 128.2, 197.1, 138.1) (widened by 5.0 pt) at 7.5 pt (original 7.5 pt). Reason: the translated text needed more space than the original box. Overlap status: none detected.",
+        "Page 1: Element p1-e15: [layout-expanded] Text box expanded from (57.0, 265.1, 436.2, 277.0) to (57.0, 265.1, 466.1, 276.5) (widened by 29.9 pt) at 8.6 pt (original 8.6 pt). Reason: the translated text needed more space than the original box. Overlap status: none detected.",
+        "Page 1: Element p1-e23: [layout-expanded] Text box expanded from (181.7, 346.1, 220.3, 356.7) to (181.7, 346.1, 224.4, 356.4) (widened by 4.2 pt) at 7.7 pt (original 7.7 pt). Reason: the translated text needed more space than the original box. Overlap status: none detected.",
+        "Page 1: Element p1-e29: [layout-expanded] Text box expanded from (374.5, 366.1, 458.8, 376.7) to (374.5, 366.1, 499.1, 376.4) (widened by 40.2 pt) at 7.7 pt (original 7.7 pt). Reason: the translated text needed more space than the original box. Overlap status: none detected.",
+        "Page 1: Element p1-e31: [layout-expanded] Text box expanded from (181.7, 386.1, 225.4, 396.7) to (181.7, 386.1, 234.6, 396.4) (widened by 9.2 pt) at 7.7 pt (original 7.7 pt). Reason: the translated text needed more space than the original box. Overlap status: none detected.",
+        "Page 1: Element p1-e33: [layout-expanded] Text box expanded from (374.5, 386.1, 441.7, 396.7) to (374.5, 386.1, 461.9, 396.4) (widened by 20.2 pt) at 7.7 pt (original 7.7 pt). Reason: the translated text needed more space than the original box. Overlap status: none detected."
+      ]
+    }
+  ],
+  "original_text": "COMMUNITY DEVELOPMENT PROJECT — SAMPLE\nPage 1\nCOMMUNITY DEVELOPMENT PROJECT\nProject Overview, Implementation Plan and Budget Summary\nDocument ID:CDP-2026-014\nIssue date:3 December 2026\nStatus:For Review\nPrepared by:Project Coordination Unit\nLocation:Koshi Province, Nepal\nVersion:1.0\n1. Executive Summary\nThe Community Development Project aims to improve access to essential public services through practical infrastructure, digital support and local training. The first phase will focus on three communities and will be completed within six months. Project activities will be coordinated with local representatives to ensure that resources are used transparently and that the results respond to residents' needs.\n2. Objectives and Key Activities\n•Improve service access:Repair shared facilities and establish clear public information points.\n•Build local capacity:Deliver practical workshops for volunteers, students and community groups.\n•Strengthen accountability:Publish progress updates and maintain a documented expense register.\n3. Implementation Schedule\nActivity\nResponsible Unit\nTimeline\nExpected Output\nCommunity consultation\nField Team\nWeek 1–2\nApproved needs assessment\nFacility improvement\nTechnical Team\nMonth 2–4\nThree facilities upgraded\nTraining and handover\nTraining Unit\nMonth 5–6\nLocal teams trained\n4. Indicative Budget\nBudget Item\nEstimated Cost (NPR)\nShare\nMaterials and repairs\n450,000\n45%\nTraining and workshops\n250,000\n25%\nTransport and coordination\n180,000\n18%\nMonitoring and reporting\n120,000\n12%\nTotal\n1,000,000\n100%\n5. Risks and Mitigation\nPotential delays in material delivery may affect the schedule. The project team will maintain a list of alternative suppliers and review progress every two weeks. Any change exceeding 10% of an approved budget line must be documented and authorized before the expense is made.\nIMPORTANT NOTE All figures in this sample document are illustrative. Final activities, costs and dates must be confirmed by the responsible authority.\nPrepared for translation-engine testing | Contact: project.office@example.org | Telephone: +977-01-5550123",
+  "translated_text": "सामुदायिक विकास परियोजना  नमूना\nपृष्ठ १\nसामुदायिक विकास परियोजना\nपरियोजनाको सिंहावलोकन, कार्यान्वयन योजना र बजेट सारांश\nकागजात CDP-2026-014\nजारी गर्ने मितिः३ डिसेम्बर २०२६\nस्थितिःपुनरावलोकनका लागि\nपरियोजना समन्वय इकाई द्वारा तयार पारिएको\nस्थानःकोशी प्रान्त, नेपाल\nसंस्करण:1.0\n१. कार्यकारी सारांश\nसामुदायिक विकास परियोजनाको उद्देश्य व्यावहारिक पूर्वाधार, डिजिटल समर्थन र स्थानीय प्रशिक्षणको माध्यमबाट आवश्यक सार्वजनिक सेवाहरूको पहुँच सुधार गर्नु हो। पहिलो चरण तीन समुदायहरूमा केन्द्रित हुनेछ र छ महिना भित्र सम्पन्न हुनेछ। परियोजनाका गतिविधिहरू स्थानीय प्रतिनिधिहरूसँग समन्वय गरिनेछ ताकि स्रोतहरू पारदर्शी रूपमा प्रयोग हुन्छन् र परिणामहरू बासिन्दाहरूको आवश्यकतालाई जवाफ दिन्छ।\n२. उद्देश्य र मुख्य गतिविधिहरू\n•सेवाको पहुँचमा सुधारःसाझा सुविधाहरूको मर्मत र स्पष्ट सार्वजनिक सूचना बिन्दुहरू स्थापना गर्नुहोस्।\n•स्थानीय क्षमताको विकासः स्वयंसेवक, विद्यार्थी र सामुदायिक समूहका लागि व्यावहारिक कार्यशालाहरू प्रदान गर्नुहोस्।\n•जवाफदेहिता सुदृढ बनाउने: प्रगति अपडेटहरू प्रकाशित गर्नु र दस्तावेजीकृत व्यय रजिस्टर कायम राख्नु।\n३. कार्यान्वयनको तालिका\nगतिविधि\nजिम्मेवार इकाई\nसमयरेखा\nअपेक्षित उत्पादन\nसामुदायिक परामर्श\nक्षेत्रीय टोली\nहप्ता १–२\nअनुमोदित आवश्यकता मूल्यांकन\nसुविधा सुधार\nप्राविधिक टोली\nमहिना २–४\nतीनवटा सुविधाहरू स्तरोन्नति गरिएका छन्\nप्रशिक्षण र हस्तान्तरण\nप्रशिक्षण इकाई\nमहिना ५–६\nस्थानीय टोलीलाई प्रशिक्षण\n४. अनुमानित बजेट\nबजेटको बिन्दु\nअनुमानित लागत (NPR)\nहिस्सा\nसामग्री र मरम्मत\n450,000\n45%\nप्रशिक्षण र कार्यशालाहरू\n250,000\n25%\nयातायात र समन्वय\n180,000\n18%\nअनुगमन र रिपोर्टिङ\n120,000\n12%\nकुल\n1,000,000\n100%\n५. जोखिम र न्यूनीकरण\nसामग्री वितरणमा सम्भावित ढिलाइले तालिकालाई असर गर्न सक्छ। परियोजना टोलीले वैकल्पिक आपूर्तिकर्ताहरूको सूची राख्नेछ र प्रत्येक दुई हप्तामा प्रगति समीक्षा गर्नेछ। अनुमोदित बजेट लाइनको १०% भन्दा बढीको कुनै पनि परिवर्तन खर्च गर्नु अघि दस्तावेज र स्वीकृति दिनुपर्नेछ।\nमहत्वपूर्ण नोट यस नमूना कागजातमा सबै तथ्याङ्कहरू चित्रणात्मक छन्। अन्तिम गतिविधिहरू, लागतहरू र मितिहरू जिम्मेवार प्राधिकरणले पुष्टि गर्नुपर्दछ।\nअनुवाद इन्जिन परीक्षणका लागि तयार गरिएको | सम्पर्कः project.office@example.org | टेलिफोन: +977-01-5550123",
+  "preview_available": true,
+  "download_available": true,
+  "layout_available": true,
+  "preview_url": "/api/pdf/jobs/b65b4d9add924f2b8f7035333d4f4eb1/preview",
+  "original_preview_url": "/api/pdf/jobs/b65b4d9add924f2b8f7035333d4f4eb1/preview?source=original",
+  "translated_preview_url": "/api/pdf/jobs/b65b4d9add924f2b8f7035333d4f4eb1/preview?source=translated",
+  "download_url": "/api/pdf/jobs/b65b4d9add924f2b8f7035333d4f4eb1/download",
+  "layout_url": "/api/pdf/jobs/b65b4d9add924f2b8f7035333d4f4eb1/layout"
+}

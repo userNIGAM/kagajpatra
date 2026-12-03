@@ -29,6 +29,7 @@ const DIRS = [
 ];
 
 const TERMINAL_STATUSES = new Set(["completed", "failed", "cancelled"]);
+const MAX_STATUS_POLL_ERRORS = 5;
 
 export default function Home() {
   const [file, setFile] = useState(null);
@@ -39,6 +40,8 @@ export default function Home() {
   const [job, setJob] = useState(null);
   const [error, setError] = useState("");
   const [pollError, setPollError] = useState("");
+  const [canRetryPolling, setCanRetryPolling] = useState(false);
+  const [pollAttempt, setPollAttempt] = useState(0);
   const [mode, setMode] = useState("translate");
   const [modelStatus, setModelStatus] = useState(null);
   const [statusError, setStatusError] = useState("");
@@ -66,37 +69,52 @@ export default function Home() {
     activeJobId.current = jobId;
     let cancelled = false;
     let timer = null;
+    let consecutiveErrors = 0;
+    const abortController = new AbortController();
 
     const poll = async () => {
-      if (cancelled) return;
+      if (cancelled || activeJobId.current !== jobId) return;
       try {
-        const next = await getTranslationJob(jobId, false);
-        if (cancelled) return;
+        const next = await getTranslationJob(
+          jobId,
+          false,
+          abortController.signal
+        );
+        if (cancelled || activeJobId.current !== jobId) return;
         setJob(next);
         setPollError("");
+        setCanRetryPolling(false);
+        consecutiveErrors = 0;
         if (TERMINAL_STATUSES.has(next.status)) {
           // Fetch the full text once the job is finished so polling stays light.
           try {
-            const full = await getTranslationJob(jobId, true);
-            if (!cancelled) setJob(full);
-            refreshModelStatus();
-            return;
+            const full = await getTranslationJob(
+              jobId,
+              true,
+              abortController.signal
+            );
+            if (!cancelled && activeJobId.current === jobId) setJob(full);
           } catch (err) {
-            if (!cancelled) {
+            if (!cancelled && activeJobId.current === jobId) {
+              setCanRetryPolling(false);
               setPollError(
                 err instanceof ApiError
                   ? `Could not load the final text: ${err.message}`
                   : "Could not load the final translated text."
               );
             }
-            timer = setTimeout(poll, 2500);
-            return;
+          } finally {
+            if (!cancelled && activeJobId.current === jobId) {
+              refreshModelStatus();
+            }
           }
+          return;
         }
         timer = setTimeout(poll, 1200);
       } catch (err) {
-        if (cancelled) return;
+        if (cancelled || activeJobId.current !== jobId) return;
         if (err instanceof ApiError && (err.status === 404 || err.status === 410)) {
+          setCanRetryPolling(false);
           setJob((current) =>
             current
               ? {
@@ -116,6 +134,14 @@ export default function Home() {
             ? `Live progress is temporarily unavailable: ${err.message}`
             : "Live progress is temporarily unavailable."
         );
+        consecutiveErrors += 1;
+        if (consecutiveErrors >= MAX_STATUS_POLL_ERRORS) {
+          setCanRetryPolling(true);
+          setPollError(
+            `Live progress is unavailable after ${MAX_STATUS_POLL_ERRORS} attempts. The job may still be running; retry to reconnect.`
+          );
+          return;
+        }
         timer = setTimeout(poll, 2500);
       }
     };
@@ -124,15 +150,17 @@ export default function Home() {
     return () => {
       cancelled = true;
       if (timer) clearTimeout(timer);
+      abortController.abort();
       if (activeJobId.current === jobId) activeJobId.current = null;
     };
-  }, [job?.job_id]);
+  }, [job?.job_id, pollAttempt]);
 
   const resetOutputs = () => {
     setResult(null);
     setJob(null);
     setError("");
     setPollError("");
+    setCanRetryPolling(false);
   };
 
   const handleFileSelect = (f) => {
@@ -151,6 +179,7 @@ export default function Home() {
     setLoadingAction(action);
     setError("");
     setPollError("");
+    setCanRetryPolling(false);
     setResult(null);
     setJob(null);
     setMode(action);
@@ -280,6 +309,19 @@ export default function Home() {
             {pollError && (
               <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
                 {pollError}
+                {canRetryPolling && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCanRetryPolling(false);
+                      setPollError("");
+                      setPollAttempt((attempt) => attempt + 1);
+                    }}
+                    className="ml-2 font-semibold underline underline-offset-2"
+                  >
+                    Retry status
+                  </button>
+                )}
               </div>
             )}
             <ResultsPanel result={panelResult} error={error} mode={mode} />

@@ -110,14 +110,15 @@ export async function createTranslationJob(file, direction) {
   return parseResponse(response);
 }
 
-export async function getTranslationJob(jobId, includeText = true) {
+export async function getTranslationJob(jobId, includeText = true, signal) {
   let response;
   try {
     response = await fetch(
       `${API_URL}/api/pdf/jobs/${jobId}?include_text=${includeText ? "true" : "false"}`,
-      { method: "GET", cache: "no-store" }
+      { method: "GET", cache: "no-store", signal }
     );
   } catch (error) {
+    if (error?.name === "AbortError") throw error;
     throw new ApiError(
       "Unable to connect to the backend. Make sure the FastAPI server is running.",
       0,

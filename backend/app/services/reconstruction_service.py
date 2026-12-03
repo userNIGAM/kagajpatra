@@ -1251,6 +1251,13 @@ def reconstruct_document(
                     progress(index + 1, document.page_count, "reconstructing")
                 continue
 
+            if original_rotation:
+                # PyMuPDF text writers place content relative to the rotated
+                # page rectangle. Layout coordinates are unrotated media-box
+                # points, so reconstruct in that coordinate space and restore
+                # the page's viewing rotation after text placement.
+                page.set_rotation(0)
+
             ocr_elements = [e for e in elements if e.source == "ocr"]
             digital_elements = [e for e in elements if e.source != "ocr"]
 
@@ -1558,6 +1565,9 @@ def reconstruct_document(
                         f"Element {element_id}: {warning} "
                         f"Overlap status: {status}."
                     )
+
+            if original_rotation:
+                page.set_rotation(original_rotation)
 
             # --- 5. Verify page geometry and non-text visuals -----------------
             try:

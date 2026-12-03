@@ -140,6 +140,7 @@ export default function JobResultsPanel({ job }) {
   const analysis = job.analysis || {};
   const translation = job.translation || {};
   const reconstruction = job.reconstruction || {};
+  const validation = reconstruction.validation || {};
   const isActive = ACTIVE_STATUSES.has(job.status);
   const hasOriginal = !!job.original_text?.trim();
   const hasTranslated = !!job.translated_text?.trim();
@@ -163,7 +164,7 @@ export default function JobResultsPanel({ job }) {
       const objectUrl = URL.createObjectURL(blob);
       const anchor = document.createElement("a");
       anchor.href = objectUrl;
-      anchor.download = filename || `${safeBase(job.filename)}_translated.pdf`;
+      anchor.download = filename || `${safeBase(job.filename)}-translated.pdf`;
       document.body.appendChild(anchor);
       anchor.click();
       anchor.remove();
@@ -269,7 +270,7 @@ export default function JobResultsPanel({ job }) {
           </div>
         )}
 
-        <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           <Stat label="Pages" value={job.total_pages || analysis.total_pages || 0} />
           <Stat
             label="Translated elements"
@@ -294,6 +295,28 @@ export default function JobResultsPanel({ job }) {
                 : ""
             }
           />
+          <Stat
+            label="PDF layout check"
+            value={
+                validation.status === "passed"
+                  ? "Passed"
+                  : validation.status === "warning"
+                    ? "Warnings"
+                    : validation.status === "critical"
+                      ? "Critical"
+                      : "Pending"
+            }
+            tone={
+                validation.status === "passed"
+                  ? "green"
+                  : validation.status === "critical"
+                    ? "red"
+                    : validation.status === "warning"
+                      ? "amber"
+                      : "slate"
+            }
+            detail={`${validation.issue_counts?.critical ?? 0} critical · ${validation.issue_counts?.warning ?? 0} warnings`}
+          />
         </div>
 
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
@@ -302,13 +325,33 @@ export default function JobResultsPanel({ job }) {
           <MiniStat label="Output size" value={formatBytes(reconstruction.output_size)} />
         </div>
 
-        <div className="mt-3 grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="mt-3 grid gap-3 sm:grid-cols-3">
+          <MiniStat
+            label="Bounding boxes measured"
+            value={`${validation.bbox_elements_measured ?? 0}/${validation.translated_text_elements_expected ?? 0}`}
+          />
+          <MiniStat
+            label="Mean position shift"
+            value={
+              validation.mean_bbox_anchor_shift_pt == null
+                ? "—"
+                : `${validation.mean_bbox_anchor_shift_pt} pt`
+            }
+          />
+          <MiniStat
+            label="Text elements missing"
+            value={validation.translated_text_elements_missing ?? 0}
+          />
+        </div>
+
+        <div className="mt-3 grid gap-3 sm:grid-cols-3 lg:grid-cols-7">
           <MiniStat label="Boxes expanded" value={reconstruction.elements_expanded ?? 0} />
           <MiniStat label="Font adjusted" value={reconstruction.elements_font_reduced ?? 0} />
           <MiniStat label="Spacing adjusted" value={reconstruction.elements_spacing_adjusted ?? 0} />
           <MiniStat label="Shifted" value={reconstruction.elements_shifted ?? 0} />
           <MiniStat label="Truncated" value={reconstruction.elements_truncated ?? 0} />
           <MiniStat label="Overlaps" value={reconstruction.overlaps ?? 0} />
+          <MiniStat label="Possible clipping" value={validation.text_overflow_elements ?? 0} />
         </div>
 
         {warnings.length > 0 && (
@@ -551,6 +594,7 @@ function Stat({ label, value, tone = "slate", detail = "" }) {
     slate: "bg-slate-50 text-slate-900 border-slate-200",
     green: "bg-emerald-50 text-emerald-800 border-emerald-200",
     amber: "bg-amber-50 text-amber-800 border-amber-200",
+    red: "bg-red-50 text-red-800 border-red-200",
   };
   return (
     <div className={`rounded-xl border px-4 py-4 ${tones[tone] || tones.slate}`}>

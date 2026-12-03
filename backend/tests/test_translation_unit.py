@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import replace
+from types import SimpleNamespace
 
 import pytest
 
@@ -13,6 +14,7 @@ from app.services.translation_service import (
     ChunkResult,
     InvalidDirectionError,
     ModelLoadError,
+    _clear_inherited_max_length,
     TranslationService,
     already_in_target_language,
     chunk_text,
@@ -55,6 +57,39 @@ def make_service(engine: FakeEngine | None = None, max_tokens: int = 6):
         translation_num_beams=1,
     )
     return TranslationService(engine=engine or FakeEngine(), settings=settings)
+
+
+def test_nllb_model_generation_config_uses_new_tokens_not_inherited_length():
+    generation_config = SimpleNamespace(max_length=200, max_new_tokens=768)
+    model = SimpleNamespace(generation_config=generation_config)
+
+    _clear_inherited_max_length(model)
+
+    assert generation_config.max_length is None
+    assert generation_config.max_new_tokens == 768
+
+
+def test_non_horizontal_text_is_preserved_without_loading_the_model():
+    engine = FakeEngine(load_error="model should not be loaded")
+    service = make_service(engine)
+    element = SimpleNamespace(
+        id="p1-e1",
+        content="CONFIDENTIAL",
+        translated_text=None,
+        translation_status="pending",
+        translation_error=None,
+        direction=(0.707, -0.707),
+        notes=[],
+    )
+
+    summary = service.translate_elements([element], "en_to_ne")
+
+    assert summary["translated"] == 0
+    assert summary["skipped"] == 1
+    assert engine.calls == []
+    assert element.translated_text == element.content
+    assert element.translation_status == "skipped"
+    assert any("unsupported-orientation" in warning for warning in summary["warnings"])
 
 
 def test_parse_direction_accepts_only_two_exact_values():
@@ -113,6 +148,142 @@ def test_en_to_ne_translation_with_fake_engine():
     assert outcome.status == "success"
     assert "en_to_ne" in outcome.text
     assert engine.calls and all(direction == "en_to_ne" for _, direction in engine.calls)
+
+
+def test_translation_preserves_number_ranges_and_budget_share_label():
+    class CollapsingEngine(FakeEngine):
+        def translate(self, text: str, direction: str) -> str:
+            self.calls.append((text, direction))
+            translations = {
+                "Week 1–2": "हप्ता १२",
+                "Month 2–4": "महिना २४",
+                "Month 5–6": "महिना ५६",
+                "Share": "साझेदारी",
+            }
+            return "\n".join(translations[line] for line in text.splitlines())
+
+    service = make_service(CollapsingEngine())
+    cases = (
+        ("Week 1–2", "हप्ता १–२"),
+        ("Month 2–4", "महिना २–४"),
+        ("Month 5–6", "महिना ५–६"),
+        ("Share", "हिस्सा"),
+    )
+
+    for source, expected in cases:
+        outcome = service.translate_text(source, "en_to_ne")
+        assert outcome.status == "success"
+        assert outcome.text == expected
+
+    elements = [
+        SimpleNamespace(
+            id=f"element-{index}",
+            content=source,
+            translated_text=None,
+            translation_status="pending",
+            translation_error=None,
+        )
+        for index, (source, _expected) in enumerate(cases)
+    ]
+    summary = service.translate_elements(elements, "en_to_ne")
+
+    assert summary["translated"] == len(cases)
+    assert [element.translated_text for element in elements] == [
+        expected for _source, expected in cases
+    ]
+
+
+def test_translation_improves_terms_and_preserves_critical_content():
+    footer = (
+        "Prepared for translation-engine testing | Contact: "
+        "project.office@example.org | Telephone: +977-01-5550123"
+    )
+    accountability = (
+        "•Strengthen accountability: Publish progress updates and maintain "
+        "a documented expense register."
+    )
+
+    class QualityRegressionEngine(FakeEngine):
+        def translate(self, text: str, direction: str) -> str:
+            self.calls.append((text, direction))
+            translations = {
+                "Field Team": "मैदान टोली",
+                "4. Indicative Budget": "४. सूचक बजेट",
+                accountability: (
+                    "•जिम्मेवारी बढाउनुः प्रगति अपडेटहरू प्रकाशित गर्नु र "
+                    "दस्तावेजीकृत खर्च रजिस्टर कायम राख्नु।"
+                ),
+                footer: (
+                    "अनुवाद-इन्जिन परीक्षणको लागि तयार छु । "
+                    "सम्पर्कः project.office@example.org ।"
+                ),
+                "Document ID: CDP-2026-014": (
+                    "कागजात आईडी: सीडीपी-2026-014"
+                ),
+                "Budget 1,000,000 NPR increased by 10%.": (
+                    "बजेट 900,000 NPR मा 12% वृद्धि भयो।"
+                ),
+                "Date: 3 December 2026": "मिति: ५ डिसेम्बर २०२८",
+                "Period: 3 December 2026 through 10 May 2028": (
+                    "अवधि: २०२६ डिसेम्बर ३ देखि २०२८ मे १०"
+                ),
+            }
+            return "\n".join(translations[line] for line in text.splitlines())
+
+    service = make_service(QualityRegressionEngine(), max_tokens=100)
+    cases = (
+        ("Field Team", "क्षेत्रीय टोली"),
+        ("4. Indicative Budget", "४. अनुमानित बजेट"),
+        (
+            accountability,
+            "•जवाफदेहिता सुदृढ बनाउने: प्रगति अपडेटहरू प्रकाशित गर्नु र "
+            "दस्तावेजीकृत खर्च रजिस्टर कायम राख्नु।",
+        ),
+        (
+            footer,
+            "अनुवाद इन्जिन परीक्षणका लागि तयार गरिएको | "
+            "सम्पर्कः project.office@example.org "
+            "| टेलिफोन: +977-01-5550123",
+        ),
+        (
+            "Document ID: CDP-2026-014",
+            "कागजात आईडी: CDP-2026-014",
+        ),
+        (
+            "Budget 1,000,000 NPR increased by 10%.",
+            "बजेट १,०००,००० NPR मा १०% वृद्धि भयो।",
+        ),
+        (
+            "Date: 3 December 2026",
+            "मिति: ३ डिसेम्बर २०२६",
+        ),
+        (
+            "Period: 3 December 2026 through 10 May 2028",
+            "अवधि: २०२६ डिसेम्बर ३ देखि २०२८ मे १०",
+        ),
+    )
+
+    for source, expected in cases:
+        outcome = service.translate_text(source, "en_to_ne")
+        assert outcome.status == "success"
+        assert outcome.text == expected
+
+    batch_elements = [
+        SimpleNamespace(
+            id=f"quality-{index}",
+            content=source,
+            translated_text=None,
+            translation_status="pending",
+            translation_error=None,
+        )
+        for index, (source, _expected) in enumerate(cases)
+    ]
+    summary = service.translate_elements(batch_elements, "en_to_ne")
+
+    assert summary["translated"] == len(cases)
+    assert [element.translated_text for element in batch_elements] == [
+        expected for _source, expected in cases
+    ]
 
 
 def test_empty_text_is_not_sent_to_the_model():
