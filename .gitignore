@@ -1,0 +1,243 @@
+
+# ==========================================
+# ENVIRONMENT VARIABLES & SECRETS
+# ==========================================
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.crt
+secrets/
+credentials.json
+
+# ==========================================
+# NODE.JS / MERN STACK
+# ==========================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+lerna-debug.log*
+.npm/
+.yarn/
+.pnpm-store/
+
+# ==========================================
+# REACT / VITE / NEXT.JS
+# ==========================================
+dist/
+build/
+.next/
+out/
+.nuxt/
+.output/
+.vercel/
+.netlify/
+.turbo/
+.cache/
+
+# ==========================================
+# PYTHON
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+ENV/
+pip-wheel-metadata/
+*.egg-info/
+.eggs/
+wheels/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# ==========================================
+# DJANGO / FLASK / FASTAPI
+# ==========================================
+db.sqlite3
+instance/
+staticfiles/
+media/
+celerybeat-schedule
+celerybeat.pid
+
+# ==========================================
+# JAVA
+# ==========================================
+*.class
+*.jar
+*.war
+*.ear
+target/
+.gradle/
+build/
+
+# ==========================================
+# C / C++
+# ==========================================
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dll
+*.exe
+*.out
+*.app
+*.dSYM/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+compile_commands.json
+
+# ==========================================
+# PHP / COMPOSER
+# ==========================================
+/vendor/
+/composer.phar
+
+# ==========================================
+# RUBY
+# ==========================================
+.bundle/
+vendor/bundle/
+*.gem
+Gemfile.lock
+
+# ==========================================
+# GO
+# ==========================================
+/vendor/
+*.exe
+*.test
+*.out
+
+# ==========================================
+# RUST
+# ==========================================
+/target/
+Cargo.lock
+
+# ==========================================
+# DATABASE / BACKUP FILES
+# ==========================================
+*.log
+*.sql
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.bak
+*.backup
+*.old
+*.tmp
+
+# ==========================================
+# EDITORS / IDE
+# ==========================================
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+*.swp
+*.swo
+*~
+
+# ==========================================
+# OPERATING SYSTEM
+# ==========================================
+.DS_Store
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# ==========================================
+# LOGS
+# ==========================================
+logs/
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# ==========================================
+# TESTING / COVERAGE
+# ==========================================
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+playwright/.cache/
+
+# ==========================================
+# DOCKER / LOCAL DEVELOPMENT
+# ==========================================
+.docker/
+docker-compose.override.yml
+
+# ==========================================
+# MISCELLANEOUS
+# ==========================================
+*.cache
+*.pid
+*.seed
+*.pid.lock
+.temp/
+.tmp/
+```
+
+## Important recommendations
+
+Some ignore rules above should be adjusted depending on your project.
+
+| File/folder | Recommendation |
+|---|---|
+| `node_modules/` | Always ignore |
+| `.env` | Always ignore |
+| `.env.example` | Commit |
+| `.venv/` | Always ignore |
+| `dist/` | Usually ignore |
+| `.next/` | Ignore |
+| `package-lock.json` | Commit |
+| `requirements.txt` | Commit |
+| `pnpm-lock.yaml` | Commit |
+| `yarn.lock` | Commit |
+| `Cargo.lock` | Usually commit for applications |
+| `Gemfile.lock` | Usually commit |
+
+**Important:** I recommend committing `.vscode/` selectively if your project has shared workspace settings or recommended extensions.
+
+## How to apply it
+
+Run these commands from your project root:
+
+```bash
+git add .gitignore
+git add .
+git commit -m "Add universal gitignore"
+git push
+```
+
+If you previously committed `.env` or `node_modules`, adding `.gitignore` alone will not untrack them. Use:
+
+```bash
+git rm -r --cached node_modules
+git rm --cached .env
+git add .
+git commit -m "Remove ignored files from tracking"
+```
+
+**My recommendation:** Keep this as your universal template, but don't blindly ignore every database, lockfile, or build artifact. Some of these files are essential for reproducible deployments.

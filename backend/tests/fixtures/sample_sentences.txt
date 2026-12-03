@@ -1,0 +1,24 @@
+Nepali -> English samples
+=========================
+नमस्ते, मेरो नाम राम हो।
+काठमाडौं नेपालको राजधानी हो।
+बैठक १२ जुन २०२४ मा हुनेछ।
+कृपया मेरो निवेदनमा ध्यान दिनुहोस्।
+यो कागजातमा रु. २५,००० र काठमाडौंको ठेगाना उल्लेख छ।
+हामीले परियोजना अर्को हप्ता सुरु गर्नेछौं।
+नेपालमा विभिन्न जातजाति र भाषा बोलिन्छन्।
+
+English -> Nepali samples
+=========================
+Hello, my name is Ram.
+Kathmandu is the capital of Nepal.
+The meeting is scheduled for 12 June 2024.
+Please pay attention to my application.
+This document mentions Rs. 25,000 and the address Kathmandu, Nepal.
+We will start the project next week.
+Nepal is home to many ethnic groups and languages.
+
+Mixed-script sample
+===================
+नमस्ते, this paragraph mixes Nepali and English. बैठक 12 June 2024 मा हुनेछ।
+The address is Kathmandu, Nepal and the amount is NPR 25,000.

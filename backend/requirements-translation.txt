@@ -1,0 +1,13 @@
+# Real model translation dependencies (CPU-compatible).
+#
+# On Windows CPU-only machines, install the CPU wheel first so pip does not
+# pull a CUDA build:
+#   .\venv\Scripts\python.exe -m pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+# Then install this file:
+#   .\venv\Scripts\python.exe -m pip install -r requirements-translation.txt
+torch==2.15.0
+transformers==5.24.1
+sentencepiece==0.2.3
+huggingface_hub==2.5.0
+safetensors==0.8.0
+tokenizers==0.23.3
