@@ -15,11 +15,13 @@ from app.schemas.translation_schema import (
     TextTranslationRequest,
     TextTranslationResponse,
     TranslationModelStatus,
+    VerificationModelStatus,
 )
 from app.services.translation_service import (
     ModelLoadError,
     get_translation_service,
 )
+from app.services.verification_service import get_verification_service
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/translation", tags=["Translation"])
@@ -72,3 +74,9 @@ async def warmup_model() -> TranslationModelStatus:
     except ModelLoadError as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
     return TranslationModelStatus(**service.status())
+
+
+@router.get("/verification/status", response_model=VerificationModelStatus)
+async def verification_status() -> VerificationModelStatus:
+    """Report optional verifier configuration without loading it."""
+    return VerificationModelStatus(**get_verification_service().status())

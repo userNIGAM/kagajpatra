@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "reviewed": false,
+  "direction": "ne_to_en",
+  "notice": "Synthetic smoke-test corpus only. It is NOT a human-reviewed quality corpus and must not be used to rank models or claim accuracy.",
+  "cases": [
+    {
+      "id": "synthetic-admin-001",
+      "source": "नगरपालिकाको नाम: काठमाडौं",
+      "reference": "Municipality name: Kathmandu",
+      "domain": "admin",
+      "protected": ["Kathmandu"],
+      "terminology": {"नगरपालिका": "Municipality"}
+    },
+    {
+      "id": "synthetic-admin-002",
+      "source": "मिति: २०८१/०५/१२",
+      "reference": "Date: 2081/05/12",
+      "domain": "admin",
+      "protected": ["2081/05/12"]
+    },
+    {
+      "id": "synthetic-finance-001",
+      "source": "कुल बजेट रु. १,२५,०००",
+      "reference": "Total budget NPR 125,000",
+      "domain": "budget",
+      "protected": ["125,000"],
+      "terminology": {"बजेट": "Budget", "कुल": "Total"}
+    },
+    {
+      "id": "synthetic-signature-001",
+      "source": "हस्ताक्षर",
+      "reference": "Signature",
+      "domain": "admin",
+      "terminology": {"हस्ताक्षर": "Signature"}
+    }
+  ]
+}

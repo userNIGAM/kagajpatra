@@ -1,0 +1,3755 @@
+{
+  "document_id": "447835738ab24bc995319cafa1b2ec64",
+  "filename": "sample-1-page.pdf",
+  "total_pages": 2,
+  "pages": [
+    {
+      "page_number": 1,
+      "width": 612.0,
+      "height": 792.0,
+      "rotation": 0,
+      "page_type": "digital",
+      "source": "digital",
+      "elements": [
+        {
+          "id": "p1-e1",
+          "page_number": 1,
+          "type": "text",
+          "content": "Sample document · page 1 of 1",
+          "bbox": [
+            79.89446258544922,
+            67.3918228149414,
+            374.64849853515625,
+            92.39503479003906
+          ],
+          "source": "digital",
+          "font": {
+            "name": "LiberationSerif-Bold",
+            "size": 22.58,
+            "color": 3042586,
+            "flags": 20,
+            "bold": true,
+            "italic": false,
+            "serif": true,
+            "mono": false,
+            "ascender": 0.89111328125,
+            "descender": -0.21630859375
+          },
+          "confidence": 1.0,
+          "alignment": "left",
+          "block_number": 0,
+          "line_number": null,
+          "translated_text": null,
+          "initial_translation": null,
+          "verification": null,
+          "translation_status": "pending",
+          "translation_error": null,
+          "direction": [
+            1.0,
+            0.0
+          ],
+          "spans": [
+            {
+              "text": "Sample document · page 1 of 1",
+              "bbox": [
+                79.89446258544922,
+                67.3918228149414,
+                374.64849853515625,
+                92.39503479003906
+              ],
+              "origin": [
+                79.89446258544922,
+                87.5112533569336
+              ],
+              "font": {
+                "name": "LiberationSerif-Bold",
+                "size": 22.58,
+                "color": 3042586,
+                "flags": 20,
+                "bold": true,
+                "italic": false,
+                "serif": true,
+                "mono": false,
+                "ascender": 0.89111328125,
+                "descender": -0.21630859375
+              },
+              "direction": [
+                1.0,
+                0.0
+              ],
+              "confidence": 1.0,
+              "source_bbox_px": null
+            }
+          ],
+          "lines": [
+            {
+              "bbox": [
+                79.89446258544922,
+                67.3918228149414,
+                374.64849853515625,
+                92.39503479003906
+              ],
+              "text": "Sample document · page 1 of 1",
+              "spans": [
+                {
+                  "text": "Sample document · page 1 of 1",
+                  "bbox": [
+                    79.89446258544922,
+                    67.3918228149414,
+                    374.64849853515625,
+                    92.39503479003906
+                  ],
+                  "origin": [
+                    79.89446258544922,
+                    87.5112533569336
+                  ],
+                  "font": {
+                    "name": "LiberationSerif-Bold",
+                    "size": 22.58,
+                    "color": 3042586,
+                    "flags": 20,
+                    "bold": true,
+                    "italic": false,
+                    "serif": true,
+                    "mono": false,
+                    "ascender": 0.89111328125,
+                    "descender": -0.21630859375
+                  },
+                  "direction": [
+                    1.0,
+                    0.0
+                  ],
+                  "confidence": 1.0,
+                  "source_bbox_px": null
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "detected_language": "english",
+          "content_kind": "text",
+          "classification_confidence": 0.99
+        },
+        {
+          "id": "p1-e2",
+          "page_number": 1,
+          "type": "text",
+          "content": "ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers. It contains real, selectable text, headings, a table and a picture, like an everyday document.",
+          "bbox": [
+            79.89446258544922,
+            114.14056396484375,
+            527.2940063476562,
+            143.5755615234375
+          ],
+          "source": "digital",
+          "font": {
+            "name": "LiberationSerif",
+            "size": 11.29,
+            "color": 0,
+            "flags": 4,
+            "bold": false,
+            "italic": false,
+            "serif": true,
+            "mono": false,
+            "ascender": 0.89111328125,
+            "descender": -0.21630859375
+          },
+          "confidence": 1.0,
+          "alignment": "left",
+          "block_number": 1,
+          "line_number": null,
+          "translated_text": null,
+          "initial_translation": null,
+          "verification": null,
+          "translation_status": "pending",
+          "translation_error": null,
+          "direction": [
+            1.0,
+            0.0
+          ],
+          "spans": [
+            {
+              "text": "ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers.",
+              "bbox": [
+                79.89446258544922,
+                114.14056396484375,
+                527.2940063476562,
+                126.64217376708984
+              ],
+              "origin": [
+                79.89446258544922,
+                124.20027923583984
+              ],
+              "font": {
+                "name": "LiberationSerif",
+                "size": 11.29,
+                "color": 0,
+                "flags": 4,
+                "bold": false,
+                "italic": false,
+                "serif": true,
+                "mono": false,
+                "ascender": 0.89111328125,
+                "descender": -0.21630859375
+              },
+              "direction": [
+                1.0,
+                0.0
+              ],
+              "confidence": 1.0,
+              "source_bbox_px": null
+            },
+            {
+              "text": "It contains real, selectable text, headings, a table and a picture, like an everyday document.",
+              "bbox": [
+                79.89446258544922,
+                131.07394409179688,
+                489.6488037109375,
+                143.5755615234375
+              ],
+              "origin": [
+                79.89446258544922,
+                141.1336669921875
+              ],
+              "font": {
+                "name": "LiberationSerif",
+                "size": 11.29,
+                "color": 0,
+                "flags": 4,
+                "bold": false,
+                "italic": false,
+                "serif": true,
+                "mono": false,
+                "ascender": 0.89111328125,
+                "descender": -0.21630859375
+              },
+              "direction": [
+                1.0,
+                0.0
+              ],
+              "confidence": 1.0,
+              "source_bbox_px": null
+            }
+          ],
+          "lines": [
+            {
+              "bbox": [
+                79.89446258544922,
+                114.14056396484375,
+                527.2940063476562,
+                126.64217376708984
+              ],
+              "text": "ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers.",
+              "spans": [
+                {
+                  "text": "ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers.",
+                  "bbox": [
+                    79.89446258544922,
+                    114.14056396484375,
+                    527.2940063476562,
+                    126.64217376708984
+                  ],
+                  "origin": [
+                    79.89446258544922,
+                    124.20027923583984
+                  ],
+                  "font": {
+                    "name": "LiberationSerif",
+                    "size": 11.29,
+                    "color": 0,
+                    "flags": 4,
+                    "bold": false,
+                    "italic": false,
+                    "serif": true,
+                    "mono": false,
+                    "ascender": 0.89111328125,
+                    "descender": -0.21630859375
+                  },
+                  "direction": [
+                    1.0,
+                    0.0
+                  ],
+                  "confidence": 1.0,
+                  "source_bbox_px": null
+                }
+              ]
+            },
+            {
+              "bbox": [
+                79.89446258544922,
+                131.07394409179688,
+                489.6488037109375,
+                143.5755615234375
+              ],
+              "text": "It contains real, selectable text, headings, a table and a picture, like an everyday document.",
+              "spans": [
+                {
+                  "text": "It contains real, selectable text, headings, a table and a picture, like an everyday document.",
+                  "bbox": [
+                    79.89446258544922,
+                    131.07394409179688,
+                    489.6488037109375,
+                    143.5755615234375
+                  ],
+                  "origin": [
+                    79.89446258544922,
+                    141.1336669921875
+                  ],
+                  "font": {
+                    "name": "LiberationSerif",
+                    "size": 11.29,
+                    "color": 0,
+                    "flags": 4,
+                    "bold": false,
+                    "italic": false,
+                    "serif": true,
+                    "mono": false,
+                    "ascender": 0.89111328125,
+                    "descender": -0.21630859375
+                  },
+                  "direction": [
+                    1.0,
+                    0.0
+                  ],
+                  "confidence": 1.0,
+                  "source_bbox_px": null
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "detected_language": "english",
+          "content_kind": "text",
+          "classification_confidence": 0.99
+        },
+        {
+          "id": "p1-e3",
+          "page_number": 1,
+          "type": "text",
+          "content": "ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers. It contains real, selectable text, headings, a table and a picture, like an everyday document. ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers. It contains real, selectable text, headings, a table and a picture, like an everyday document. ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers. It contains real, selectable text, headings, a table and a picture, like an everyday document. ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers.",
+          "bbox": [
+            79.89446258544922,
+            148.00735473632812,
+            527.2940063476562,
+            262.10931396484375
+          ],
+          "source": "digital",
+          "font": {
+            "name": "LiberationSerif",
+            "size": 11.29,
+            "color": 0,
+            "flags": 4,
+            "bold": false,
+            "italic": false,
+            "serif": true,
+            "mono": false,
+            "ascender": 0.89111328125,
+            "descender": -0.21630859375
+          },
+          "confidence": 1.0,
+          "alignment": "left",
+          "block_number": 2,
+          "line_number": null,
+          "translated_text": null,
+          "initial_translation": null,
+          "verification": null,
+          "translation_status": "pending",
+          "translation_error": null,
+          "direction": [
+            1.0,
+            0.0
+          ],
+          "spans": [
+            {
+              "text": "ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers.",
+              "bbox": [
+                79.89446258544922,
+                148.00735473632812,
+                527.2940063476562,
+                160.50897216796875
+              ],
+              "origin": [
+                79.89446258544922,
+                158.06707763671875
+              ],
+              "font": {
+                "name": "LiberationSerif",
+                "size": 11.29,
+                "color": 0,
+                "flags": 4,
+                "bold": false,
+                "italic": false,
+                "serif": true,
+                "mono": false,
+                "ascender": 0.89111328125,
+                "descender": -0.21630859375
+              },
+              "direction": [
+                1.0,
+                0.0
+              ],
+              "confidence": 1.0,
+              "source_bbox_px": null
+            },
+            {
+              "text": "It contains real, selectable text, headings, a table and a picture, like an everyday document.",
+              "bbox": [
+                79.89446258544922,
+                164.94073486328125,
+                489.6488037109375,
+                177.44235229492188
+              ],
+              "origin": [
+                79.89446258544922,
+                175.00045776367188
+              ],
+              "font": {
+                "name": "LiberationSerif",
+                "size": 11.29,
+                "color": 0,
+                "flags": 4,
+                "bold": false,
+                "italic": false,
+                "serif": true,
+                "mono": false,
+                "ascender": 0.89111328125,
+                "descender": -0.21630859375
+              },
+              "direction": [
+                1.0,
+                0.0
+              ],
+              "confidence": 1.0,
+              "source_bbox_px": null
+            },
+            {
+              "text": "ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers.",
+              "bbox": [
+                79.89446258544922,
+                181.8741455078125,
+                527.2940063476562,
+                194.37574768066406
+              ],
+              "origin": [
+                79.89446258544922,
+                191.93385314941406
+              ],
+              "font": {
+                "name": "LiberationSerif",
+                "size": 11.29,
+                "color": 0,
+                "flags": 4,
+                "bold": false,
+                "italic": false,
+                "serif": true,
+                "mono": false,
+                "ascender": 0.89111328125,
+                "descender": -0.21630859375
+              },
+              "direction": [
+                1.0,
+                0.0
+              ],
+              "confidence": 1.0,
+              "source_bbox_px": null
+            },
+            {
+              "text": "It contains real, selectable text, headings, a table and a picture, like an everyday document.",
+              "bbox": [
+                79.89446258544922,
+                198.80752563476562,
+                489.6488037109375,
+                211.30914306640625
+              ],
+              "origin": [
+                79.89446258544922,
+                208.86724853515625
+              ],
+              "font": {
+                "name": "LiberationSerif",
+                "size": 11.29,
+                "color": 0,
+                "flags": 4,
+                "bold": false,
+                "italic": false,
+                "serif": true,
+                "mono": false,
+                "ascender": 0.89111328125,
+                "descender": -0.21630859375
+              },
+              "direction": [
+                1.0,
+                0.0
+              ],
+              "confidence": 1.0,
+              "source_bbox_px": null
+            },
+            {
+              "text": "ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers.",
+              "bbox": [
+                79.89446258544922,
+                215.74093627929688,
+                527.2940063476562,
+                228.24253845214844
+              ],
+              "origin": [
+                79.89446258544922,
+                225.80064392089844
+              ],
+              "font": {
+                "name": "LiberationSerif",
+                "size": 11.29,
+                "color": 0,
+                "flags": 4,
+                "bold": false,
+                "italic": false,
+                "serif": true,
+                "mono": false,
+                "ascender": 0.89111328125,
+                "descender": -0.21630859375
+              },
+              "direction": [
+                1.0,
+                0.0
+              ],
+              "confidence": 1.0,
+              "source_bbox_px": null
+            },
+            {
+              "text": "It contains real, selectable text, headings, a table and a picture, like an everyday document.",
+              "bbox": [
+                79.89446258544922,
+                232.67431640625,
+                489.6488037109375,
+                245.17593383789062
+              ],
+              "origin": [
+                79.89446258544922,
+                242.73403930664062
+              ],
+              "font": {
+                "name": "LiberationSerif",
+                "size": 11.29,
+                "color": 0,
+                "flags": 4,
+                "bold": false,
+                "italic": false,
+                "serif": true,
+                "mono": false,
+                "ascender": 0.89111328125,
+                "descender": -0.21630859375
+              },
+              "direction": [
+                1.0,
+                0.0
+              ],
+              "confidence": 1.0,
+              "source_bbox_px": null
+            },
+            {
+              "text": "ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers.",
+              "bbox": [
+                79.89446258544922,
+                249.60769653320312,
+                527.2940063476562,
+                262.10931396484375
+              ],
+              "origin": [
+                79.89446258544922,
+                259.66741943359375
+              ],
+              "font": {
+                "name": "LiberationSerif",
+                "size": 11.29,
+                "color": 0,
+                "flags": 4,
+                "bold": false,
+                "italic": false,
+                "serif": true,
+                "mono": false,
+                "ascender": 0.89111328125,
+                "descender": -0.21630859375
+              },
+              "direction": [
+                1.0,
+                0.0
+              ],
+              "confidence": 1.0,
+              "source_bbox_px": null
+            }
+          ],
+          "lines": [
+            {
+              "bbox": [
+                79.89446258544922,
+                148.00735473632812,
+                527.2940063476562,
+                160.50897216796875
+              ],
+              "text": "ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers.",
+              "spans": [
+                {
+                  "text": "ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers.",
+                  "bbox": [
+                    79.89446258544922,
+                    148.00735473632812,
+                    527.2940063476562,
+                    160.50897216796875
+                  ],
+                  "origin": [
+                    79.89446258544922,
+                    158.06707763671875
+                  ],
+                  "font": {
+                    "name": "LiberationSerif",
+                    "size": 11.29,
+                    "color": 0,
+                    "flags": 4,
+                    "bold": false,
+                    "italic": false,
+                    "serif": true,
+                    "mono": false,
+                    "ascender": 0.89111328125,
+                    "descender": -0.21630859375
+                  },
+                  "direction": [
+                    1.0,
+                    0.0
+                  ],
+                  "confidence": 1.0,
+                  "source_bbox_px": null
+                }
+              ]
+            },
+            {
+              "bbox": [
+                79.89446258544922,
+                164.94073486328125,
+                489.6488037109375,
+                177.44235229492188
+              ],
+              "text": "It contains real, selectable text, headings, a table and a picture, like an everyday document.",
+              "spans": [
+                {
+                  "text": "It contains real, selectable text, headings, a table and a picture, like an everyday document.",
+                  "bbox": [
+                    79.89446258544922,
+                    164.94073486328125,
+                    489.6488037109375,
+                    177.44235229492188
+                  ],
+                  "origin": [
+                    79.89446258544922,
+                    175.00045776367188
+                  ],
+                  "font": {
+                    "name": "LiberationSerif",
+                    "size": 11.29,
+                    "color": 0,
+                    "flags": 4,
+                    "bold": false,
+                    "italic": false,
+                    "serif": true,
+                    "mono": false,
+                    "ascender": 0.89111328125,
+                    "descender": -0.21630859375
+                  },
+                  "direction": [
+                    1.0,
+                    0.0
+                  ],
+                  "confidence": 1.0,
+                  "source_bbox_px": null
+                }
+              ]
+            },
+            {
+              "bbox": [
+                79.89446258544922,
+                181.8741455078125,
+                527.2940063476562,
+                194.37574768066406
+              ],
+              "text": "ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers.",
+              "spans": [
+                {
+                  "text": "ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers.",
+                  "bbox": [
+                    79.89446258544922,
+                    181.8741455078125,
+                    527.2940063476562,
+                    194.37574768066406
+                  ],
+                  "origin": [
+                    79.89446258544922,
+                    191.93385314941406
+                  ],
+                  "font": {
+                    "name": "LiberationSerif",
+                    "size": 11.29,
+                    "color": 0,
+                    "flags": 4,
+                    "bold": false,
+                    "italic": false,
+                    "serif": true,
+                    "mono": false,
+                    "ascender": 0.89111328125,
+                    "descender": -0.21630859375
+                  },
+                  "direction": [
+                    1.0,
+                    0.0
+                  ],
+                  "confidence": 1.0,
+                  "source_bbox_px": null
+                }
+              ]
+            },
+            {
+              "bbox": [
+                79.89446258544922,
+                198.80752563476562,
+                489.6488037109375,
+                211.30914306640625
+              ],
+              "text": "It contains real, selectable text, headings, a table and a picture, like an everyday document.",
+              "spans": [
+                {
+                  "text": "It contains real, selectable text, headings, a table and a picture, like an everyday document.",
+                  "bbox": [
+                    79.89446258544922,
+                    198.80752563476562,
+                    489.6488037109375,
+                    211.30914306640625
+                  ],
+                  "origin": [
+                    79.89446258544922,
+                    208.86724853515625
+                  ],
+                  "font": {
+                    "name": "LiberationSerif",
+                    "size": 11.29,
+                    "color": 0,
+                    "flags": 4,
+                    "bold": false,
+                    "italic": false,
+                    "serif": true,
+                    "mono": false,
+                    "ascender": 0.89111328125,
+                    "descender": -0.21630859375
+                  },
+                  "direction": [
+                    1.0,
+                    0.0
+                  ],
+                  "confidence": 1.0,
+                  "source_bbox_px": null
+                }
+              ]
+            },
+            {
+              "bbox": [
+                79.89446258544922,
+                215.74093627929688,
+                527.2940063476562,
+                228.24253845214844
+              ],
+              "text": "ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers.",
+              "spans": [
+                {
+                  "text": "ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers.",
+                  "bbox": [
+                    79.89446258544922,
+                    215.74093627929688,
+                    527.2940063476562,
+                    228.24253845214844
+                  ],
+                  "origin": [
+                    79.89446258544922,
+                    225.80064392089844
+                  ],
+                  "font": {
+                    "name": "LiberationSerif",
+                    "size": 11.29,
+                    "color": 0,
+                    "flags": 4,
+                    "bold": false,
+                    "italic": false,
+                    "serif": true,
+                    "mono": false,
+                    "ascender": 0.89111328125,
+                    "descender": -0.21630859375
+                  },
+                  "direction": [
+                    1.0,
+                    0.0
+                  ],
+                  "confidence": 1.0,
+                  "source_bbox_px": null
+                }
+              ]
+            },
+            {
+              "bbox": [
+                79.89446258544922,
+                232.67431640625,
+                489.6488037109375,
+                245.17593383789062
+              ],
+              "text": "It contains real, selectable text, headings, a table and a picture, like an everyday document.",
+              "spans": [
+                {
+                  "text": "It contains real, selectable text, headings, a table and a picture, like an everyday document.",
+                  "bbox": [
+                    79.89446258544922,
+                    232.67431640625,
+                    489.6488037109375,
+                    245.17593383789062
+                  ],
+                  "origin": [
+                    79.89446258544922,
+                    242.73403930664062
+                  ],
+                  "font": {
+                    "name": "LiberationSerif",
+                    "size": 11.29,
+                    "color": 0,
+                    "flags": 4,
+                    "bold": false,
+                    "italic": false,
+                    "serif": true,
+                    "mono": false,
+                    "ascender": 0.89111328125,
+                    "descender": -0.21630859375
+                  },
+                  "direction": [
+                    1.0,
+                    0.0
+                  ],
+                  "confidence": 1.0,
+                  "source_bbox_px": null
+                }
+              ]
+            },
+            {
+              "bbox": [
+                79.89446258544922,
+                249.60769653320312,
+                527.2940063476562,
+                262.10931396484375
+              ],
+              "text": "ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers.",
+              "spans": [
+                {
+                  "text": "ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers.",
+                  "bbox": [
+                    79.89446258544922,
+                    249.60769653320312,
+                    527.2940063476562,
+                    262.10931396484375
+                  ],
+                  "origin": [
+                    79.89446258544922,
+                    259.66741943359375
+                  ],
+                  "font": {
+                    "name": "LiberationSerif",
+                    "size": 11.29,
+                    "color": 0,
+                    "flags": 4,
+                    "bold": false,
+                    "italic": false,
+                    "serif": true,
+                    "mono": false,
+                    "ascender": 0.89111328125,
+                    "descender": -0.21630859375
+                  },
+                  "direction": [
+                    1.0,
+                    0.0
+                  ],
+                  "confidence": 1.0,
+                  "source_bbox_px": null
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "detected_language": "english",
+          "content_kind": "text",
+          "classification_confidence": 0.99
+        },
+        {
+          "id": "p1-e4",
+          "page_number": 1,
+          "type": "text",
+          "content": "It contains real, selectable text, headings, a table and a picture, like an everyday document.",
+          "bbox": [
+            79.89446258544922,
+            266.5411071777344,
+            489.6488037109375,
+            279.042724609375
+          ],
+          "source": "digital",
+          "font": {
+            "name": "LiberationSerif",
+            "size": 11.29,
+            "color": 0,
+            "flags": 4,
+            "bold": false,
+            "italic": false,
+            "serif": true,
+            "mono": false,
+            "ascender": 0.89111328125,
+            "descender": -0.21630859375
+          },
+          "confidence": 1.0,
+          "alignment": "left",
+          "block_number": 3,
+          "line_number": null,
+          "translated_text": null,
+          "initial_translation": null,
+          "verification": null,
+          "translation_status": "pending",
+          "translation_error": null,
+          "direction": [
+            1.0,
+            0.0
+          ],
+          "spans": [
+            {
+              "text": "It contains real, selectable text, headings, a table and a picture, like an everyday document.",
+              "bbox": [
+                79.89446258544922,
+                266.5411071777344,
+                489.6488037109375,
+                279.042724609375
+              ],
+              "origin": [
+                79.89446258544922,
+                276.600830078125
+              ],
+              "font": {
+                "name": "LiberationSerif",
+                "size": 11.29,
+                "color": 0,
+                "flags": 4,
+                "bold": false,
+                "italic": false,
+                "serif": true,
+                "mono": false,
+                "ascender": 0.89111328125,
+                "descender": -0.21630859375
+              },
+              "direction": [
+                1.0,
+                0.0
+              ],
+              "confidence": 1.0,
+              "source_bbox_px": null
+            }
+          ],
+          "lines": [
+            {
+              "bbox": [
+                79.89446258544922,
+                266.5411071777344,
+                489.6488037109375,
+                279.042724609375
+              ],
+              "text": "It contains real, selectable text, headings, a table and a picture, like an everyday document.",
+              "spans": [
+                {
+                  "text": "It contains real, selectable text, headings, a table and a picture, like an everyday document.",
+                  "bbox": [
+                    79.89446258544922,
+                    266.5411071777344,
+                    489.6488037109375,
+                    279.042724609375
+                  ],
+                  "origin": [
+                    79.89446258544922,
+                    276.600830078125
+                  ],
+                  "font": {
+                    "name": "LiberationSerif",
+                    "size": 11.29,
+                    "color": 0,
+                    "flags": 4,
+                    "bold": false,
+                    "italic": false,
+                    "serif": true,
+                    "mono": false,
+                    "ascender": 0.89111328125,
+                    "descender": -0.21630859375
+                  },
+                  "direction": [
+                    1.0,
+                    0.0
+                  ],
+                  "confidence": 1.0,
+                  "source_bbox_px": null
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "detected_language": "english",
+          "content_kind": "text",
+          "classification_confidence": 0.99
+        },
+        {
+          "id": "p1-e5",
+          "page_number": 1,
+          "type": "text",
+          "content": "ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers. It contains real, selectable text, headings, a table and a picture, like an everyday document.",
+          "bbox": [
+            79.89446258544922,
+            283.4745178222656,
+            527.2940063476562,
+            312.9095153808594
+          ],
+          "source": "digital",
+          "font": {
+            "name": "LiberationSerif",
+            "size": 11.29,
+            "color": 0,
+            "flags": 4,
+            "bold": false,
+            "italic": false,
+            "serif": true,
+            "mono": false,
+            "ascender": 0.89111328125,
+            "descender": -0.21630859375
+          },
+          "confidence": 1.0,
+          "alignment": "left",
+          "block_number": 4,
+          "line_number": null,
+          "translated_text": null,
+          "initial_translation": null,
+          "verification": null,
+          "translation_status": "pending",
+          "translation_error": null,
+          "direction": [
+            1.0,
+            0.0
+          ],
+          "spans": [
+            {
+              "text": "ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers.",
+              "bbox": [
+                79.89446258544922,
+                283.4745178222656,
+                527.2940063476562,
+                295.97613525390625
+              ],
+              "origin": [
+                79.89446258544922,
+                293.53424072265625
+              ],
+              "font": {
+                "name": "LiberationSerif",
+                "size": 11.29,
+                "color": 0,
+                "flags": 4,
+                "bold": false,
+                "italic": false,
+                "serif": true,
+                "mono": false,
+                "ascender": 0.89111328125,
+                "descender": -0.21630859375
+              },
+              "direction": [
+                1.0,
+                0.0
+              ],
+              "confidence": 1.0,
+              "source_bbox_px": null
+            },
+            {
+              "text": "It contains real, selectable text, headings, a table and a picture, like an everyday document.",
+              "bbox": [
+                79.89446258544922,
+                300.40789794921875,
+                489.6488037109375,
+                312.9095153808594
+              ],
+              "origin": [
+                79.89446258544922,
+                310.4676208496094
+              ],
+              "font": {
+                "name": "LiberationSerif",
+                "size": 11.29,
+                "color": 0,
+                "flags": 4,
+                "bold": false,
+                "italic": false,
+                "serif": true,
+                "mono": false,
+                "ascender": 0.89111328125,
+                "descender": -0.21630859375
+              },
+              "direction": [
+                1.0,
+                0.0
+              ],
+              "confidence": 1.0,
+              "source_bbox_px": null
+            }
+          ],
+          "lines": [
+            {
+              "bbox": [
+                79.89446258544922,
+                283.4745178222656,
+                527.2940063476562,
+                295.97613525390625
+              ],
+              "text": "ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers.",
+              "spans": [
+                {
+                  "text": "ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers.",
+                  "bbox": [
+                    79.89446258544922,
+                    283.4745178222656,
+                    527.2940063476562,
+                    295.97613525390625
+                  ],
+                  "origin": [
+                    79.89446258544922,
+                    293.53424072265625
+                  ],
+                  "font": {
+                    "name": "LiberationSerif",
+                    "size": 11.29,
+                    "color": 0,
+                    "flags": 4,
+                    "bold": false,
+                    "italic": false,
+                    "serif": true,
+                    "mono": false,
+                    "ascender": 0.89111328125,
+                    "descender": -0.21630859375
+                  },
+                  "direction": [
+                    1.0,
+                    0.0
+                  ],
+                  "confidence": 1.0,
+                  "source_bbox_px": null
+                }
+              ]
+            },
+            {
+              "bbox": [
+                79.89446258544922,
+                300.40789794921875,
+                489.6488037109375,
+                312.9095153808594
+              ],
+              "text": "It contains real, selectable text, headings, a table and a picture, like an everyday document.",
+              "spans": [
+                {
+                  "text": "It contains real, selectable text, headings, a table and a picture, like an everyday document.",
+                  "bbox": [
+                    79.89446258544922,
+                    300.40789794921875,
+                    489.6488037109375,
+                    312.9095153808594
+                  ],
+                  "origin": [
+                    79.89446258544922,
+                    310.4676208496094
+                  ],
+                  "font": {
+                    "name": "LiberationSerif",
+                    "size": 11.29,
+                    "color": 0,
+                    "flags": 4,
+                    "bold": false,
+                    "italic": false,
+                    "serif": true,
+                    "mono": false,
+                    "ascender": 0.89111328125,
+                    "descender": -0.21630859375
+                  },
+                  "direction": [
+                    1.0,
+                    0.0
+                  ],
+                  "confidence": 1.0,
+                  "source_bbox_px": null
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "detected_language": "english",
+          "content_kind": "text",
+          "classification_confidence": 0.99
+        },
+        {
+          "id": "p1-e6",
+          "page_number": 1,
+          "type": "text",
+          "content": "A simple table",
+          "bbox": [
+            79.89446258544922,
+            332.77264404296875,
+            182.44296264648438,
+            351.5250549316406
+          ],
+          "source": "digital",
+          "font": {
+            "name": "LiberationSerif-Bold",
+            "size": 16.93,
+            "color": 0,
+            "flags": 20,
+            "bold": true,
+            "italic": false,
+            "serif": true,
+            "mono": false,
+            "ascender": 0.89111328125,
+            "descender": -0.21630859375
+          },
+          "confidence": 1.0,
+          "alignment": "left",
+          "block_number": 5,
+          "line_number": null,
+          "translated_text": null,
+          "initial_translation": null,
+          "verification": null,
+          "translation_status": "pending",
+          "translation_error": null,
+          "direction": [
+            1.0,
+            0.0
+          ],
+          "spans": [
+            {
+              "text": "A simple table",
+              "bbox": [
+                79.89446258544922,
+                332.77264404296875,
+                182.44296264648438,
+                351.5250549316406
+              ],
+              "origin": [
+                79.89446258544922,
+                347.8622131347656
+              ],
+              "font": {
+                "name": "LiberationSerif-Bold",
+                "size": 16.93,
+                "color": 0,
+                "flags": 20,
+                "bold": true,
+                "italic": false,
+                "serif": true,
+                "mono": false,
+                "ascender": 0.89111328125,
+                "descender": -0.21630859375
+              },
+              "direction": [
+                1.0,
+                0.0
+              ],
+              "confidence": 1.0,
+              "source_bbox_px": null
+            }
+          ],
+          "lines": [
+            {
+              "bbox": [
+                79.89446258544922,
+                332.77264404296875,
+                182.44296264648438,
+                351.5250549316406
+              ],
+              "text": "A simple table",
+              "spans": [
+                {
+                  "text": "A simple table",
+                  "bbox": [
+                    79.89446258544922,
+                    332.77264404296875,
+                    182.44296264648438,
+                    351.5250549316406
+                  ],
+                  "origin": [
+                    79.89446258544922,
+                    347.8622131347656
+                  ],
+                  "font": {
+                    "name": "LiberationSerif-Bold",
+                    "size": 16.93,
+                    "color": 0,
+                    "flags": 20,
+                    "bold": true,
+                    "italic": false,
+                    "serif": true,
+                    "mono": false,
+                    "ascender": 0.89111328125,
+                    "descender": -0.21630859375
+                  },
+                  "direction": [
+                    1.0,
+                    0.0
+                  ],
+                  "confidence": 1.0,
+                  "source_bbox_px": null
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "detected_language": "english",
+          "content_kind": "text",
+          "classification_confidence": 0.99
+        },
+        {
+          "id": "p1-e7",
+          "page_number": 1,
+          "type": "text",
+          "content": "Item",
+          "bbox": [
+            86.3988265991211,
+            375.9026184082031,
+            108.96540069580078,
+            388.40423583984375
+          ],
+          "source": "digital",
+          "font": {
+            "name": "LiberationSerif-Bold",
+            "size": 11.29,
+            "color": 0,
+            "flags": 20,
+            "bold": true,
+            "italic": false,
+            "serif": true,
+            "mono": false,
+            "ascender": 0.89111328125,
+            "descender": -0.21630859375
+          },
+          "confidence": 1.0,
+          "alignment": "left",
+          "block_number": 6,
+          "line_number": null,
+          "translated_text": null,
+          "initial_translation": null,
+          "verification": null,
+          "translation_status": "pending",
+          "translation_error": null,
+          "direction": [
+            1.0,
+            0.0
+          ],
+          "spans": [
+            {
+              "text": "Item",
+              "bbox": [
+                86.3988265991211,
+                375.9026184082031,
+                108.96540069580078,
+                388.40423583984375
+              ],
+              "origin": [
+                86.3988265991211,
+                385.96234130859375
+              ],
+              "font": {
+                "name": "LiberationSerif-Bold",
+                "size": 11.29,
+                "color": 0,
+                "flags": 20,
+                "bold": true,
+                "italic": false,
+                "serif": true,
+                "mono": false,
+                "ascender": 0.89111328125,
+                "descender": -0.21630859375
+              },
+              "direction": [
+                1.0,
+                0.0
+              ],
+              "confidence": 1.0,
+              "source_bbox_px": null
+            }
+          ],
+          "lines": [
+            {
+              "bbox": [
+                86.3988265991211,
+                375.9026184082031,
+                108.96540069580078,
+                388.40423583984375
+              ],
+              "text": "Item",
+              "spans": [
+                {
+                  "text": "Item",
+                  "bbox": [
+                    86.3988265991211,
+                    375.9026184082031,
+                    108.96540069580078,
+                    388.40423583984375
+                  ],
+                  "origin": [
+                    86.3988265991211,
+                    385.96234130859375
+                  ],
+                  "font": {
+                    "name": "LiberationSerif-Bold",
+                    "size": 11.29,
+                    "color": 0,
+                    "flags": 20,
+                    "bold": true,
+                    "italic": false,
+                    "serif": true,
+                    "mono": false,
+                    "ascender": 0.89111328125,
+                    "descender": -0.21630859375
+                  },
+                  "direction": [
+                    1.0,
+                    0.0
+                  ],
+                  "confidence": 1.0,
+                  "source_bbox_px": null
+                }
+              ]
+            }
+          ],
+          "notes": [
+            "Split from a table-like text block into a separate column/cell."
+          ],
+          "detected_language": "english",
+          "content_kind": "text",
+          "classification_confidence": 0.99
+        },
+        {
+          "id": "p1-e8",
+          "page_number": 1,
+          "type": "text",
+          "content": "Qty",
+          "bbox": [
+            119.71440124511719,
+            375.9026184082031,
+            137.90087890625,
+            388.40423583984375
+          ],
+          "source": "digital",
+          "font": {
+            "name": "LiberationSerif-Bold",
+            "size": 11.29,
+            "color": 0,
+            "flags": 20,
+            "bold": true,
+            "italic": false,
+            "serif": true,
+            "mono": false,
+            "ascender": 0.89111328125,
+            "descender": -0.21630859375
+          },
+          "confidence": 1.0,
+          "alignment": "left",
+          "block_number": 6,
+          "line_number": null,
+          "translated_text": null,
+          "initial_translation": null,
+          "verification": null,
+          "translation_status": "pending",
+          "translation_error": null,
+          "direction": [
+            1.0,
+            0.0
+          ],
+          "spans": [
+            {
+              "text": "Qty",
+              "bbox": [
+                119.71440124511719,
+                375.9026184082031,
+                137.90087890625,
+                388.40423583984375
+              ],
+              "origin": [
+                119.71440124511719,
+                385.96234130859375
+              ],
+              "font": {
+                "name": "LiberationSerif-Bold",
+                "size": 11.29,
+                "color": 0,
+                "flags": 20,
+                "bold": true,
+                "italic": false,
+                "serif": true,
+                "mono": false,
+                "ascender": 0.89111328125,
+                "descender": -0.21630859375
+              },
+              "direction": [
+                1.0,
+                0.0
+              ],
+              "confidence": 1.0,
+              "source_bbox_px": null
+            }
+          ],
+          "lines": [
+            {
+              "bbox": [
+                119.71440124511719,
+                375.9026184082031,
+                137.90087890625,
+                388.40423583984375
+              ],
+              "text": "Qty",
+              "spans": [
+                {
+                  "text": "Qty",
+                  "bbox": [
+                    119.71440124511719,
+                    375.9026184082031,
+                    137.90087890625,
+                    388.40423583984375
+                  ],
+                  "origin": [
+                    119.71440124511719,
+                    385.96234130859375
+                  ],
+                  "font": {
+                    "name": "LiberationSerif-Bold",
+                    "size": 11.29,
+                    "color": 0,
+                    "flags": 20,
+                    "bold": true,
+                    "italic": false,
+                    "serif": true,
+                    "mono": false,
+                    "ascender": 0.89111328125,
+                    "descender": -0.21630859375
+                  },
+                  "direction": [
+                    1.0,
+                    0.0
+                  ],
+                  "confidence": 1.0,
+                  "source_bbox_px": null
+                }
+              ]
+            }
+          ],
+          "notes": [
+            "Split from a table-like text block into a separate column/cell."
+          ],
+          "detected_language": "english",
+          "content_kind": "text",
+          "classification_confidence": 0.99
+        },
+        {
+          "id": "p1-e9",
+          "page_number": 1,
+          "type": "text",
+          "content": "Price",
+          "bbox": [
+            147.2421875,
+            375.9026184082031,
+            172.31491088867188,
+            388.40423583984375
+          ],
+          "source": "digital",
+          "font": {
+            "name": "LiberationSerif-Bold",
+            "size": 11.29,
+            "color": 0,
+            "flags": 20,
+            "bold": true,
+            "italic": false,
+            "serif": true,
+            "mono": false,
+            "ascender": 0.89111328125,
+            "descender": -0.21630859375
+          },
+          "confidence": 1.0,
+          "alignment": "left",
+          "block_number": 6,
+          "line_number": null,
+          "translated_text": null,
+          "initial_translation": null,
+          "verification": null,
+          "translation_status": "pending",
+          "translation_error": null,
+          "direction": [
+            1.0,
+            0.0
+          ],
+          "spans": [
+            {
+              "text": "Price",
+              "bbox": [
+                147.2421875,
+                375.9026184082031,
+                172.31491088867188,
+                388.40423583984375
+              ],
+              "origin": [
+                147.2421875,
+                385.96234130859375
+              ],
+              "font": {
+                "name": "LiberationSerif-Bold",
+                "size": 11.29,
+                "color": 0,
+                "flags": 20,
+                "bold": true,
+                "italic": false,
+                "serif": true,
+                "mono": false,
+                "ascender": 0.89111328125,
+                "descender": -0.21630859375
+              },
+              "direction": [
+                1.0,
+                0.0
+              ],
+              "confidence": 1.0,
+              "source_bbox_px": null
+            }
+          ],
+          "lines": [
+            {
+              "bbox": [
+                147.2421875,
+                375.9026184082031,
+                172.31491088867188,
+                388.40423583984375
+              ],
+              "text": "Price",
+              "spans": [
+                {
+                  "text": "Price",
+                  "bbox": [
+                    147.2421875,
+                    375.9026184082031,
+                    172.31491088867188,
+                    388.40423583984375
+                  ],
+                  "origin": [
+                    147.2421875,
+                    385.96234130859375
+                  ],
+                  "font": {
+                    "name": "LiberationSerif-Bold",
+                    "size": 11.29,
+                    "color": 0,
+                    "flags": 20,
+                    "bold": true,
+                    "italic": false,
+                    "serif": true,
+                    "mono": false,
+                    "ascender": 0.89111328125,
+                    "descender": -0.21630859375
+                  },
+                  "direction": [
+                    1.0,
+                    0.0
+                  ],
+                  "confidence": 1.0,
+                  "source_bbox_px": null
+                }
+              ]
+            }
+          ],
+          "notes": [
+            "Split from a table-like text block into a separate column/cell."
+          ],
+          "detected_language": "english",
+          "content_kind": "text",
+          "classification_confidence": 0.99
+        },
+        {
+          "id": "p1-e10",
+          "page_number": 1,
+          "type": "text",
+          "content": "Pens",
+          "bbox": [
+            84.8333740234375,
+            402.0082702636719,
+            106.15816497802734,
+            414.5098876953125
+          ],
+          "source": "digital",
+          "font": {
+            "name": "LiberationSerif",
+            "size": 11.29,
+            "color": 0,
+            "flags": 4,
+            "bold": false,
+            "italic": false,
+            "serif": true,
+            "mono": false,
+            "ascender": 0.89111328125,
+            "descender": -0.21630859375
+          },
+          "confidence": 1.0,
+          "alignment": "left",
+          "block_number": 7,
+          "line_number": null,
+          "translated_text": null,
+          "initial_translation": null,
+          "verification": null,
+          "translation_status": "pending",
+          "translation_error": null,
+          "direction": [
+            1.0,
+            0.0
+          ],
+          "spans": [
+            {
+              "text": "Pens",
+              "bbox": [
+                84.8333740234375,
+                402.0082702636719,
+                106.15816497802734,
+                414.5098876953125
+              ],
+              "origin": [
+                84.8333740234375,
+                412.0679931640625
+              ],
+              "font": {
+                "name": "LiberationSerif",
+                "size": 11.29,
+                "color": 0,
+                "flags": 4,
+                "bold": false,
+                "italic": false,
+                "serif": true,
+                "mono": false,
+                "ascender": 0.89111328125,
+                "descender": -0.21630859375
+              },
+              "direction": [
+                1.0,
+                0.0
+              ],
+              "confidence": 1.0,
+              "source_bbox_px": null
+            }
+          ],
+          "lines": [
+            {
+              "bbox": [
+                84.8333740234375,
+                402.0082702636719,
+                106.15816497802734,
+                414.5098876953125
+              ],
+              "text": "Pens",
+              "spans": [
+                {
+                  "text": "Pens",
+                  "bbox": [
+                    84.8333740234375,
+                    402.0082702636719,
+                    106.15816497802734,
+                    414.5098876953125
+                  ],
+                  "origin": [
+                    84.8333740234375,
+                    412.0679931640625
+                  ],
+                  "font": {
+                    "name": "LiberationSerif",
+                    "size": 11.29,
+                    "color": 0,
+                    "flags": 4,
+                    "bold": false,
+                    "italic": false,
+                    "serif": true,
+                    "mono": false,
+                    "ascender": 0.89111328125,
+                    "descender": -0.21630859375
+                  },
+                  "direction": [
+                    1.0,
+                    0.0
+                  ],
+                  "confidence": 1.0,
+                  "source_bbox_px": null
+                }
+              ]
+            }
+          ],
+          "notes": [
+            "Split from a table-like text block into a separate column/cell."
+          ],
+          "detected_language": "english",
+          "content_kind": "text",
+          "classification_confidence": 0.99
+        },
+        {
+          "id": "p1-e11",
+          "page_number": 1,
+          "type": "text",
+          "content": "10",
+          "bbox": [
+            119.71440124511719,
+            402.0082702636719,
+            131.0033416748047,
+            414.5098876953125
+          ],
+          "source": "digital",
+          "font": {
+            "name": "LiberationSerif",
+            "size": 11.29,
+            "color": 0,
+            "flags": 4,
+            "bold": false,
+            "italic": false,
+            "serif": true,
+            "mono": false,
+            "ascender": 0.89111328125,
+            "descender": -0.21630859375
+          },
+          "confidence": 1.0,
+          "alignment": "left",
+          "block_number": 7,
+          "line_number": null,
+          "translated_text": null,
+          "initial_translation": null,
+          "verification": null,
+          "translation_status": "pending",
+          "translation_error": null,
+          "direction": [
+            1.0,
+            0.0
+          ],
+          "spans": [
+            {
+              "text": "10",
+              "bbox": [
+                119.71440124511719,
+                402.0082702636719,
+                131.0033416748047,
+                414.5098876953125
+              ],
+              "origin": [
+                119.71440124511719,
+                412.0679931640625
+              ],
+              "font": {
+                "name": "LiberationSerif",
+                "size": 11.29,
+                "color": 0,
+                "flags": 4,
+                "bold": false,
+                "italic": false,
+                "serif": true,
+                "mono": false,
+                "ascender": 0.89111328125,
+                "descender": -0.21630859375
+              },
+              "direction": [
+                1.0,
+                0.0
+              ],
+              "confidence": 1.0,
+              "source_bbox_px": null
+            }
+          ],
+          "lines": [
+            {
+              "bbox": [
+                119.71440124511719,
+                402.0082702636719,
+                131.0033416748047,
+                414.5098876953125
+              ],
+              "text": "10",
+              "spans": [
+                {
+                  "text": "10",
+                  "bbox": [
+                    119.71440124511719,
+                    402.0082702636719,
+                    131.0033416748047,
+                    414.5098876953125
+                  ],
+                  "origin": [
+                    119.71440124511719,
+                    412.0679931640625
+                  ],
+                  "font": {
+                    "name": "LiberationSerif",
+                    "size": 11.29,
+                    "color": 0,
+                    "flags": 4,
+                    "bold": false,
+                    "italic": false,
+                    "serif": true,
+                    "mono": false,
+                    "ascender": 0.89111328125,
+                    "descender": -0.21630859375
+                  },
+                  "direction": [
+                    1.0,
+                    0.0
+                  ],
+                  "confidence": 1.0,
+                  "source_bbox_px": null
+                }
+              ]
+            }
+          ],
+          "notes": [
+            "Split from a table-like text block into a separate column/cell."
+          ],
+          "detected_language": "neutral",
+          "content_kind": "protected",
+          "classification_confidence": 1.0
+        },
+        {
+          "id": "p1-e12",
+          "page_number": 1,
+          "type": "text",
+          "content": "2.50",
+          "bbox": [
+            147.0768280029297,
+            402.0082702636719,
+            166.83245849609375,
+            414.5098876953125
+          ],
+          "source": "digital",
+          "font": {
+            "name": "LiberationSerif",
+            "size": 11.29,
+            "color": 0,
+            "flags": 4,
+            "bold": false,
+            "italic": false,
+            "serif": true,
+            "mono": false,
+            "ascender": 0.89111328125,
+            "descender": -0.21630859375
+          },
+          "confidence": 1.0,
+          "alignment": "left",
+          "block_number": 7,
+          "line_number": null,
+          "translated_text": null,
+          "initial_translation": null,
+          "verification": null,
+          "translation_status": "pending",
+          "translation_error": null,
+          "direction": [
+            1.0,
+            0.0
+          ],
+          "spans": [
+            {
+              "text": "2.50",
+              "bbox": [
+                147.0768280029297,
+                402.0082702636719,
+                166.83245849609375,
+                414.5098876953125
+              ],
+              "origin": [
+                147.0768280029297,
+                412.0679931640625
+              ],
+              "font": {
+                "name": "LiberationSerif",
+                "size": 11.29,
+                "color": 0,
+                "flags": 4,
+                "bold": false,
+                "italic": false,
+                "serif": true,
+                "mono": false,
+                "ascender": 0.89111328125,
+                "descender": -0.21630859375
+              },
+              "direction": [
+                1.0,
+                0.0
+              ],
+              "confidence": 1.0,
+              "source_bbox_px": null
+            }
+          ],
+          "lines": [
+            {
+              "bbox": [
+                147.0768280029297,
+                402.0082702636719,
+                166.83245849609375,
+                414.5098876953125
+              ],
+              "text": "2.50",
+              "spans": [
+                {
+                  "text": "2.50",
+                  "bbox": [
+                    147.0768280029297,
+                    402.0082702636719,
+                    166.83245849609375,
+                    414.5098876953125
+                  ],
+                  "origin": [
+                    147.0768280029297,
+                    412.0679931640625
+                  ],
+                  "font": {
+                    "name": "LiberationSerif",
+                    "size": 11.29,
+                    "color": 0,
+                    "flags": 4,
+                    "bold": false,
+                    "italic": false,
+                    "serif": true,
+                    "mono": false,
+                    "ascender": 0.89111328125,
+                    "descender": -0.21630859375
+                  },
+                  "direction": [
+                    1.0,
+                    0.0
+                  ],
+                  "confidence": 1.0,
+                  "source_bbox_px": null
+                }
+              ]
+            }
+          ],
+          "notes": [
+            "Split from a table-like text block into a separate column/cell."
+          ],
+          "detected_language": "neutral",
+          "content_kind": "protected",
+          "classification_confidence": 1.0
+        },
+        {
+          "id": "p1-e13",
+          "page_number": 1,
+          "type": "text",
+          "content": "Paper",
+          "bbox": [
+            84.8333740234375,
+            428.1139221191406,
+            110.53826904296875,
+            440.61553955078125
+          ],
+          "source": "digital",
+          "font": {
+            "name": "LiberationSerif",
+            "size": 11.29,
+            "color": 0,
+            "flags": 4,
+            "bold": false,
+            "italic": false,
+            "serif": true,
+            "mono": false,
+            "ascender": 0.89111328125,
+            "descender": -0.21630859375
+          },
+          "confidence": 1.0,
+          "alignment": "left",
+          "block_number": 8,
+          "line_number": null,
+          "translated_text": null,
+          "initial_translation": null,
+          "verification": null,
+          "translation_status": "pending",
+          "translation_error": null,
+          "direction": [
+            1.0,
+            0.0
+          ],
+          "spans": [
+            {
+              "text": "Paper",
+              "bbox": [
+                84.8333740234375,
+                428.1139221191406,
+                110.53826904296875,
+                440.61553955078125
+              ],
+              "origin": [
+                84.8333740234375,
+                438.17364501953125
+              ],
+              "font": {
+                "name": "LiberationSerif",
+                "size": 11.29,
+                "color": 0,
+                "flags": 4,
+                "bold": false,
+                "italic": false,
+                "serif": true,
+                "mono": false,
+                "ascender": 0.89111328125,
+                "descender": -0.21630859375
+              },
+              "direction": [
+                1.0,
+                0.0
+              ],
+              "confidence": 1.0,
+              "source_bbox_px": null
+            }
+          ],
+          "lines": [
+            {
+              "bbox": [
+                84.8333740234375,
+                428.1139221191406,
+                110.53826904296875,
+                440.61553955078125
+              ],
+              "text": "Paper",
+              "spans": [
+                {
+                  "text": "Paper",
+                  "bbox": [
+                    84.8333740234375,
+                    428.1139221191406,
+                    110.53826904296875,
+                    440.61553955078125
+                  ],
+                  "origin": [
+                    84.8333740234375,
+                    438.17364501953125
+                  ],
+                  "font": {
+                    "name": "LiberationSerif",
+                    "size": 11.29,
+                    "color": 0,
+                    "flags": 4,
+                    "bold": false,
+                    "italic": false,
+                    "serif": true,
+                    "mono": false,
+                    "ascender": 0.89111328125,
+                    "descender": -0.21630859375
+                  },
+                  "direction": [
+                    1.0,
+                    0.0
+                  ],
+                  "confidence": 1.0,
+                  "source_bbox_px": null
+                }
+              ]
+            }
+          ],
+          "notes": [
+            "Split from a table-like text block into a separate column/cell."
+          ],
+          "detected_language": "english",
+          "content_kind": "text",
+          "classification_confidence": 0.99
+        },
+        {
+          "id": "p1-e14",
+          "page_number": 1,
+          "type": "text",
+          "content": "5",
+          "bbox": [
+            119.71440124511719,
+            428.1139221191406,
+            125.3588638305664,
+            440.61553955078125
+          ],
+          "source": "digital",
+          "font": {
+            "name": "LiberationSerif",
+            "size": 11.29,
+            "color": 0,
+            "flags": 4,
+            "bold": false,
+            "italic": false,
+            "serif": true,
+            "mono": false,
+            "ascender": 0.89111328125,
+            "descender": -0.21630859375
+          },
+          "confidence": 1.0,
+          "alignment": "left",
+          "block_number": 8,
+          "line_number": null,
+          "translated_text": null,
+          "initial_translation": null,
+          "verification": null,
+          "translation_status": "pending",
+          "translation_error": null,
+          "direction": [
+            1.0,
+            0.0
+          ],
+          "spans": [
+            {
+              "text": "5",
+              "bbox": [
+                119.71440124511719,
+                428.1139221191406,
+                125.3588638305664,
+                440.61553955078125
+              ],
+              "origin": [
+                119.71440124511719,
+                438.17364501953125
+              ],
+              "font": {
+                "name": "LiberationSerif",
+                "size": 11.29,
+                "color": 0,
+                "flags": 4,
+                "bold": false,
+                "italic": false,
+                "serif": true,
+                "mono": false,
+                "ascender": 0.89111328125,
+                "descender": -0.21630859375
+              },
+              "direction": [
+                1.0,
+                0.0
+              ],
+              "confidence": 1.0,
+              "source_bbox_px": null
+            }
+          ],
+          "lines": [
+            {
+              "bbox": [
+                119.71440124511719,
+                428.1139221191406,
+                125.3588638305664,
+                440.61553955078125
+              ],
+              "text": "5",
+              "spans": [
+                {
+                  "text": "5",
+                  "bbox": [
+                    119.71440124511719,
+                    428.1139221191406,
+                    125.3588638305664,
+                    440.61553955078125
+                  ],
+                  "origin": [
+                    119.71440124511719,
+                    438.17364501953125
+                  ],
+                  "font": {
+                    "name": "LiberationSerif",
+                    "size": 11.29,
+                    "color": 0,
+                    "flags": 4,
+                    "bold": false,
+                    "italic": false,
+                    "serif": true,
+                    "mono": false,
+                    "ascender": 0.89111328125,
+                    "descender": -0.21630859375
+                  },
+                  "direction": [
+                    1.0,
+                    0.0
+                  ],
+                  "confidence": 1.0,
+                  "source_bbox_px": null
+                }
+              ]
+            }
+          ],
+          "notes": [
+            "Split from a table-like text block into a separate column/cell."
+          ],
+          "detected_language": "neutral",
+          "content_kind": "protected",
+          "classification_confidence": 1.0
+        },
+        {
+          "id": "p1-e15",
+          "page_number": 1,
+          "type": "text",
+          "content": "18.00",
+          "bbox": [
+            147.0768280029297,
+            428.1139221191406,
+            172.4769287109375,
+            440.61553955078125
+          ],
+          "source": "digital",
+          "font": {
+            "name": "LiberationSerif",
+            "size": 11.29,
+            "color": 0,
+            "flags": 4,
+            "bold": false,
+            "italic": false,
+            "serif": true,
+            "mono": false,
+            "ascender": 0.89111328125,
+            "descender": -0.21630859375
+          },
+          "confidence": 1.0,
+          "alignment": "left",
+          "block_number": 8,
+          "line_number": null,
+          "translated_text": null,
+          "initial_translation": null,
+          "verification": null,
+          "translation_status": "pending",
+          "translation_error": null,
+          "direction": [
+            1.0,
+            0.0
+          ],
+          "spans": [
+            {
+              "text": "18.00",
+              "bbox": [
+                147.0768280029297,
+                428.1139221191406,
+                172.4769287109375,
+                440.61553955078125
+              ],
+              "origin": [
+                147.0768280029297,
+                438.17364501953125
+              ],
+              "font": {
+                "name": "LiberationSerif",
+                "size": 11.29,
+                "color": 0,
+                "flags": 4,
+                "bold": false,
+                "italic": false,
+                "serif": true,
+                "mono": false,
+                "ascender": 0.89111328125,
+                "descender": -0.21630859375
+              },
+              "direction": [
+                1.0,
+                0.0
+              ],
+              "confidence": 1.0,
+              "source_bbox_px": null
+            }
+          ],
+          "lines": [
+            {
+              "bbox": [
+                147.0768280029297,
+                428.1139221191406,
+                172.4769287109375,
+                440.61553955078125
+              ],
+              "text": "18.00",
+              "spans": [
+                {
+                  "text": "18.00",
+                  "bbox": [
+                    147.0768280029297,
+                    428.1139221191406,
+                    172.4769287109375,
+                    440.61553955078125
+                  ],
+                  "origin": [
+                    147.0768280029297,
+                    438.17364501953125
+                  ],
+                  "font": {
+                    "name": "LiberationSerif",
+                    "size": 11.29,
+                    "color": 0,
+                    "flags": 4,
+                    "bold": false,
+                    "italic": false,
+                    "serif": true,
+                    "mono": false,
+                    "ascender": 0.89111328125,
+                    "descender": -0.21630859375
+                  },
+                  "direction": [
+                    1.0,
+                    0.0
+                  ],
+                  "confidence": 1.0,
+                  "source_bbox_px": null
+                }
+              ]
+            }
+          ],
+          "notes": [
+            "Split from a table-like text block into a separate column/cell."
+          ],
+          "detected_language": "neutral",
+          "content_kind": "protected",
+          "classification_confidence": 1.0
+        },
+        {
+          "id": "p1-e16",
+          "page_number": 1,
+          "type": "text",
+          "content": "ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers. It contains real, selectable text, headings, a table and a picture, like an everyday document.",
+          "bbox": [
+            79.89446258544922,
+            627.7869262695312,
+            527.2940063476562,
+            657.2218627929688
+          ],
+          "source": "digital",
+          "font": {
+            "name": "LiberationSerif",
+            "size": 11.29,
+            "color": 0,
+            "flags": 4,
+            "bold": false,
+            "italic": false,
+            "serif": true,
+            "mono": false,
+            "ascender": 0.89111328125,
+            "descender": -0.21630859375
+          },
+          "confidence": 1.0,
+          "alignment": "left",
+          "block_number": 9,
+          "line_number": null,
+          "translated_text": null,
+          "initial_translation": null,
+          "verification": null,
+          "translation_status": "pending",
+          "translation_error": null,
+          "direction": [
+            1.0,
+            0.0
+          ],
+          "spans": [
+            {
+              "text": "ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers.",
+              "bbox": [
+                79.89446258544922,
+                627.7869262695312,
+                527.2940063476562,
+                640.2885131835938
+              ],
+              "origin": [
+                79.89446258544922,
+                637.8466186523438
+              ],
+              "font": {
+                "name": "LiberationSerif",
+                "size": 11.29,
+                "color": 0,
+                "flags": 4,
+                "bold": false,
+                "italic": false,
+                "serif": true,
+                "mono": false,
+                "ascender": 0.89111328125,
+                "descender": -0.21630859375
+              },
+              "direction": [
+                1.0,
+                0.0
+              ],
+              "confidence": 1.0,
+              "source_bbox_px": null
+            },
+            {
+              "text": "It contains real, selectable text, headings, a table and a picture, like an everyday document.",
+              "bbox": [
+                79.89446258544922,
+                644.7202758789062,
+                489.6488037109375,
+                657.2218627929688
+              ],
+              "origin": [
+                79.89446258544922,
+                654.7799682617188
+              ],
+              "font": {
+                "name": "LiberationSerif",
+                "size": 11.29,
+                "color": 0,
+                "flags": 4,
+                "bold": false,
+                "italic": false,
+                "serif": true,
+                "mono": false,
+                "ascender": 0.89111328125,
+                "descender": -0.21630859375
+              },
+              "direction": [
+                1.0,
+                0.0
+              ],
+              "confidence": 1.0,
+              "source_bbox_px": null
+            }
+          ],
+          "lines": [
+            {
+              "bbox": [
+                79.89446258544922,
+                627.7869262695312,
+                527.2940063476562,
+                640.2885131835938
+              ],
+              "text": "ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers.",
+              "spans": [
+                {
+                  "text": "ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers.",
+                  "bbox": [
+                    79.89446258544922,
+                    627.7869262695312,
+                    527.2940063476562,
+                    640.2885131835938
+                  ],
+                  "origin": [
+                    79.89446258544922,
+                    637.8466186523438
+                  ],
+                  "font": {
+                    "name": "LiberationSerif",
+                    "size": 11.29,
+                    "color": 0,
+                    "flags": 4,
+                    "bold": false,
+                    "italic": false,
+                    "serif": true,
+                    "mono": false,
+                    "ascender": 0.89111328125,
+                    "descender": -0.21630859375
+                  },
+                  "direction": [
+                    1.0,
+                    0.0
+                  ],
+                  "confidence": 1.0,
+                  "source_bbox_px": null
+                }
+              ]
+            },
+            {
+              "bbox": [
+                79.89446258544922,
+                644.7202758789062,
+                489.6488037109375,
+                657.2218627929688
+              ],
+              "text": "It contains real, selectable text, headings, a table and a picture, like an everyday document.",
+              "spans": [
+                {
+                  "text": "It contains real, selectable text, headings, a table and a picture, like an everyday document.",
+                  "bbox": [
+                    79.89446258544922,
+                    644.7202758789062,
+                    489.6488037109375,
+                    657.2218627929688
+                  ],
+                  "origin": [
+                    79.89446258544922,
+                    654.7799682617188
+                  ],
+                  "font": {
+                    "name": "LiberationSerif",
+                    "size": 11.29,
+                    "color": 0,
+                    "flags": 4,
+                    "bold": false,
+                    "italic": false,
+                    "serif": true,
+                    "mono": false,
+                    "ascender": 0.89111328125,
+                    "descender": -0.21630859375
+                  },
+                  "direction": [
+                    1.0,
+                    0.0
+                  ],
+                  "confidence": 1.0,
+                  "source_bbox_px": null
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "detected_language": "english",
+          "content_kind": "text",
+          "classification_confidence": 0.99
+        },
+        {
+          "id": "p1-e17",
+          "page_number": 1,
+          "type": "text",
+          "content": "ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers.",
+          "bbox": [
+            79.89446258544922,
+            661.6536865234375,
+            527.2940063476562,
+            674.1552734375
+          ],
+          "source": "digital",
+          "font": {
+            "name": "LiberationSerif",
+            "size": 11.29,
+            "color": 0,
+            "flags": 4,
+            "bold": false,
+            "italic": false,
+            "serif": true,
+            "mono": false,
+            "ascender": 0.89111328125,
+            "descender": -0.21630859375
+          },
+          "confidence": 1.0,
+          "alignment": "left",
+          "block_number": 10,
+          "line_number": null,
+          "translated_text": null,
+          "initial_translation": null,
+          "verification": null,
+          "translation_status": "pending",
+          "translation_error": null,
+          "direction": [
+            1.0,
+            0.0
+          ],
+          "spans": [
+            {
+              "text": "ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers.",
+              "bbox": [
+                79.89446258544922,
+                661.6536865234375,
+                527.2940063476562,
+                674.1552734375
+              ],
+              "origin": [
+                79.89446258544922,
+                671.71337890625
+              ],
+              "font": {
+                "name": "LiberationSerif",
+                "size": 11.29,
+                "color": 0,
+                "flags": 4,
+                "bold": false,
+                "italic": false,
+                "serif": true,
+                "mono": false,
+                "ascender": 0.89111328125,
+                "descender": -0.21630859375
+              },
+              "direction": [
+                1.0,
+                0.0
+              ],
+              "confidence": 1.0,
+              "source_bbox_px": null
+            }
+          ],
+          "lines": [
+            {
+              "bbox": [
+                79.89446258544922,
+                661.6536865234375,
+                527.2940063476562,
+                674.1552734375
+              ],
+              "text": "ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers.",
+              "spans": [
+                {
+                  "text": "ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers.",
+                  "bbox": [
+                    79.89446258544922,
+                    661.6536865234375,
+                    527.2940063476562,
+                    674.1552734375
+                  ],
+                  "origin": [
+                    79.89446258544922,
+                    671.71337890625
+                  ],
+                  "font": {
+                    "name": "LiberationSerif",
+                    "size": 11.29,
+                    "color": 0,
+                    "flags": 4,
+                    "bold": false,
+                    "italic": false,
+                    "serif": true,
+                    "mono": false,
+                    "ascender": 0.89111328125,
+                    "descender": -0.21630859375
+                  },
+                  "direction": [
+                    1.0,
+                    0.0
+                  ],
+                  "confidence": 1.0,
+                  "source_bbox_px": null
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "detected_language": "english",
+          "content_kind": "text",
+          "classification_confidence": 0.99
+        },
+        {
+          "id": "p1-e18",
+          "page_number": 1,
+          "type": "text",
+          "content": "It contains real, selectable text, headings, a table and a picture, like an everyday document. ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers.",
+          "bbox": [
+            79.89446258544922,
+            678.5870971679688,
+            527.2940063476562,
+            708.0220336914062
+          ],
+          "source": "digital",
+          "font": {
+            "name": "LiberationSerif",
+            "size": 11.29,
+            "color": 0,
+            "flags": 4,
+            "bold": false,
+            "italic": false,
+            "serif": true,
+            "mono": false,
+            "ascender": 0.89111328125,
+            "descender": -0.21630859375
+          },
+          "confidence": 1.0,
+          "alignment": "left",
+          "block_number": 11,
+          "line_number": null,
+          "translated_text": null,
+          "initial_translation": null,
+          "verification": null,
+          "translation_status": "pending",
+          "translation_error": null,
+          "direction": [
+            1.0,
+            0.0
+          ],
+          "spans": [
+            {
+              "text": "It contains real, selectable text, headings, a table and a picture, like an everyday document.",
+              "bbox": [
+                79.89446258544922,
+                678.5870971679688,
+                489.6488037109375,
+                691.0886840820312
+              ],
+              "origin": [
+                79.89446258544922,
+                688.6467895507812
+              ],
+              "font": {
+                "name": "LiberationSerif",
+                "size": 11.29,
+                "color": 0,
+                "flags": 4,
+                "bold": false,
+                "italic": false,
+                "serif": true,
+                "mono": false,
+                "ascender": 0.89111328125,
+                "descender": -0.21630859375
+              },
+              "direction": [
+                1.0,
+                0.0
+              ],
+              "confidence": 1.0,
+              "source_bbox_px": null
+            },
+            {
+              "text": "ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers.",
+              "bbox": [
+                79.89446258544922,
+                695.5204467773438,
+                527.2940063476562,
+                708.0220336914062
+              ],
+              "origin": [
+                79.89446258544922,
+                705.5801391601562
+              ],
+              "font": {
+                "name": "LiberationSerif",
+                "size": 11.29,
+                "color": 0,
+                "flags": 4,
+                "bold": false,
+                "italic": false,
+                "serif": true,
+                "mono": false,
+                "ascender": 0.89111328125,
+                "descender": -0.21630859375
+              },
+              "direction": [
+                1.0,
+                0.0
+              ],
+              "confidence": 1.0,
+              "source_bbox_px": null
+            }
+          ],
+          "lines": [
+            {
+              "bbox": [
+                79.89446258544922,
+                678.5870971679688,
+                489.6488037109375,
+                691.0886840820312
+              ],
+              "text": "It contains real, selectable text, headings, a table and a picture, like an everyday document.",
+              "spans": [
+                {
+                  "text": "It contains real, selectable text, headings, a table and a picture, like an everyday document.",
+                  "bbox": [
+                    79.89446258544922,
+                    678.5870971679688,
+                    489.6488037109375,
+                    691.0886840820312
+                  ],
+                  "origin": [
+                    79.89446258544922,
+                    688.6467895507812
+                  ],
+                  "font": {
+                    "name": "LiberationSerif",
+                    "size": 11.29,
+                    "color": 0,
+                    "flags": 4,
+                    "bold": false,
+                    "italic": false,
+                    "serif": true,
+                    "mono": false,
+                    "ascender": 0.89111328125,
+                    "descender": -0.21630859375
+                  },
+                  "direction": [
+                    1.0,
+                    0.0
+                  ],
+                  "confidence": 1.0,
+                  "source_bbox_px": null
+                }
+              ]
+            },
+            {
+              "bbox": [
+                79.89446258544922,
+                695.5204467773438,
+                527.2940063476562,
+                708.0220336914062
+              ],
+              "text": "ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers.",
+              "spans": [
+                {
+                  "text": "ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers.",
+                  "bbox": [
+                    79.89446258544922,
+                    695.5204467773438,
+                    527.2940063476562,
+                    708.0220336914062
+                  ],
+                  "origin": [
+                    79.89446258544922,
+                    705.5801391601562
+                  ],
+                  "font": {
+                    "name": "LiberationSerif",
+                    "size": 11.29,
+                    "color": 0,
+                    "flags": 4,
+                    "bold": false,
+                    "italic": false,
+                    "serif": true,
+                    "mono": false,
+                    "ascender": 0.89111328125,
+                    "descender": -0.21630859375
+                  },
+                  "direction": [
+                    1.0,
+                    0.0
+                  ],
+                  "confidence": 1.0,
+                  "source_bbox_px": null
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "detected_language": "english",
+          "content_kind": "text",
+          "classification_confidence": 0.99
+        },
+        {
+          "id": "p1-e19",
+          "page_number": 1,
+          "type": "text",
+          "content": "It contains real, selectable text, headings, a table and a picture, like an everyday document.",
+          "bbox": [
+            79.89446258544922,
+            712.453857421875,
+            489.6488037109375,
+            724.9554443359375
+          ],
+          "source": "digital",
+          "font": {
+            "name": "LiberationSerif",
+            "size": 11.29,
+            "color": 0,
+            "flags": 4,
+            "bold": false,
+            "italic": false,
+            "serif": true,
+            "mono": false,
+            "ascender": 0.89111328125,
+            "descender": -0.21630859375
+          },
+          "confidence": 1.0,
+          "alignment": "left",
+          "block_number": 12,
+          "line_number": null,
+          "translated_text": null,
+          "initial_translation": null,
+          "verification": null,
+          "translation_status": "pending",
+          "translation_error": null,
+          "direction": [
+            1.0,
+            0.0
+          ],
+          "spans": [
+            {
+              "text": "It contains real, selectable text, headings, a table and a picture, like an everyday document.",
+              "bbox": [
+                79.89446258544922,
+                712.453857421875,
+                489.6488037109375,
+                724.9554443359375
+              ],
+              "origin": [
+                79.89446258544922,
+                722.5135498046875
+              ],
+              "font": {
+                "name": "LiberationSerif",
+                "size": 11.29,
+                "color": 0,
+                "flags": 4,
+                "bold": false,
+                "italic": false,
+                "serif": true,
+                "mono": false,
+                "ascender": 0.89111328125,
+                "descender": -0.21630859375
+              },
+              "direction": [
+                1.0,
+                0.0
+              ],
+              "confidence": 1.0,
+              "source_bbox_px": null
+            }
+          ],
+          "lines": [
+            {
+              "bbox": [
+                79.89446258544922,
+                712.453857421875,
+                489.6488037109375,
+                724.9554443359375
+              ],
+              "text": "It contains real, selectable text, headings, a table and a picture, like an everyday document.",
+              "spans": [
+                {
+                  "text": "It contains real, selectable text, headings, a table and a picture, like an everyday document.",
+                  "bbox": [
+                    79.89446258544922,
+                    712.453857421875,
+                    489.6488037109375,
+                    724.9554443359375
+                  ],
+                  "origin": [
+                    79.89446258544922,
+                    722.5135498046875
+                  ],
+                  "font": {
+                    "name": "LiberationSerif",
+                    "size": 11.29,
+                    "color": 0,
+                    "flags": 4,
+                    "bold": false,
+                    "italic": false,
+                    "serif": true,
+                    "mono": false,
+                    "ascender": 0.89111328125,
+                    "descender": -0.21630859375
+                  },
+                  "direction": [
+                    1.0,
+                    0.0
+                  ],
+                  "confidence": 1.0,
+                  "source_bbox_px": null
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "detected_language": "english",
+          "content_kind": "text",
+          "classification_confidence": 0.99
+        },
+        {
+          "id": "p1-e20",
+          "page_number": 1,
+          "type": "text",
+          "content": "ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers.",
+          "bbox": [
+            79.89446258544922,
+            729.3872680664062,
+            527.2940063476562,
+            741.8888549804688
+          ],
+          "source": "digital",
+          "font": {
+            "name": "LiberationSerif",
+            "size": 11.29,
+            "color": 0,
+            "flags": 4,
+            "bold": false,
+            "italic": false,
+            "serif": true,
+            "mono": false,
+            "ascender": 0.89111328125,
+            "descender": -0.21630859375
+          },
+          "confidence": 1.0,
+          "alignment": "left",
+          "block_number": 13,
+          "line_number": null,
+          "translated_text": null,
+          "initial_translation": null,
+          "verification": null,
+          "translation_status": "pending",
+          "translation_error": null,
+          "direction": [
+            1.0,
+            0.0
+          ],
+          "spans": [
+            {
+              "text": "ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers.",
+              "bbox": [
+                79.89446258544922,
+                729.3872680664062,
+                527.2940063476562,
+                741.8888549804688
+              ],
+              "origin": [
+                79.89446258544922,
+                739.4469604492188
+              ],
+              "font": {
+                "name": "LiberationSerif",
+                "size": 11.29,
+                "color": 0,
+                "flags": 4,
+                "bold": false,
+                "italic": false,
+                "serif": true,
+                "mono": false,
+                "ascender": 0.89111328125,
+                "descender": -0.21630859375
+              },
+              "direction": [
+                1.0,
+                0.0
+              ],
+              "confidence": 1.0,
+              "source_bbox_px": null
+            }
+          ],
+          "lines": [
+            {
+              "bbox": [
+                79.89446258544922,
+                729.3872680664062,
+                527.2940063476562,
+                741.8888549804688
+              ],
+              "text": "ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers.",
+              "spans": [
+                {
+                  "text": "ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers.",
+                  "bbox": [
+                    79.89446258544922,
+                    729.3872680664062,
+                    527.2940063476562,
+                    741.8888549804688
+                  ],
+                  "origin": [
+                    79.89446258544922,
+                    739.4469604492188
+                  ],
+                  "font": {
+                    "name": "LiberationSerif",
+                    "size": 11.29,
+                    "color": 0,
+                    "flags": 4,
+                    "bold": false,
+                    "italic": false,
+                    "serif": true,
+                    "mono": false,
+                    "ascender": 0.89111328125,
+                    "descender": -0.21630859375
+                  },
+                  "direction": [
+                    1.0,
+                    0.0
+                  ],
+                  "confidence": 1.0,
+                  "source_bbox_px": null
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "detected_language": "english",
+          "content_kind": "text",
+          "classification_confidence": 0.99
+        }
+      ],
+      "digital_char_count": 1932,
+      "text_area_ratio": 0.2342,
+      "image_area_ratio": 0.1461,
+      "image_count": 1,
+      "drawing_count": 24,
+      "ocr_used": false,
+      "ocr_confidence": null,
+      "ocr_languages": null,
+      "ocr_low_confidence_words": 0,
+      "ocr_invalid_bbox_words": 0,
+      "ocr_clipped_bbox_words": 0,
+      "ocr_effective_dpi": null,
+      "ocr_preprocessing": [],
+      "ocr_rotation_correction": 0,
+      "ocr_detected_language": null,
+      "signature_regions": [],
+      "warnings": []
+    },
+    {
+      "page_number": 2,
+      "width": 612.0,
+      "height": 792.0,
+      "rotation": 0,
+      "page_type": "digital",
+      "source": "digital",
+      "elements": [
+        {
+          "id": "p2-e1",
+          "page_number": 2,
+          "type": "text",
+          "content": "It contains real, selectable text, headings, a table and a picture, like an everyday document. ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers.",
+          "bbox": [
+            79.89446258544922,
+            49.934852600097656,
+            527.2940063476562,
+            79.36981201171875
+          ],
+          "source": "digital",
+          "font": {
+            "name": "LiberationSerif",
+            "size": 11.29,
+            "color": 0,
+            "flags": 4,
+            "bold": false,
+            "italic": false,
+            "serif": true,
+            "mono": false,
+            "ascender": 0.89111328125,
+            "descender": -0.21630859375
+          },
+          "confidence": 1.0,
+          "alignment": "left",
+          "block_number": 0,
+          "line_number": null,
+          "translated_text": null,
+          "initial_translation": null,
+          "verification": null,
+          "translation_status": "pending",
+          "translation_error": null,
+          "direction": [
+            1.0,
+            0.0
+          ],
+          "spans": [
+            {
+              "text": "It contains real, selectable text, headings, a table and a picture, like an everyday document.",
+              "bbox": [
+                79.89446258544922,
+                49.934852600097656,
+                489.6488037109375,
+                62.43646240234375
+              ],
+              "origin": [
+                79.89446258544922,
+                59.99456787109375
+              ],
+              "font": {
+                "name": "LiberationSerif",
+                "size": 11.29,
+                "color": 0,
+                "flags": 4,
+                "bold": false,
+                "italic": false,
+                "serif": true,
+                "mono": false,
+                "ascender": 0.89111328125,
+                "descender": -0.21630859375
+              },
+              "direction": [
+                1.0,
+                0.0
+              ],
+              "confidence": 1.0,
+              "source_bbox_px": null
+            },
+            {
+              "text": "ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers.",
+              "bbox": [
+                79.89446258544922,
+                66.86820220947266,
+                527.2940063476562,
+                79.36981201171875
+              ],
+              "origin": [
+                79.89446258544922,
+                76.92791748046875
+              ],
+              "font": {
+                "name": "LiberationSerif",
+                "size": 11.29,
+                "color": 0,
+                "flags": 4,
+                "bold": false,
+                "italic": false,
+                "serif": true,
+                "mono": false,
+                "ascender": 0.89111328125,
+                "descender": -0.21630859375
+              },
+              "direction": [
+                1.0,
+                0.0
+              ],
+              "confidence": 1.0,
+              "source_bbox_px": null
+            }
+          ],
+          "lines": [
+            {
+              "bbox": [
+                79.89446258544922,
+                49.934852600097656,
+                489.6488037109375,
+                62.43646240234375
+              ],
+              "text": "It contains real, selectable text, headings, a table and a picture, like an everyday document.",
+              "spans": [
+                {
+                  "text": "It contains real, selectable text, headings, a table and a picture, like an everyday document.",
+                  "bbox": [
+                    79.89446258544922,
+                    49.934852600097656,
+                    489.6488037109375,
+                    62.43646240234375
+                  ],
+                  "origin": [
+                    79.89446258544922,
+                    59.99456787109375
+                  ],
+                  "font": {
+                    "name": "LiberationSerif",
+                    "size": 11.29,
+                    "color": 0,
+                    "flags": 4,
+                    "bold": false,
+                    "italic": false,
+                    "serif": true,
+                    "mono": false,
+                    "ascender": 0.89111328125,
+                    "descender": -0.21630859375
+                  },
+                  "direction": [
+                    1.0,
+                    0.0
+                  ],
+                  "confidence": 1.0,
+                  "source_bbox_px": null
+                }
+              ]
+            },
+            {
+              "bbox": [
+                79.89446258544922,
+                66.86820220947266,
+                527.2940063476562,
+                79.36981201171875
+              ],
+              "text": "ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers.",
+              "spans": [
+                {
+                  "text": "ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers.",
+                  "bbox": [
+                    79.89446258544922,
+                    66.86820220947266,
+                    527.2940063476562,
+                    79.36981201171875
+                  ],
+                  "origin": [
+                    79.89446258544922,
+                    76.92791748046875
+                  ],
+                  "font": {
+                    "name": "LiberationSerif",
+                    "size": 11.29,
+                    "color": 0,
+                    "flags": 4,
+                    "bold": false,
+                    "italic": false,
+                    "serif": true,
+                    "mono": false,
+                    "ascender": 0.89111328125,
+                    "descender": -0.21630859375
+                  },
+                  "direction": [
+                    1.0,
+                    0.0
+                  ],
+                  "confidence": 1.0,
+                  "source_bbox_px": null
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "detected_language": "english",
+          "content_kind": "text",
+          "classification_confidence": 0.99
+        },
+        {
+          "id": "p2-e2",
+          "page_number": 2,
+          "type": "text",
+          "content": "It contains real, selectable text, headings, a table and a picture, like an everyday document.",
+          "bbox": [
+            79.89446258544922,
+            83.8016128540039,
+            489.6488037109375,
+            96.30322265625
+          ],
+          "source": "digital",
+          "font": {
+            "name": "LiberationSerif",
+            "size": 11.29,
+            "color": 0,
+            "flags": 4,
+            "bold": false,
+            "italic": false,
+            "serif": true,
+            "mono": false,
+            "ascender": 0.89111328125,
+            "descender": -0.21630859375
+          },
+          "confidence": 1.0,
+          "alignment": "left",
+          "block_number": 1,
+          "line_number": null,
+          "translated_text": null,
+          "initial_translation": null,
+          "verification": null,
+          "translation_status": "pending",
+          "translation_error": null,
+          "direction": [
+            1.0,
+            0.0
+          ],
+          "spans": [
+            {
+              "text": "It contains real, selectable text, headings, a table and a picture, like an everyday document.",
+              "bbox": [
+                79.89446258544922,
+                83.8016128540039,
+                489.6488037109375,
+                96.30322265625
+              ],
+              "origin": [
+                79.89446258544922,
+                93.861328125
+              ],
+              "font": {
+                "name": "LiberationSerif",
+                "size": 11.29,
+                "color": 0,
+                "flags": 4,
+                "bold": false,
+                "italic": false,
+                "serif": true,
+                "mono": false,
+                "ascender": 0.89111328125,
+                "descender": -0.21630859375
+              },
+              "direction": [
+                1.0,
+                0.0
+              ],
+              "confidence": 1.0,
+              "source_bbox_px": null
+            }
+          ],
+          "lines": [
+            {
+              "bbox": [
+                79.89446258544922,
+                83.8016128540039,
+                489.6488037109375,
+                96.30322265625
+              ],
+              "text": "It contains real, selectable text, headings, a table and a picture, like an everyday document.",
+              "spans": [
+                {
+                  "text": "It contains real, selectable text, headings, a table and a picture, like an everyday document.",
+                  "bbox": [
+                    79.89446258544922,
+                    83.8016128540039,
+                    489.6488037109375,
+                    96.30322265625
+                  ],
+                  "origin": [
+                    79.89446258544922,
+                    93.861328125
+                  ],
+                  "font": {
+                    "name": "LiberationSerif",
+                    "size": 11.29,
+                    "color": 0,
+                    "flags": 4,
+                    "bold": false,
+                    "italic": false,
+                    "serif": true,
+                    "mono": false,
+                    "ascender": 0.89111328125,
+                    "descender": -0.21630859375
+                  },
+                  "direction": [
+                    1.0,
+                    0.0
+                  ],
+                  "confidence": 1.0,
+                  "source_bbox_px": null
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "detected_language": "english",
+          "content_kind": "text",
+          "classification_confidence": 0.99
+        },
+        {
+          "id": "p2-e3",
+          "page_number": 2,
+          "type": "text",
+          "content": "ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers.",
+          "bbox": [
+            79.89446258544922,
+            100.73502349853516,
+            527.2940063476562,
+            113.23663330078125
+          ],
+          "source": "digital",
+          "font": {
+            "name": "LiberationSerif",
+            "size": 11.29,
+            "color": 0,
+            "flags": 4,
+            "bold": false,
+            "italic": false,
+            "serif": true,
+            "mono": false,
+            "ascender": 0.89111328125,
+            "descender": -0.21630859375
+          },
+          "confidence": 1.0,
+          "alignment": "left",
+          "block_number": 2,
+          "line_number": null,
+          "translated_text": null,
+          "initial_translation": null,
+          "verification": null,
+          "translation_status": "pending",
+          "translation_error": null,
+          "direction": [
+            1.0,
+            0.0
+          ],
+          "spans": [
+            {
+              "text": "ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers.",
+              "bbox": [
+                79.89446258544922,
+                100.73502349853516,
+                527.2940063476562,
+                113.23663330078125
+              ],
+              "origin": [
+                79.89446258544922,
+                110.79473876953125
+              ],
+              "font": {
+                "name": "LiberationSerif",
+                "size": 11.29,
+                "color": 0,
+                "flags": 4,
+                "bold": false,
+                "italic": false,
+                "serif": true,
+                "mono": false,
+                "ascender": 0.89111328125,
+                "descender": -0.21630859375
+              },
+              "direction": [
+                1.0,
+                0.0
+              ],
+              "confidence": 1.0,
+              "source_bbox_px": null
+            }
+          ],
+          "lines": [
+            {
+              "bbox": [
+                79.89446258544922,
+                100.73502349853516,
+                527.2940063476562,
+                113.23663330078125
+              ],
+              "text": "ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers.",
+              "spans": [
+                {
+                  "text": "ToolPeasy sample PDF. This file is free to use for testing uploads, viewers, converters and printers.",
+                  "bbox": [
+                    79.89446258544922,
+                    100.73502349853516,
+                    527.2940063476562,
+                    113.23663330078125
+                  ],
+                  "origin": [
+                    79.89446258544922,
+                    110.79473876953125
+                  ],
+                  "font": {
+                    "name": "LiberationSerif",
+                    "size": 11.29,
+                    "color": 0,
+                    "flags": 4,
+                    "bold": false,
+                    "italic": false,
+                    "serif": true,
+                    "mono": false,
+                    "ascender": 0.89111328125,
+                    "descender": -0.21630859375
+                  },
+                  "direction": [
+                    1.0,
+                    0.0
+                  ],
+                  "confidence": 1.0,
+                  "source_bbox_px": null
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "detected_language": "english",
+          "content_kind": "text",
+          "classification_confidence": 0.99
+        },
+        {
+          "id": "p2-e4",
+          "page_number": 2,
+          "type": "text",
+          "content": "It contains real, selectable text, headings, a table and a picture, like an everyday document.",
+          "bbox": [
+            79.89446258544922,
+            117.6684341430664,
+            489.6488037109375,
+            130.1700439453125
+          ],
+          "source": "digital",
+          "font": {
+            "name": "LiberationSerif",
+            "size": 11.29,
+            "color": 0,
+            "flags": 4,
+            "bold": false,
+            "italic": false,
+            "serif": true,
+            "mono": false,
+            "ascender": 0.89111328125,
+            "descender": -0.21630859375
+          },
+          "confidence": 1.0,
+          "alignment": "left",
+          "block_number": 3,
+          "line_number": null,
+          "translated_text": null,
+          "initial_translation": null,
+          "verification": null,
+          "translation_status": "pending",
+          "translation_error": null,
+          "direction": [
+            1.0,
+            0.0
+          ],
+          "spans": [
+            {
+              "text": "It contains real, selectable text, headings, a table and a picture, like an everyday document.",
+              "bbox": [
+                79.89446258544922,
+                117.6684341430664,
+                489.6488037109375,
+                130.1700439453125
+              ],
+              "origin": [
+                79.89446258544922,
+                127.7281494140625
+              ],
+              "font": {
+                "name": "LiberationSerif",
+                "size": 11.29,
+                "color": 0,
+                "flags": 4,
+                "bold": false,
+                "italic": false,
+                "serif": true,
+                "mono": false,
+                "ascender": 0.89111328125,
+                "descender": -0.21630859375
+              },
+              "direction": [
+                1.0,
+                0.0
+              ],
+              "confidence": 1.0,
+              "source_bbox_px": null
+            }
+          ],
+          "lines": [
+            {
+              "bbox": [
+                79.89446258544922,
+                117.6684341430664,
+                489.6488037109375,
+                130.1700439453125
+              ],
+              "text": "It contains real, selectable text, headings, a table and a picture, like an everyday document.",
+              "spans": [
+                {
+                  "text": "It contains real, selectable text, headings, a table and a picture, like an everyday document.",
+                  "bbox": [
+                    79.89446258544922,
+                    117.6684341430664,
+                    489.6488037109375,
+                    130.1700439453125
+                  ],
+                  "origin": [
+                    79.89446258544922,
+                    127.7281494140625
+                  ],
+                  "font": {
+                    "name": "LiberationSerif",
+                    "size": 11.29,
+                    "color": 0,
+                    "flags": 4,
+                    "bold": false,
+                    "italic": false,
+                    "serif": true,
+                    "mono": false,
+                    "ascender": 0.89111328125,
+                    "descender": -0.21630859375
+                  },
+                  "direction": [
+                    1.0,
+                    0.0
+                  ],
+                  "confidence": 1.0,
+                  "source_bbox_px": null
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "detected_language": "english",
+          "content_kind": "text",
+          "classification_confidence": 0.99
+        }
+      ],
+      "digital_char_count": 484,
+      "text_area_ratio": 0.0548,
+      "image_area_ratio": 0.0,
+      "image_count": 0,
+      "drawing_count": 0,
+      "ocr_used": false,
+      "ocr_confidence": null,
+      "ocr_languages": null,
+      "ocr_low_confidence_words": 0,
+      "ocr_invalid_bbox_words": 0,
+      "ocr_clipped_bbox_words": 0,
+      "ocr_effective_dpi": null,
+      "ocr_preprocessing": [],
+      "ocr_rotation_correction": 0,
+      "ocr_detected_language": null,
+      "signature_regions": [],
+      "warnings": []
+    }
+  ],
+  "source_language": "eng",
+  "target_language": "npi",
+  "direction": "en_to_ne",
+  "coordinate_space": "unrotated_pdf_points",
+  "created_at": "2026-12-29T11:05:51.778708+00:00",
+  "warnings": [],
+  "metadata": {
+    "ocr_enabled": true,
+    "ocr_languages": "nep+eng",
+    "ocr_dpi": 300,
+    "min_digital_text_chars": 20,
+    "digital_pages": 2,
+    "scanned_pages": 0,
+    "mixed_pages": 0,
+    "text_elements": 24,
+    "ambiguous_elements": 0
+  }
+}

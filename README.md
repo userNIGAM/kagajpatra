@@ -23,12 +23,13 @@ required.
   - `en_to_ne` — English → Nepali (`eng_Latn` → `npi_Deva`)
 - Original text preserved separately from translated text in layout JSON.
 - Reconstructed PDF download, original/translated preview, layout JSON export, TXT copy/download.
+- Machine-translated elements are shown side by side for human review; PDF download remains disabled until review is confirmed and critical layout checks pass.
 - Real job progress and warnings (no fake progress bars).
 
 ## Not supported / known limitations
 
 - Perfect layout preservation is best-effort. Complex forms, handwritten text, overlapping text layers, and heavily stylized PDFs may need manual review.
-- OCR is raster-based: scanned text pixels are covered with sampled background color before inserting translated text. This preserves the rest of the page image but is not perfect inpainting.
+- OCR is raster-based: scanned text is removed with tightly padded word-region masks and sampled surrounding colors before translated text is inserted. Complex textures or graphics crossing a word region may still be affected; this is not inpainting.
 - NLLB-200 distilled 600M is **CC-BY-NC-4.0** (non-commercial). Review license before commercial use.
 - Translation can expand text. The reconstructor keeps the original font size first, wraps the text, expands the box horizontally/vertically into free space, tightens line spacing, then applies small font reductions; truncation is the explicit last resort.
 - Non-horizontal text is retained in its original orientation and reported as untranslated; the current text reconstruction path only replaces horizontal text.
@@ -128,7 +129,41 @@ Important limitation: NLLB-200 is released under **CC-BY-NC-4.0**, which is a
 non-commercial license. Review the model license before commercial deployment.
 IndicTrans2 is an MIT-licensed alternative, but it uses separate directional
 checkpoints and its toolkit/preprocessing compatibility needs to be verified
-before switching.
+before switching. HPLT v2.0 Nepali-English checkpoints are distributed in Marian
+format; the built-in `hplt` provider reports them as unavailable until they are
+converted to Hugging Face format. Neither alternative is selected silently, and
+neither is quality-certified without a reviewed benchmark corpus.
+
+### Conservative Nepali-to-English behaviour
+
+Script detection is not language detection. During `ne_to_en` conversion, each
+element is classified using Nepali function words, lexicon, inflectional
+suffixes, and Hindi counter-evidence. Elements without enough Nepali evidence
+(for example a standalone name, a Hindi quotation, or a short ambiguous label)
+are preserved in the original script and counted as
+`ambiguous_language_elements` in the job analysis. English and numeric content
+is protected. This trades some recall for a much lower risk of translating a
+name or another language as Nepali. Deliberately preserved elements are
+reported as informational validation notes (`ambiguous_language_preserved`),
+not as failed translations, so they do not block the download or mark the job
+critical.
+
+Known administrative field labels (`पत्र संख्या`, `मिति`, `नाम`, `विषय`,
+`सन्दर्भ`, and similar) are rebuilt deterministically when the value is only
+digits, dates, identifiers, or Latin text. This keeps structured values intact
+and avoids a very short line being replaced by a hallucinated sentence.
+
+### Signature handling
+
+A detected signature widget, or a signature/signatory label with adjacent ink,
+is replaced with the literal `[signature]` only when its confidence meets
+`KACHUWA_SIGNATURE_AUTO_REPLACE_MIN_CONFIDENCE` (default `0.85`). Lower-confidence
+candidates are reported as `uncertain` and left untouched. Printed names,
+signature labels, stamps, logos, and ordinary handwriting are preserved; the
+visible signature region is redacted selectively. Redaction removes compact ink
+inside the accepted region, but keeps a larger crossing drawing (such as a table
+border) intact and warns for review. Intentionally removed signature ink is not
+reported as missing page artwork.
 
 The engine is lazy-loaded. The API and all mocked tests can start without
 PyTorch; the model is loaded on the first translation (or by the warmup route).
@@ -290,6 +325,11 @@ Returns service health and the PDF upload limit.
 Returns the configured model, device, dtype, whether it is loaded, supported
 directions, and the active generation limits. It does not load the model.
 
+### `GET /api/translation/verification/status`
+
+Returns whether optional verification is enabled, the selected provider/model,
+and whether the provider is configured. It does not load a local verifier.
+
 ### `POST /api/pdf/extract`
 
 Multipart form field: `file` (PDF).
@@ -339,6 +379,10 @@ Includes:
   `elapsed_seconds`
 - `analysis` — digital/scanned/mixed/empty pages, OCR pages, mean OCR confidence
 - `translation` — counts, model/provider, elapsed time, error
+- `translation.review_status` — `not_required`, `required`, or `reviewed`;
+  each review item retains its element ID, source text, original box,
+  machine translation, editable translation, and `pending` / `accepted` /
+  `corrected` status.
 - `reconstruction` — inserted/skipped elements; expanded, font-reduced,
   spacing-adjusted, shifted, truncated and overlapping element counts; image /
   vector preservation counts; output size
@@ -356,7 +400,26 @@ Returns a PNG rendered by the backend.
 
 Downloads the reconstructed PDF with translated text in place as
 `application/pdf` with an `attachment` content disposition. The filename is
-`<original-stem>_translated.pdf`. Returns HTTP `409` before the job is complete.
+`<original-stem>_translated.pdf`. Returns HTTP `409` until the job is complete,
+critical PDF checks pass, and required human translation review is confirmed.
+
+### `POST /api/pdf/jobs/{job_id}/review`
+
+Rebuilds and revalidates the PDF after every translated element has been
+accepted or corrected. Translation review and PDF layout validation are
+separate: recording review never overrides critical layout errors.
+
+### `POST /api/pdf/jobs/{job_id}/review/items/{element_id}/accept`
+
+Marks one machine translation as accepted without changing its source text,
+element ID, or original bounding box.
+
+### `PUT /api/pdf/jobs/{job_id}/review/items/{element_id}`
+
+Accepts JSON `{"translated_text": "..."}`. Saves the correction against that
+element ID, preserves the source and original box, then rebuilds and revalidates
+the PDF. Missing elements, truncation, overlaps, or other critical validation
+errors continue to block download.
 
 ### `GET /api/pdf/jobs/{job_id}/layout`
 
@@ -389,9 +452,13 @@ HTTP `503` if loading fails.
 - Digital elements use PyMuPDF blocks/lines/spans. Same-row table cells separated
   by wide gaps are split into separate elements so translations do not flow
   across borders.
-- Scanned pages are rendered at 300 DPI and processed with Tesseract
-  (`nep+eng`, PSM 3 by default). OCR word boxes are grouped into lines and
-  mapped back to unrotated PDF coordinates.
+- Scanned pages are rendered at the configured DPI and processed with Tesseract
+  (`nep+eng`, PSM 3 by default). Low-effective-resolution pages may receive a
+  grayscale/contrast enhancement pass; the original OCR result is retained if
+  enhancement materially reduces word coverage. Orientation correction is
+  applied only when Tesseract's orientation confidence meets the configured
+  threshold. Word confidence and source-pixel/PDF-coordinate boxes are retained
+  and grouped into lines.
 - Element IDs are stable (`p<page>-e<n>`). Translation updates `translated_text`
   and status but never replaces `content`.
 - Long text is split at paragraph and sentence boundaries, translated in order,
@@ -402,7 +469,8 @@ HTTP `503` if loading fails.
   job fails with a clear error and the layout/original text remains available.
 - Reconstruction uses the original PDF as the page background and redacts only
   translated digital text. Images and vector graphics are left intact. OCR text
-  pixels are covered using sampled surrounding colors.
+  pixels are covered with per-word regions using sampled surrounding colors;
+  complex backgrounds remain a limitation.
 - Translated text is inserted with a Unicode/Devanagari font. Fitting is
   font-size-first: keep the original size and wrap, expand into free horizontal
   and vertical space, tighten line spacing, then apply minor/significant font
@@ -457,13 +525,40 @@ The fast suite covers:
 - original-text preservation when translation fails;
 - a gated real NLLB translation in both directions.
 
+## Quality and review tooling
+
+Two offline review tools live in `backend/tools/`. Neither runs during a normal
+conversion.
+
+`benchmark_translation.py` compares a configured provider with a JSON reference
+file and reports protected-value and terminology checks. A report is labelled
+**EXPLORATORY ONLY** unless the reference file is marked `"reviewed": true`, so an
+unreviewed or synthetic corpus can never be presented as a model ranking.
+
+```powershell
+cd backend
+.\venv\Scripts\python.exe -m tools.benchmark_translation `
+  --reference tools/reference_example.json --run --output report.json
+```
+
+`compare_pdfs.py` renders the original and translated pages, masks translation
+boxes from the layout JSON, and reports pixel differences outside the text
+regions (images, stamps, logos, rules, and geometry). It saves diff PNGs and
+never claims exact visual preservation.
+
+```powershell
+.\venv\Scripts\python.exe -m tools.compare_pdfs `
+  original.pdf translated.pdf --layout layout.json `
+  --diff-dir diffs --report visual-report.json
+```
+
 ## Configuration reference
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `KACHUWA_CORS_ORIGINS` | `http://localhost:3000,http://127.0.0.1:3000` | Allowed frontend origins |
 | `KACHUWA_MAX_PDF_BYTES` | `26214400` | Upload limit (25 MB) |
-| `KACHUWA_TRANSLATION_PROVIDER` | `nllb` | Built-in provider name |
+| `KACHUWA_TRANSLATION_PROVIDER` | `nllb` | `nllb`, `hplt`, or `indictrans2`; never substituted silently |
 | `KACHUWA_TRANSLATION_MODEL` | `facebook/nllb-200-distilled-600M` | Hugging Face model id |
 | `KACHUWA_TRANSLATION_DEVICE` | `cpu` | `cpu` or a CUDA device |
 | `KACHUWA_TRANSLATION_DTYPE` | `float32` | `float32`, `float16`, `bfloat16`, `auto` |
@@ -481,6 +576,11 @@ The fast suite covers:
 | `KACHUWA_OCR_DPI` | `300` | OCR render resolution |
 | `KACHUWA_OCR_PSM` | `3` | Tesseract page segmentation mode |
 | `KACHUWA_OCR_MIN_CONFIDENCE` | `40` | Low-confidence warning threshold (%) |
+| `KACHUWA_OCR_PREPROCESS` | `1` | Enable conditional low-resolution enhancement |
+| `KACHUWA_OCR_PREPROCESS_LOW_DPI` | `150` | Effective-DPI threshold for enhancement |
+| `KACHUWA_OCR_DETECT_ORIENTATION` | `1` | Enable confidence-gated Tesseract orientation detection |
+| `KACHUWA_OCR_ORIENTATION_MIN_CONFIDENCE` | `10` | Minimum OSD confidence for rotation correction |
+| `KACHUWA_SIGNATURE_AUTO_REPLACE_MIN_CONFIDENCE` | `0.85` | Minimum confidence before a signature candidate is redacted and replaced with `[signature]` |
 | `KACHUWA_MIN_DIGITAL_TEXT_CHARS` | `20` | Below this, pages are treated as scanned/sparse |
 | `KACHUWA_TRANSLATION_BATCH_SIZE` | `1` | Consecutive element batch size (1 = one call per element) |
 | `KACHUWA_RECONSTRUCTION_MIN_FONT_SCALE` | `0.55` | Minimum shrink factor before truncation |
@@ -492,6 +592,22 @@ The fast suite covers:
 | `KACHUWA_JOB_TTL_SECONDS` | `7200` | Cleanup age for finished jobs |
 | `KACHUWA_JOB_TIMEOUT_SECONDS` | `3600` | Maximum processing time per job |
 | `KACHUWA_MAX_CONCURRENT_JOBS` | `1` | Worker limit (CPU-friendly default) |
+| `KACHUWA_VERIFICATION_ENABLED` | `0` | Opt in to remote Gemini checks for both translation directions |
+| `KACHUWA_VERIFICATION_PROVIDER` | `gemini` | Remote Gemini verifier only |
+| `KACHUWA_VERIFICATION_MODEL` | `gemini-3.8-flash` | Exact Gemini model ID; no automatic fallback |
+| `KACHUWA_VERIFICATION_API_KEY` | unset | Backend-only Google AI Studio API key |
+| `KACHUWA_VERIFICATION_BATCH_SIZE` | `4` | Elements per sequential Gemini request (capped at 8) |
+| `KACHUWA_VERIFICATION_TIMEOUT_SECONDS` | `45` | Per-request timeout |
+| `KACHUWA_VERIFICATION_MIN_CONFIDENCE` | `0.85` | Minimum verifier confidence before applying safe corrections |
+
+Gemini verification is off unless explicitly enabled. To keep usage free, use a
+Google AI Studio project with no paid billing account linked; the API does not
+provide a request flag that forces free billing. Quota, network, invalid JSON,
+or model-availability failures preserve the NLLB result and do not stop PDF
+creation. Initial NLLB text and verification results remain separately saved.
+Legal text and uncertain corrections remain for human review. See
+[`backend/README_TRANSLATION.md`](backend/README_TRANSLATION.md#optional-gemini-verification)
+for setup and the `gemini-3.1-flash-lite` alternative evaluation.
 
 ## Replacing the model
 

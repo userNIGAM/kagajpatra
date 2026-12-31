@@ -322,6 +322,20 @@ def test_category_b_complex_table_preserves_rules_rows_and_numbers():
     assert output_metrics[0]["drawings"] == original_metrics[0]["drawings"]
     assert all(value in output_metrics[0]["text"] for value in ("450,000", "250,000", "700,000", "10%", "70,000"))
     assert "नेपाली" in output_metrics[0]["text"]
+    output_spans = _text_spans(result.content)
+    first_item = next(
+        span for span in output_spans if "Materials" in span.get("text", "")
+    )
+    first_cost = next(
+        span for span in output_spans if "450,000" in span.get("text", "")
+    )
+    first_share = next(
+        span for span in output_spans if "45%" in span.get("text", "")
+    )
+    # A first-column translation must not inherit the whole row/cost/share
+    # region when its visible span is measured after insertion.
+    assert first_item["bbox"][2] < first_cost["bbox"][0]
+    assert first_cost["bbox"][2] < first_share["bbox"][0]
 
 
 def test_category_c_four_pages_preserve_individual_geometry_and_repeated_matter():

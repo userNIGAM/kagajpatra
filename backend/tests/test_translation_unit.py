@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import replace
 from types import SimpleNamespace
 
@@ -20,6 +21,7 @@ from app.services.translation_service import (
     chunk_text,
     parse_direction,
     reassemble_chunks,
+    _preserve_numeric_values,
 )
 
 
@@ -46,7 +48,26 @@ class FakeEngine:
         self.calls.append((text, direction))
         if self.fail_contains and self.fail_contains in text:
             raise RuntimeError(f"fake failure on {self.fail_contains!r}")
+        if direction == "ne_to_en":
+            # A realistic target-language result must not echo the Nepali
+            # source, otherwise PDF integrity checks correctly reject it.
+            numbers = re.findall(r"[\d\u0966-\u096f]+(?:[.,/%-][\d\u0966-\u096f]+)*", text)
+            suffix = " ".join(numbers)
+            return f"[{direction}] English translation {suffix}".strip()
         return f"[{direction}] {text}"
+
+
+@pytest.mark.parametrize(
+    ("source", "translated", "expected"),
+    [
+        ("१क) प्रश्न २", "Question", "Question 1 2"),
+        ("Question 1, 2 and 5", "Question", "Question 1, 2 5"),
+    ],
+)
+def test_numeric_preservation_handles_nepali_and_arabic_digits(
+    source: str, translated: str, expected: str
+):
+    assert _preserve_numeric_values(source, translated, "ne_to_en") == expected
 
 
 def make_service(engine: FakeEngine | None = None, max_tokens: int = 6):

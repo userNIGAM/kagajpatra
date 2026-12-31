@@ -134,6 +134,11 @@ class Settings:
     ocr_dpi: int
     ocr_psm: int
     ocr_min_confidence: float
+    ocr_preprocess: bool
+    ocr_preprocess_low_dpi: float
+    ocr_detect_orientation: bool
+    ocr_orientation_min_confidence: float
+    signature_auto_replace_min_confidence: float
 
     # Layout analysis / reconstruction
     min_digital_text_chars: int
@@ -149,6 +154,17 @@ class Settings:
     job_ttl_seconds: int
     job_timeout_seconds: int
     max_concurrent_jobs: int
+
+    # Optional remote translation verification. Disabled by default.
+    verification_enabled: bool = False
+    verification_provider: str = "gemini"
+    verification_model: str = ""
+    verification_api_key: str | None = None
+    verification_batch_size: int = 4
+    verification_timeout_seconds: int = 45
+    verification_min_confidence: float = 0.85
+    verification_max_new_tokens: int = 768
+    verification_unload_primary: bool = True
 
     @property
     def max_pdf_mb(self) -> float:
@@ -212,6 +228,26 @@ def get_settings() -> Settings:
         ocr_dpi=_env_int("KACHUWA_OCR_DPI", 300, minimum=150),
         ocr_psm=_env_int("KACHUWA_OCR_PSM", 3, minimum=0),
         ocr_min_confidence=_env_float("KACHUWA_OCR_MIN_CONFIDENCE", 40.0),
+        ocr_preprocess=_env_bool("KACHUWA_OCR_PREPROCESS", True),
+        ocr_preprocess_low_dpi=_env_float(
+            "KACHUWA_OCR_PREPROCESS_LOW_DPI", 150.0
+        ),
+        ocr_detect_orientation=_env_bool(
+            "KACHUWA_OCR_DETECT_ORIENTATION", True
+        ),
+        ocr_orientation_min_confidence=max(
+            0.0,
+            min(100.0, _env_float("KACHUWA_OCR_ORIENTATION_MIN_CONFIDENCE", 10.0)),
+        ),
+        signature_auto_replace_min_confidence=max(
+            0.5,
+            min(
+                1.0,
+                _env_float(
+                    "KACHUWA_SIGNATURE_AUTO_REPLACE_MIN_CONFIDENCE", 0.85
+                ),
+            ),
+        ),
         min_digital_text_chars=_env_int(
             "KACHUWA_MIN_DIGITAL_TEXT_CHARS", 20, minimum=1
         ),
@@ -236,4 +272,31 @@ def get_settings() -> Settings:
             "KACHUWA_JOB_TIMEOUT_SECONDS", 3600, minimum=60
         ),
         max_concurrent_jobs=_env_int("KACHUWA_MAX_CONCURRENT_JOBS", 1, minimum=1),
+        verification_enabled=_env_bool("KACHUWA_VERIFICATION_ENABLED", False),
+        verification_provider=_env_str(
+            "KACHUWA_VERIFICATION_PROVIDER", "gemini"
+        ).lower(),
+        verification_model=_env_str(
+            "KACHUWA_VERIFICATION_MODEL", "gemini-3.8-flash"
+        ),
+        verification_api_key=(
+            os.getenv("KACHUWA_VERIFICATION_API_KEY", "").strip() or None
+        ),
+        verification_batch_size=min(
+            8, _env_int("KACHUWA_VERIFICATION_BATCH_SIZE", 4, minimum=1)
+        ),
+        verification_timeout_seconds=_env_int(
+            "KACHUWA_VERIFICATION_TIMEOUT_SECONDS", 45, minimum=5
+        ),
+        verification_min_confidence=max(
+            0.0,
+            min(1.0, _env_float("KACHUWA_VERIFICATION_MIN_CONFIDENCE", 0.85)),
+        ),
+        verification_max_new_tokens=min(
+            2048,
+            _env_int("KACHUWA_VERIFICATION_MAX_NEW_TOKENS", 768, minimum=32),
+        ),
+        verification_unload_primary=_env_bool(
+            "KACHUWA_VERIFICATION_UNLOAD_PRIMARY", True
+        ),
     )

@@ -1,0 +1,2902 @@
+{
+  "job_id": "8bb6b8e6e6b24e798472ca42e1b46252",
+  "filename": "janmadarta.pdf",
+  "direction": "ne_to_en",
+  "status": "completed",
+  "stage": "completed",
+  "message": "Translation and PDF generation completed, but layout validation reported critical issues. Download is available; review the warnings before use.",
+  "progress": 100.0,
+  "pages_processed": 1,
+  "total_pages": 1,
+  "created_at": "2026-12-29T10:36:38.090774+00:00",
+  "updated_at": "2026-12-29T10:48:06.186107+00:00",
+  "elapsed_seconds": 688.095,
+  "error": null,
+  "warnings": [
+    "Page 1: 85 OCR word(s) below 40% confidence; review them manually.",
+    "Element p1-e10: [ambiguous-language] Devanagari content was preserved.",
+    "Element p1-e13: [ambiguous-language] Devanagari content was preserved.",
+    "Element p1-e16: [ambiguous-language] Devanagari content was preserved.",
+    "Element p1-e18: [ambiguous-language] Devanagari content was preserved.",
+    "Element p1-e22: [ambiguous-language] Devanagari content was preserved.",
+    "Element p1-e25: [ambiguous-language] Devanagari content was preserved.",
+    "Element p1-e35: [ambiguous-language] Devanagari content was preserved.",
+    "Element p1-e40: [ambiguous-language] Devanagari content was preserved.",
+    "Element p1-e44: [ambiguous-language] Devanagari content was preserved.",
+    "Element p1-e45: [ambiguous-language] Devanagari content was preserved.",
+    "Element p1-e48: [ambiguous-language] Devanagari content was preserved.",
+    "Element p1-e51: [ambiguous-language] Devanagari content was preserved.",
+    "Element p1-e52: [ambiguous-language] Devanagari content was preserved.",
+    "Element p1-e58: [ambiguous-language] Devanagari content was preserved.",
+    "Element p1-e62: [ambiguous-language] Devanagari content was preserved.",
+    "Element p1-e63: [ambiguous-language] Devanagari content was preserved.",
+    "Element p1-e65: [ambiguous-language] Devanagari content was preserved.",
+    "Element p1-e67: [ambiguous-language] Devanagari content was preserved.",
+    "Element p1-e68: [ambiguous-language] Devanagari content was preserved.",
+    "Automated translation and verification can be incorrect. Compare the source and final text before enabling PDF download.",
+    "Page 1: [SAFETY_GUARD] Signature candidate p1-signature-0 overlaps unrelated text/content (3 regions) and was preserved for review.",
+    "Page 1: [SAFETY_GUARD] Element p1-e1: OCR region preserved (overlaps_neighbor_text, confidence=0.67, area=10551.4, bbox=(198.5, 33.1, 403.9, 84.5)).",
+    "Page 1: [SAFETY_GUARD] Element p1-e4: OCR region preserved (intersects_vector_drawing, confidence=0.58, area=5057.7, bbox=(233.0, 85.9, 421.2, 112.8)).",
+    "Page 1: [SAFETY_GUARD] Element p1-e14: OCR region preserved (low_confidence, confidence=0.24, area=12472.9, bbox=(41.3, 303.8, 555.8, 328.1)).",
+    "Page 1: [SAFETY_GUARD] Element p1-e15: OCR region preserved (low_confidence, confidence=0.12, area=3874.5, bbox=(395.8, 303.8, 555.6, 328.1)).",
+    "Page 1: [SAFETY_GUARD] Element p1-e19: OCR region preserved (low_confidence, confidence=0.20, area=149.3, bbox=(256.6, 369.8, 334.3, 371.8)).",
+    "Page 1: [SAFETY_GUARD] Element p1-e21: OCR region preserved (low_confidence, confidence=0.25, area=423.0, bbox=(68.2, 407.5, 120.0, 415.7)).",
+    "Page 1: [SAFETY_GUARD] Element p1-e23: OCR region preserved (low_confidence, confidence=0.26, area=536.3, bbox=(339.6, 406.3, 403.4, 414.7)).",
+    "Page 1: [SAFETY_GUARD] Element p1-e26: OCR region preserved (oversized_bbox, confidence=0.74, area=11832.6, bbox=(46.6, 433.2, 529.9, 457.7)).",
+    "Page 1: [SAFETY_GUARD] Element p1-e30: OCR region preserved (low_confidence, confidence=0.21, area=254.4, bbox=(50.9, 479.3, 84.0, 487.0)).",
+    "Page 1: [SAFETY_GUARD] Element p1-e34: OCR region preserved (oversized_bbox, confidence=0.90, area=11432.2, bbox=(129.1, 499.9, 532.8, 528.2)).",
+    "Page 1: [SAFETY_GUARD] Element p1-e36: OCR region preserved (low_confidence, confidence=0.26, area=229.0, bbox=(272.4, 528.7, 306.5, 535.4)).",
+    "Page 1: [SAFETY_GUARD] Element p1-e46: OCR region preserved (low_confidence, confidence=0.08, area=591.0, bbox=(479.5, 604.6, 547.9, 613.2)).",
+    "Page 1: [SAFETY_GUARD] Element p1-e47: OCR region preserved (low_confidence, confidence=0.00, area=302.1, bbox=(46.6, 641.0, 79.7, 650.2)).",
+    "Page 1: [SAFETY_GUARD] Element p1-e53: OCR region preserved (overlaps_signature_region, confidence=0.80, area=281.5, bbox=(330.0, 695.3, 341.3, 720.2)).",
+    "Page 1: [SAFETY_GUARD] Element p1-e55: OCR region preserved (overlaps_signature_region, confidence=0.74, area=4959.4, bbox=(50.4, 705.8, 325.9, 723.8)).",
+    "Page 1: [SAFETY_GUARD] Element p1-e57: OCR region preserved (overlaps_signature_region, confidence=0.55, area=1370.9, bbox=(50.4, 721.7, 152.4, 735.1)).",
+    "Page 1: [SAFETY_GUARD] Element p1-e61: OCR region preserved (low_confidence, confidence=0.01, area=2106.4, bbox=(329.0, 743.3, 392.6, 776.4)).",
+    "Page 1: [SAFETY_GUARD] Element p1-e64: OCR region preserved (low_confidence, confidence=0.23, area=41.5, bbox=(281.5, 814.3, 303.1, 816.2)).",
+    "Page 1: [SAFETY_GUARD] Element p1-e66: OCR region preserved (low_confidence, confidence=0.13, area=16.6, bbox=(110.9, 812.9, 122.4, 814.3)).",
+    "Page 1: [SAFETY_GUARD] Raster OCR redaction applied with safety checks; unsafe regions were preserved.",
+    "Page 1: Element p1-e60: the translation is 2.6x longer than the source text; some layout adjustment was required.",
+    "Page 1: Element p1-e54: [overlap] Translated text at 24.9 pt box (574.6, 679.9, 581.0, 714.2) overlaps element p1-e56 box (574.1, 703.0, 575.0, 724.1) by 5.4 pt² (26.5% of the smaller box); check the preview for colliding text. Reason: the adjusted text box is larger than the free space between neighbours. Overlap status: detected.",
+    "Page 1: Element p1-e2: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+    "Page 1: Element p1-e3: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+    "Page 1: Element p1-e5: [layout-expanded] Text box expanded from (568.3, 85.4, 569.3, 112.3) to (568.3, 85.4, 576.6, 129.0) (extended downwards by 16.7 pt) at 31.7 pt (original 31.7 pt). Reason: the translated text needed more space than the original box. Overlap status: none detected.",
+    "Page 1: Element p1-e6: [unresolved] Translated text could not be placed completely at the minimum font size 10.6 pt inside (249.4, 113.8, 567.3, 115.4) (original bbox (249.4, 99.1, 361.7, 115.4), original font size 19.3 pt). The complete translation was preserved in the layout JSON and translated-text output; no truncated text was inserted into the PDF. Reason: the complete translation was larger than the free space allowed by neighbours, table rules, images and page margins. Overlap status: none detected.",
+    "Page 1: Element p1-e6: [significant-shrink] Font size was attempted down to 10.6 pt from 19.3 pt, but the complete translation still did not fit inside (249.4, 113.8, 567.3, 115.4). Overlap status: none detected.",
+    "Page 1: Element p1-e7: [significant-shrink] Font size reduced from 10.8 pt to 8.8 pt (81% of original) after wrapping and box expansion. Original bbox (199.9, 116.2, 411.6, 126.7); adjusted bbox (199.9, 116.2, 372.0, 128.2). Reason: the translated text did not fit the original box. Overlap status: none detected.",
+    "Page 1: Element p1-e8: [layout-expanded] Text box expanded from (235.4, 129.1, 376.1, 140.2) to (235.4, 130.0, 385.0, 145.5) (widened by 8.9 pt, extended downwards by 5.3 pt) at 11.3 pt (original 11.3 pt). Reason: the translated text needed more space than the original box. Overlap status: none detected.",
+    "Page 1: Element p1-e9: [layout-expanded] Text box expanded from (180.7, 151.2, 430.6, 197.8) to (180.7, 151.2, 483.7, 207.5) (widened by 53.1 pt, extended downwards by 9.7 pt) at 21.1 pt (original 21.1 pt). Reason: the translated text needed more space than the original box. Overlap status: none detected.",
+    "Page 1: Element p1-e11: [layout-expanded] Text box expanded from (37.9, 229.9, 336.2, 247.2) to (37.9, 229.9, 406.1, 245.3) (widened by 69.9 pt) at 11.2 pt (original 11.2 pt). Reason: the translated text needed more space than the original box. Overlap status: none detected.",
+    "Page 1: Element p1-e17: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+    "Page 1: Element p1-e20: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+    "Page 1: Element p1-e24: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+    "Page 1: Element p1-e27: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+    "Page 1: Element p1-e28: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+    "Page 1: Element p1-e29: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+    "Page 1: Element p1-e31: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+    "Page 1: Element p1-e32: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+    "Page 1: Element p1-e33: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+    "Page 1: Element p1-e37: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+    "Page 1: Element p1-e38: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+    "Page 1: Element p1-e39: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+    "Page 1: Element p1-e41: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+    "Page 1: Element p1-e42: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+    "Page 1: Element p1-e43: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+    "Page 1: Element p1-e49: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+    "Page 1: Element p1-e50: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+    "Page 1: Element p1-e54: [layout-expanded] Text box expanded from (574.6, 679.9, 575.5, 701.0) to (574.6, 679.9, 581.0, 714.2) (extended downwards by 13.1 pt) at 24.9 pt (original 24.9 pt). Reason: the translated text needed more space than the original box. Overlap status: detected with p1-e56.",
+    "Page 1: Element p1-e56: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+    "Page 1: Element p1-e59: [minor-shrink] Font size reduced from 8.9 pt to 8.4 pt (94% of original) after wrapping and box expansion. Original bbox (50.4, 741.8, 281.0, 753.4); adjusted bbox (50.4, 741.8, 218.1, 753.4). Reason: the translated text did not fit the original box. Overlap status: none detected.",
+    "Page 1: Element p1-e60: [layout-expanded] Text box expanded from (49.4, 753.8, 256.6, 771.4) to (49.4, 754.4, 309.5, 763.8) (widened by 52.9 pt) at 6.8 pt (original 11.3 pt). Reason: the translated text needed more space than the original box. Overlap status: none detected.",
+    "Page 1: Element p1-e60: [significant-shrink] Font size reduced from 11.3 pt to 6.8 pt (60% of original) after wrapping and box expansion. Original bbox (49.4, 753.8, 256.6, 771.4); adjusted bbox (49.4, 754.4, 309.5, 763.8). Reason: the translated text did not fit the original box. Overlap status: none detected.",
+    "Page 1: Element p1-e69: [unresolved] Translated text could not be placed completely at the minimum font size 6.0 pt inside (287.3, 833.5, 587.0, 840.0) (original bbox (287.3, 833.5, 301.7, 838.8), original font size 6.2 pt). The complete translation was preserved in the layout JSON and translated-text output; no truncated text was inserted into the PDF. Reason: the complete translation was larger than the free space allowed by neighbours, table rules, images and page margins. Overlap status: none detected.",
+    "Page 1: Element p1-e69: [significant-shrink] Font size was attempted down to 6.0 pt from 6.2 pt, but the complete translation still did not fit inside (287.3, 833.5, 587.0, 840.0). Overlap status: none detected.",
+    "Page 1: Element p1-e70: [layout-expanded] Text box expanded from (583.7, 805.7, 587.0, 810.5) to (583.7, 805.7, 585.0, 813.9) (extended downwards by 3.4 pt) at 6.0 pt (original 6.0 pt). Reason: the translated text needed more space than the original box. Overlap status: none detected.",
+    "Page 1: 1 accepted signature region(s) do not contain the '[signature]' marker in the output.",
+    "Page 1: translated text for element p1-e1 has no unique matching occurrence and bounding box in the generated PDF.",
+    "Page 1: translated text for element p1-e2 has no unique matching occurrence and bounding box in the generated PDF.",
+    "Page 1: translated text for element p1-e3 has no unique matching occurrence and bounding box in the generated PDF.",
+    "Page 1: translated text for element p1-e4 has no unique matching occurrence and bounding box in the generated PDF.",
+    "Page 1: translated text for element p1-e6 has no unique matching occurrence and bounding box in the generated PDF.",
+    "Page 1: OCR element p1-e7 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: OCR element p1-e8 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: OCR element p1-e10 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: OCR element p1-e13 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: OCR element p1-e14 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: OCR element p1-e15 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: OCR element p1-e16 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: translated text for element p1-e17 has no unique matching occurrence and bounding box in the generated PDF.",
+    "Page 1: OCR element p1-e18 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: OCR element p1-e19 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: translated text for element p1-e20 has no unique matching occurrence and bounding box in the generated PDF.",
+    "Page 1: OCR element p1-e21 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: OCR element p1-e22 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: OCR element p1-e23 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: OCR element p1-e24 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: OCR element p1-e25 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: translated text for element p1-e26 has no unique matching occurrence and bounding box in the generated PDF.",
+    "Page 1: OCR element p1-e27 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: OCR element p1-e28 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: translated text for element p1-e29 has no unique matching occurrence and bounding box in the generated PDF.",
+    "Page 1: OCR element p1-e30 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: OCR element p1-e32 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: OCR element p1-e33 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: translated text for element p1-e34 has no unique matching occurrence and bounding box in the generated PDF.",
+    "Page 1: OCR element p1-e35 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: OCR element p1-e36 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: translated text for element p1-e37 has no unique matching occurrence and bounding box in the generated PDF.",
+    "Page 1: OCR element p1-e38 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: OCR element p1-e39 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: OCR element p1-e40 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: OCR element p1-e41 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: translated text for element p1-e42 has no unique matching occurrence and bounding box in the generated PDF.",
+    "Page 1: OCR element p1-e43 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: OCR element p1-e44 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: OCR element p1-e45 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: OCR element p1-e46 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: OCR element p1-e47 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: OCR element p1-e48 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: translated text for element p1-e49 has no unique matching occurrence and bounding box in the generated PDF.",
+    "Page 1: OCR element p1-e50 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: OCR element p1-e51 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: OCR element p1-e52 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: OCR element p1-e53 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: translated text for element p1-e55 has no unique matching occurrence and bounding box in the generated PDF.",
+    "Page 1: translated text for element p1-e57 has no unique matching occurrence and bounding box in the generated PDF.",
+    "Page 1: OCR element p1-e58 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: OCR element p1-e59 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: OCR element p1-e61 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: OCR element p1-e62 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: OCR element p1-e63 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: OCR element p1-e64 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: OCR element p1-e65 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: OCR element p1-e66 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: OCR element p1-e67 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: OCR element p1-e68 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: OCR element p1-e69 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: OCR element p1-e70 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+    "Page 1: numeric values differ after PDF reconstruction (missing 0, 01, 1, 157599, 2, 20, 20, 2009, 20651008, 21, 57599, 9; unexpected 310)."
+  ],
+  "analysis": {
+    "total_pages": 1,
+    "text_elements": 70,
+    "nepali_elements_detected": 8,
+    "english_elements_detected": 26,
+    "ocr_generated_elements": 70,
+    "digital_pages": 0,
+    "scanned_pages": 1,
+    "mixed_pages": 0,
+    "empty_pages": 0,
+    "ocr_pages": 1,
+    "mean_ocr_confidence": 0.6913,
+    "ocr_low_confidence_words": 85,
+    "ocr_invalid_bbox_words": 0,
+    "ocr_clipped_bbox_words": 0,
+    "ocr_low_resolution_pages": 1,
+    "signature_candidates": 1,
+    "signature_candidates_uncertain": 0,
+    "ambiguous_language_elements": 19,
+    "source_language": "npi",
+    "target_language": "eng",
+    "warnings": []
+  },
+  "translation": {
+    "status": "success",
+    "total": 70,
+    "translated": 19,
+    "skipped": 51,
+    "failed": 0,
+    "empty": 0,
+    "model": "facebook/nllb-200-distilled-600M",
+    "provider": "nllb",
+    "elapsed_seconds": 659.819,
+    "translation_error": null,
+    "verification_status": "disabled",
+    "verification_provider": null,
+    "verification_model": null,
+    "verification_total": 0,
+    "verification_passed": 0,
+    "verification_corrected": 0,
+    "verification_needs_review": 0,
+    "verification_failed": 0,
+    "verification_review_required": false,
+    "verification_items": [],
+    "review_status": "available",
+    "review_items": [
+      {
+        "page_number": 1,
+        "element_id": "p1-e1",
+        "source_text": "Comyniomeemeeee २० ° (नियम २० को उपनियम (१) को खण्ड (क) सँग सम्बन्धित)",
+        "translated_text": "Comyniomeemeeee 20° (related to clause (a) of sub-clause (1) of Rule 20)",
+        "machine_translation": "Comyniomeemeeee 20° (related to clause (a) of sub-clause (1) of Rule 20)",
+        "bbox": [
+          198.47999572753906,
+          33.119998931884766,
+          403.9200134277344,
+          84.4800033569336
+        ],
+        "review_status": "pending",
+        "initial_translation": "Comyniomeemeeee 20° (related to clause (a) of sub-clause (1) of Rule 20)",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e2",
+        "source_text": "नेपाल सरकार ( Government of Nepal )",
+        "translated_text": "Government of Nepal",
+        "machine_translation": "Government of Nepal",
+        "bbox": [
+          239.75999450683594,
+          63.84000015258789,
+          371.760009765625,
+          73.44000244140625
+        ],
+        "review_status": "pending",
+        "initial_translation": "Government of Nepal",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e3",
+        "source_text": "स्थानीय पञ्जिकाधिकारीको कार्यालय (0 {fice of Local Registrar )",
+        "translated_text": "Office of Local Registrar (0 {fice of Local Registerar )",
+        "machine_translation": "Office of Local Registrar (0 {fice of Local Registerar )",
+        "bbox": [
+          197.52000427246094,
+          73.91999816894531,
+          413.5199890136719,
+          90.72000122070312
+        ],
+        "review_status": "pending",
+        "initial_translation": "Office of Local Registrar (0 {fice of Local Registerar )",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e4",
+        "source_text": "वडा नं .२, sans गाउँपालिका -",
+        "translated_text": "Ward No. 2, sans village -",
+        "machine_translation": "Ward No. 2, sans village -",
+        "bbox": [
+          233.0399932861328,
+          85.91999816894531,
+          421.20001220703125,
+          112.80000305175781
+        ],
+        "review_status": "pending",
+        "initial_translation": "Ward No. 2, sans village -",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e5",
+        "source_text": "|",
+        "translated_text": "|",
+        "machine_translation": "|",
+        "bbox": [
+          568.3200073242188,
+          85.44000244140625,
+          569.280029296875,
+          112.31999969482422
+        ],
+        "review_status": "pending",
+        "initial_translation": "|",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e6",
+        "source_text": "झापा , कोशी प्रदेश",
+        "translated_text": "Japa, Koshi Region",
+        "machine_translation": "Japa, Koshi Region",
+        "bbox": [
+          249.36000061035156,
+          99.12000274658203,
+          361.67999267578125,
+          115.44000244140625
+        ],
+        "review_status": "pending",
+        "initial_translation": "Japa, Koshi Region",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e7",
+        "source_text": "Ward No.2, Buddhashanti Rural Municipality",
+        "translated_text": "Ward No.2, Buddhashanti Rural Municipality",
+        "machine_translation": "Ward No.2, Buddhashanti Rural Municipality",
+        "bbox": [
+          199.9199981689453,
+          116.16000366210938,
+          411.6000061035156,
+          126.72000122070312
+        ],
+        "review_status": "pending",
+        "initial_translation": "Ward No.2, Buddhashanti Rural Municipality",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e8",
+        "source_text": "Jhapa District, Koshi Province",
+        "translated_text": "Jhapa District, Koshi Province",
+        "machine_translation": "Jhapa District, Koshi Province",
+        "bbox": [
+          235.44000244140625,
+          129.1199951171875,
+          376.0799865722656,
+          140.16000366210938
+        ],
+        "review_status": "pending",
+        "initial_translation": "Jhapa District, Koshi Province",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e9",
+        "source_text": "जन्म दर्ता प्रमाणपत्र (Birth Registration Certificate)",
+        "translated_text": "Birth registration certificate (birth registration certificate)",
+        "machine_translation": "Birth registration certificate (birth registration certificate)",
+        "bbox": [
+          180.72000122070312,
+          151.1999969482422,
+          430.55999755859375,
+          197.75999450683594
+        ],
+        "review_status": "pending",
+        "initial_translation": "Birth registration certificate (birth registration certificate)",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e11",
+        "source_text": "दर्ता नम्बर (Registration No.): 20& 480008433 (2065100809533)",
+        "translated_text": "Registration number (Registration No.): 20& 480008433 (2065100809533)",
+        "machine_translation": "Registration number (Registration No.): 20& 480008433 (2065100809533)",
+        "bbox": [
+          37.91999816894531,
+          229.9199981689453,
+          336.239990234375,
+          247.1999969482422
+        ],
+        "review_status": "pending",
+        "initial_translation": "Registration number (Registration No.): 20& 480008433 (2065100809533)",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e12",
+        "source_text": "दर्ता मिति (Registration Date): २०७२-०२-१२ B.S. (26-05-2015 A.D.)",
+        "translated_text": "Registration Date: 2072-02-12 B.S. (26-05-2015 A.D.)",
+        "machine_translation": "Registration Date: 2072-02-12 B.S. (26-05-2015 A.D.)",
+        "bbox": [
+          41.7599983215332,
+          256.32000732421875,
+          340.55999755859375,
+          272.1600036621094
+        ],
+        "review_status": "pending",
+        "initial_translation": "Registration Date: 2072-02-12 B.S. (26-05-2015 A.D.)",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e14",
+        "source_text": "a!) lL. |) lV",
+        "translated_text": "a!) lL. |) lV",
+        "machine_translation": "a!) lL. |) lV",
+        "bbox": [
+          41.279998779296875,
+          303.8399963378906,
+          555.8400268554688,
+          328.0799865722656
+        ],
+        "review_status": "pending",
+        "initial_translation": "a!) lL. |) lV",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e15",
+        "source_text": "Oe |",
+        "translated_text": "Oe |",
+        "machine_translation": "Oe |",
+        "bbox": [
+          395.760009765625,
+          303.8399963378906,
+          555.5999755859375,
+          328.0799865722656
+        ],
+        "review_status": "pending",
+        "initial_translation": "Oe |",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e17",
+        "source_text": ": जन्म मिति (Date of Birth): विसं. २०६५१००८ BS, (21-01-2009 A.D.)",
+        "translated_text": "Date of birth: Viss.  20651008 BS, (21-01-2009 A.D.)",
+        "machine_translation": "Date of birth: Viss.  20651008 BS, (21-01-2009 A.D.)",
+        "bbox": [
+          40.79999923706055,
+          347.760009765625,
+          353.0400085449219,
+          369.3599853515625
+        ],
+        "review_status": "pending",
+        "initial_translation": "Date of birth: Viss.  20651008 BS, (21-01-2009 A.D.)",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e19",
+        "source_text": "BE poy",
+        "translated_text": "BE poy",
+        "machine_translation": "BE poy",
+        "bbox": [
+          256.55999755859375,
+          369.8399963378906,
+          334.32000732421875,
+          371.760009765625
+        ],
+        "review_status": "pending",
+        "initial_translation": "BE poy",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e20",
+        "source_text": "स्थायी ठेगाना: बुद्धेशान्ति गाउँपालिका-वडा नं,२, झापा जिल्ला, कोशी प्रदेश",
+        "translated_text": "Permanent address: Budheshanti village-Wada No. 2, Jhapa district, Koshi Pradesh",
+        "machine_translation": "Permanent address: Budheshanti village-Wada No. 2, Jhapa district, Koshi Pradesh",
+        "bbox": [
+          47.040000915527344,
+          393.3599853515625,
+          350.6400146484375,
+          408.239990234375
+        ],
+        "review_status": "pending",
+        "initial_translation": "Permanent address: Budheshanti village-Wada No. 2, Jhapa district, Koshi Pradesh",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e21",
+        "source_text": "$e et",
+        "translated_text": "$e et",
+        "machine_translation": "$e et",
+        "bbox": [
+          68.16000366210938,
+          407.5199890136719,
+          120.0,
+          415.67999267578125
+        ],
+        "review_status": "pending",
+        "initial_translation": "$e et",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e23",
+        "source_text": "ath stung 44a at eens amu mes et",
+        "translated_text": "ath stung 44a at eens amu mes et",
+        "machine_translation": "ath stung 44a at eens amu mes et",
+        "bbox": [
+          339.6000061035156,
+          406.32000732421875,
+          403.44000244140625,
+          414.7200012207031
+        ],
+        "review_status": "pending",
+        "initial_translation": "ath stung 44a at eens amu mes et",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e24",
+        "source_text": "Permanent Address: Buddhashanti Rural Municipality-Ward No.2, Jhapa District, Koshi",
+        "translated_text": "Permanent Address: Buddhashanti Rural Municipality-Ward No.2, Jhapa District, Koshi",
+        "machine_translation": "Permanent Address: Buddhashanti Rural Municipality-Ward No.2, Jhapa District, Koshi",
+        "bbox": [
+          48.0,
+          416.8800048828125,
+          434.8800048828125,
+          427.9200134277344
+        ],
+        "review_status": "pending",
+        "initial_translation": "Permanent Address: Buddhashanti Rural Municipality-Ward No.2, Jhapa District, Koshi",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e26",
+        "source_text": "जन्म SY Birth h Places बिर्तामोड नगरपालिका-वडा नं. ९, झापा जिल्ला, कोशी प्रदेश (Birtamode Municipality-Ward",
+        "translated_text": "Birth SY Birth h Places Birtamode Municipality- Ward No. 9, Jhapa District, Koshi Pradesh (Birtamode Municipal-Ward)",
+        "machine_translation": "Birth SY Birth h Places Birtamode Municipality- Ward No. 9, Jhapa District, Koshi Pradesh (Birtamode Municipal-Ward)",
+        "bbox": [
+          46.560001373291016,
+          433.20001220703125,
+          529.9199829101562,
+          457.67999267578125
+        ],
+        "review_status": "pending",
+        "initial_translation": "Birth SY Birth h Places Birtamode Municipality- Ward No. 9, Jhapa District, Koshi Pradesh (Birtamode Municipal-Ward)",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e27",
+        "source_text": "No.9, Shapa Dis",
+        "translated_text": "No.9, Shapa Dis",
+        "machine_translation": "No.9, Shapa Dis",
+        "bbox": [
+          48.0,
+          448.55999755859375,
+          115.68000030517578,
+          459.1199951171875
+        ],
+        "review_status": "pending",
+        "initial_translation": "No.9, Shapa Dis",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e28",
+        "source_text": "i Provinee)",
+        "translated_text": "i Provinee)",
+        "machine_translation": "i Provinee)",
+        "bbox": [
+          162.47999572753906,
+          448.0799865722656,
+          209.52000427246094,
+          456.7200012207031
+        ],
+        "review_status": "pending",
+        "initial_translation": "i Provinee)",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e29",
+        "source_text": "‘ बाबुको विवरण [पूरा नाम: टिकाराम सुवेदी",
+        "translated_text": "Father's description [full name: Tikaram Suvedi]",
+        "machine_translation": "Father's description [full name: Tikaram Suvedi]",
+        "bbox": [
+          39.36000061035156,
+          462.9599914550781,
+          236.39999389648438,
+          479.760009765625
+        ],
+        "review_status": "pending",
+        "initial_translation": "Father's description [full name: Tikaram Suvedi]",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e30",
+        "source_text": "father’s",
+        "translated_text": "father’s",
+        "machine_translation": "father’s",
+        "bbox": [
+          50.880001068115234,
+          479.2799987792969,
+          84.0,
+          486.9599914550781
+        ],
+        "review_status": "pending",
+        "initial_translation": "father’s",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e31",
+        "source_text": "=",
+        "translated_text": "=",
+        "machine_translation": "=",
+        "bbox": [
+          298.32000732421875,
+          480.239990234375,
+          304.0799865722656,
+          482.1600036621094
+        ],
+        "review_status": "pending",
+        "initial_translation": "=",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e32",
+        "source_text": "Details)",
+        "translated_text": "Details)",
+        "machine_translation": "Details)",
+        "bbox": [
+          47.52000045776367,
+          488.3999938964844,
+          81.12000274658203,
+          497.5199890136719
+        ],
+        "review_status": "pending",
+        "initial_translation": "Details)",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e33",
+        "source_text": "Full Name: Jikaram Subedi",
+        "translated_text": "Full Name: Jikaram Subedi",
+        "machine_translation": "Full Name: Jikaram Subedi",
+        "bbox": [
+          129.60000610351562,
+          487.9200134277344,
+          252.24000549316406,
+          496.55999755859375
+        ],
+        "review_status": "pending",
+        "initial_translation": "Full Name: Jikaram Subedi",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e34",
+        "source_text": "No. or Passport No.: (५७५९९ (157599) राहदानी or Citizenship Certificate परिचय नं. वा नागरिकता प्रमाणपत्र नं. वा राहदानी नं. / NIN or Ci",
+        "translated_text": "No. or Passport No.: (57599 (157599) passport or Citizenship Certificate ID No.",
+        "machine_translation": "No. or Passport No.: (57599 (157599) passport or Citizenship Certificate ID No.",
+        "bbox": [
+          129.1199951171875,
+          499.9200134277344,
+          532.7999877929688,
+          528.239990234375
+        ],
+        "review_status": "pending",
+        "initial_translation": "No. or Passport No.: (57599 (157599) passport or Citizenship Certificate ID No.",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e36",
+        "source_text": "Oo on eee pee",
+        "translated_text": "Oo on eee pee",
+        "machine_translation": "Oo on eee pee",
+        "bbox": [
+          272.3999938964844,
+          528.719970703125,
+          306.4800109863281,
+          535.4400024414062
+        ],
+        "review_status": "pending",
+        "initial_translation": "Oo on eee pee",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e37",
+        "source_text": "। आमाको विवरण पूरा नामः गंगा दाहाल",
+        "translated_text": "Mother's full name: Ganga Dahal",
+        "machine_translation": "Mother's full name: Ganga Dahal",
+        "bbox": [
+          40.31999969482422,
+          531.5999755859375,
+          217.67999267578125,
+          558.0
+        ],
+        "review_status": "pending",
+        "initial_translation": "Mother's full name: Ganga Dahal",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e38",
+        "source_text": "Detgils)",
+        "translated_text": "Detgils)",
+        "machine_translation": "Detgils)",
+        "bbox": [
+          47.52000045776367,
+          559.4400024414062,
+          80.63999938964844,
+          569.0399780273438
+        ],
+        "review_status": "pending",
+        "initial_translation": "Detgils)",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e39",
+        "source_text": "Full Name; Ganga Dahal",
+        "translated_text": "Full Name; Ganga Dahal",
+        "machine_translation": "Full Name; Ganga Dahal",
+        "bbox": [
+          129.1199951171875,
+          558.0,
+          238.8000030517578,
+          572.8800048828125
+        ],
+        "review_status": "pending",
+        "initial_translation": "Full Name; Ganga Dahal",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e41",
+        "source_text": "0060",
+        "translated_text": "0060",
+        "machine_translation": "0060",
+        "bbox": [
+          278.1600036621094,
+          460.0799865722656,
+          414.0,
+          462.9599914550781
+        ],
+        "review_status": "pending",
+        "initial_translation": "0060",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e42",
+        "source_text": "परिचय नं. वा नागरिकता प्रमाणपत्र नं.",
+        "translated_text": "Identification No. or citizenship certificate No.",
+        "machine_translation": "Identification No. or citizenship certificate No.",
+        "bbox": [
+          157.67999267578125,
+          576.239990234375,
+          318.9599914550781,
+          588.719970703125
+        ],
+        "review_status": "pending",
+        "initial_translation": "Identification No. or citizenship certificate No.",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e43",
+        "source_text": "cae",
+        "translated_text": "cae",
+        "machine_translation": "cae",
+        "bbox": [
+          483.8399963378906,
+          575.760009765625,
+          507.3599853515625,
+          591.5999755859375
+        ],
+        "review_status": "pending",
+        "initial_translation": "cae",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e46",
+        "source_text": "namin meee",
+        "translated_text": "namin meee",
+        "machine_translation": "namin meee",
+        "bbox": [
+          479.5199890136719,
+          604.5599975585938,
+          547.9199829101562,
+          613.2000122070312
+        ],
+        "review_status": "pending",
+        "initial_translation": "namin meee",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e47",
+        "source_text": "Detaths)",
+        "translated_text": "Detaths)",
+        "machine_translation": "Detaths)",
+        "bbox": [
+          46.560001373291016,
+          641.0399780273438,
+          79.68000030517578,
+          650.1599731445312
+        ],
+        "review_status": "pending",
+        "initial_translation": "Detaths)",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e49",
+        "source_text": "राष्ट्रिय परिचय नं. वा प्रमाणपत्र नं, वा राहदानी",
+        "translated_text": "National ID number or certificate number, or passport",
+        "machine_translation": "National ID number or certificate number, or passport",
+        "bbox": [
+          126.72000122070312,
+          648.719970703125,
+          370.79998779296875,
+          666.0
+        ],
+        "review_status": "pending",
+        "initial_translation": "National ID number or certificate number, or passport",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e50",
+        "source_text": "c i Mitton | | |",
+        "translated_text": "c i Mitton | | |",
+        "machine_translation": "c i Mitton | | |",
+        "bbox": [
+          425.760009765625,
+          648.0,
+          575.0399780273438,
+          665.0399780273438
+        ],
+        "review_status": "pending",
+        "initial_translation": "c i Mitton | | |",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e53",
+        "source_text": "4",
+        "translated_text": "4",
+        "machine_translation": "4",
+        "bbox": [
+          330.0,
+          695.280029296875,
+          341.2799987792969,
+          720.239990234375
+        ],
+        "review_status": "pending",
+        "initial_translation": "4",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e54",
+        "source_text": "|",
+        "translated_text": "|",
+        "machine_translation": "|",
+        "bbox": [
+          574.5599975585938,
+          679.9199829101562,
+          575.52001953125,
+          701.0399780273438
+        ],
+        "review_status": "pending",
+        "initial_translation": "|",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e55",
+        "source_text": "प्रतिलिपि प्रमाणित गर्ने स्थानीय सीता भट्टराई ति",
+        "translated_text": "A local Sith Bhatara who verifies the copy",
+        "machine_translation": "A local Sith Bhatara who verifies the copy",
+        "bbox": [
+          50.400001525878906,
+          705.8400268554688,
+          325.9200134277344,
+          723.8400268554688
+        ],
+        "review_status": "pending",
+        "initial_translation": "A local Sith Bhatara who verifies the copy",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e56",
+        "source_text": "|",
+        "translated_text": "|",
+        "machine_translation": "|",
+        "bbox": [
+          574.0800170898438,
+          702.9600219726562,
+          575.0399780273438,
+          724.0800170898438
+        ],
+        "review_status": "pending",
+        "initial_translation": "|",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e57",
+        "source_text": "पज्जिकाधिकारीको नाम:",
+        "translated_text": "Name of the official:",
+        "machine_translation": "Name of the official:",
+        "bbox": [
+          50.400001525878906,
+          721.6799926757812,
+          152.39999389648438,
+          735.1199951171875
+        ],
+        "review_status": "pending",
+        "initial_translation": "Name of the official:",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e59",
+        "source_text": "Local Kegistrar to Certify Copy: 310 Bhatiarai",
+        "translated_text": "Local Kegistrar to Certify Copy: 310 Bhatiarai",
+        "machine_translation": "Local Kegistrar to Certify Copy: 310 Bhatiarai",
+        "bbox": [
+          50.400001525878906,
+          741.8400268554688,
+          281.0400085449219,
+          753.3599853515625
+        ],
+        "review_status": "pending",
+        "initial_translation": "Local Kegistrar to Certify Copy: 310 Bhatiarai",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e60",
+        "source_text": "yn दर्ता नं. (ond Reg No.) Ct (Bi)",
+        "translated_text": "In addition to the above, the following information can be found in the following pages:",
+        "machine_translation": "In addition to the above, the following information can be found in the following pages:",
+        "bbox": [
+          49.439998626708984,
+          753.8400268554688,
+          256.55999755859375,
+          771.3599853515625
+        ],
+        "review_status": "pending",
+        "initial_translation": "In addition to the above, the following information can be found in the following pages:",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e61",
+        "source_text": "ese",
+        "translated_text": "ese",
+        "machine_translation": "ese",
+        "bbox": [
+          329.0400085449219,
+          743.280029296875,
+          392.6400146484375,
+          776.4000244140625
+        ],
+        "review_status": "pending",
+        "initial_translation": "ese",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e64",
+        "source_text": "ee",
+        "translated_text": "ee",
+        "machine_translation": "ee",
+        "bbox": [
+          281.5199890136719,
+          814.3200073242188,
+          303.1199951171875,
+          816.239990234375
+        ],
+        "review_status": "pending",
+        "initial_translation": "ee",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e66",
+        "source_text": "eo",
+        "translated_text": "eo",
+        "machine_translation": "eo",
+        "bbox": [
+          110.87999725341797,
+          812.8800048828125,
+          122.4000015258789,
+          814.3200073242188
+        ],
+        "review_status": "pending",
+        "initial_translation": "eo",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e69",
+        "source_text": "is",
+        "translated_text": "is",
+        "machine_translation": "is",
+        "bbox": [
+          287.2799987792969,
+          833.52001953125,
+          301.67999267578125,
+          838.7999877929688
+        ],
+        "review_status": "pending",
+        "initial_translation": "is",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      },
+      {
+        "page_number": 1,
+        "element_id": "p1-e70",
+        "source_text": "i",
+        "translated_text": "i",
+        "machine_translation": "i",
+        "bbox": [
+          583.6799926757812,
+          805.6799926757812,
+          587.0399780273438,
+          810.47998046875
+        ],
+        "review_status": "pending",
+        "initial_translation": "i",
+        "verified_translation": null,
+        "verification_status": null,
+        "verification_issues": [],
+        "verification_confidence": null,
+        "correction_reason": null,
+        "proposed_translation": null,
+        "verification_failure_code": null
+      }
+    ]
+  },
+  "reconstruction": {
+    "page_count": 1,
+    "elements_inserted": 10,
+    "elements_skipped": 41,
+    "elements_expanded": 9,
+    "elements_font_reduced": 5,
+    "elements_spacing_adjusted": 0,
+    "elements_shifted": 0,
+    "elements_truncated": 0,
+    "overlaps": 1,
+    "output_size": 1558795,
+    "images_before": 1,
+    "images_after": 1,
+    "drawings_before": 0,
+    "drawings_after": 124,
+    "signatures_replaced": 0,
+    "elapsed_seconds": 7.216,
+    "validation": {
+      "readable": true,
+      "status": "critical",
+      "original_page_count": 1,
+      "page_count": 1,
+      "page_count_preserved": true,
+      "original_text_elements": 70,
+      "output_text_blocks": 9,
+      "translated_text_elements_expected": 19,
+      "translated_text_elements_found": 4,
+      "translated_text_elements_missing": 15,
+      "translated_text_elements_not_changed": 47,
+      "translation_not_applied": 0,
+      "unchanged_translations": 0,
+      "ambiguous_language_preserved": 0,
+      "skipped_translations": 0,
+      "original_text_remaining": 0,
+      "target_english_chars": 278,
+      "bbox_elements_measured": 4,
+      "bbox_comparisons_truncated": false,
+      "bbox_comparisons": [
+        {
+          "page_number": 1,
+          "element_id": "p1-e9",
+          "original_bbox": [
+            180.72,
+            151.2,
+            430.56,
+            197.76
+          ],
+          "translated_bbox": [
+            180.72,
+            151.2,
+            483.69,
+            207.49
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e11",
+          "original_bbox": [
+            37.92,
+            229.92,
+            336.24,
+            247.2
+          ],
+          "translated_bbox": [
+            37.92,
+            229.92,
+            406.13,
+            245.3
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e12",
+          "original_bbox": [
+            41.76,
+            256.32,
+            340.56,
+            272.16
+          ],
+          "translated_bbox": [
+            41.76,
+            256.32,
+            299.99,
+            271.2
+          ],
+          "anchor_shift_pt": 0.0
+        },
+        {
+          "page_number": 1,
+          "element_id": "p1-e60",
+          "original_bbox": [
+            49.44,
+            753.84,
+            256.56,
+            771.36
+          ],
+          "translated_bbox": [
+            49.44,
+            754.36,
+            309.51,
+            763.77
+          ],
+          "anchor_shift_pt": 0.52
+        }
+      ],
+      "overlap_count": 1,
+      "mean_bbox_anchor_shift_pt": 0.13,
+      "max_bbox_anchor_shift_pt": 0.52,
+      "critical_values_checked": 0,
+      "critical_values_missing": 0,
+      "numeric_mismatch_pages": 1,
+      "content_checked": true,
+      "images_before": 1,
+      "images_after": 1,
+      "drawings_before": 0,
+      "drawings_after": 124,
+      "signature_candidates": 1,
+      "signature_candidates_uncertain": 0,
+      "signature_replacements_expected": 1,
+      "signature_replacements_found": 0,
+      "issue_counts": {
+        "critical": 39,
+        "warning": 52,
+        "informational": 8
+      },
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "signature_replacement_missing",
+          "message": "Page 1: 1 accepted signature region(s) do not contain the '[signature]' marker in the output.",
+          "page_number": 1,
+          "element_id": null
+        },
+        {
+          "severity": "critical",
+          "code": "missing_translated_text",
+          "message": "Page 1: translated text for element p1-e1 has no unique matching occurrence and bounding box in the generated PDF.",
+          "page_number": 1,
+          "element_id": "p1-e1"
+        },
+        {
+          "severity": "critical",
+          "code": "missing_translated_text",
+          "message": "Page 1: translated text for element p1-e2 has no unique matching occurrence and bounding box in the generated PDF.",
+          "page_number": 1,
+          "element_id": "p1-e2"
+        },
+        {
+          "severity": "critical",
+          "code": "missing_translated_text",
+          "message": "Page 1: translated text for element p1-e3 has no unique matching occurrence and bounding box in the generated PDF.",
+          "page_number": 1,
+          "element_id": "p1-e3"
+        },
+        {
+          "severity": "critical",
+          "code": "missing_translated_text",
+          "message": "Page 1: translated text for element p1-e4 has no unique matching occurrence and bounding box in the generated PDF.",
+          "page_number": 1,
+          "element_id": "p1-e4"
+        },
+        {
+          "severity": "critical",
+          "code": "missing_translated_text",
+          "message": "Page 1: translated text for element p1-e6 has no unique matching occurrence and bounding box in the generated PDF.",
+          "page_number": 1,
+          "element_id": "p1-e6"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e7 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e7"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e8 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e8"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e10 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e10"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e13 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e13"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e14 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e14"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e15 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e15"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e16 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e16"
+        },
+        {
+          "severity": "critical",
+          "code": "missing_translated_text",
+          "message": "Page 1: translated text for element p1-e17 has no unique matching occurrence and bounding box in the generated PDF.",
+          "page_number": 1,
+          "element_id": "p1-e17"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e18 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e18"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e19 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e19"
+        },
+        {
+          "severity": "critical",
+          "code": "missing_translated_text",
+          "message": "Page 1: translated text for element p1-e20 has no unique matching occurrence and bounding box in the generated PDF.",
+          "page_number": 1,
+          "element_id": "p1-e20"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e21 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e21"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e22 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e22"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e23 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e23"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e24 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e24"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e25 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e25"
+        },
+        {
+          "severity": "critical",
+          "code": "missing_translated_text",
+          "message": "Page 1: translated text for element p1-e26 has no unique matching occurrence and bounding box in the generated PDF.",
+          "page_number": 1,
+          "element_id": "p1-e26"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e27 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e27"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e28 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e28"
+        },
+        {
+          "severity": "critical",
+          "code": "missing_translated_text",
+          "message": "Page 1: translated text for element p1-e29 has no unique matching occurrence and bounding box in the generated PDF.",
+          "page_number": 1,
+          "element_id": "p1-e29"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e30 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e30"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e32 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e32"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e33 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e33"
+        },
+        {
+          "severity": "critical",
+          "code": "missing_translated_text",
+          "message": "Page 1: translated text for element p1-e34 has no unique matching occurrence and bounding box in the generated PDF.",
+          "page_number": 1,
+          "element_id": "p1-e34"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e35 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e35"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e36 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e36"
+        },
+        {
+          "severity": "critical",
+          "code": "missing_translated_text",
+          "message": "Page 1: translated text for element p1-e37 has no unique matching occurrence and bounding box in the generated PDF.",
+          "page_number": 1,
+          "element_id": "p1-e37"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e38 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e38"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e39 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e39"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e40 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e40"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e41 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e41"
+        },
+        {
+          "severity": "critical",
+          "code": "missing_translated_text",
+          "message": "Page 1: translated text for element p1-e42 has no unique matching occurrence and bounding box in the generated PDF.",
+          "page_number": 1,
+          "element_id": "p1-e42"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e43 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e43"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e44 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e44"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e45 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e45"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e46 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e46"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e47 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e47"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e48 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e48"
+        },
+        {
+          "severity": "critical",
+          "code": "missing_translated_text",
+          "message": "Page 1: translated text for element p1-e49 has no unique matching occurrence and bounding box in the generated PDF.",
+          "page_number": 1,
+          "element_id": "p1-e49"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e50 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e50"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e51 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e51"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e52 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e52"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e53 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e53"
+        },
+        {
+          "severity": "critical",
+          "code": "missing_translated_text",
+          "message": "Page 1: translated text for element p1-e55 has no unique matching occurrence and bounding box in the generated PDF.",
+          "page_number": 1,
+          "element_id": "p1-e55"
+        },
+        {
+          "severity": "critical",
+          "code": "missing_translated_text",
+          "message": "Page 1: translated text for element p1-e57 has no unique matching occurrence and bounding box in the generated PDF.",
+          "page_number": 1,
+          "element_id": "p1-e57"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e58 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e58"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e59 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e59"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e61 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e61"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e62 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e62"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e63 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e63"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e64 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e64"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e65 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e65"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e66 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e66"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e67 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e67"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e68 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e68"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e69 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e69"
+        },
+        {
+          "severity": "warning",
+          "code": "ocr_translation_unchanged",
+          "message": "Page 1: OCR element p1-e70 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+          "page_number": 1,
+          "element_id": "p1-e70"
+        },
+        {
+          "severity": "critical",
+          "code": "numeric_values_changed",
+          "message": "Page 1: numeric values differ after PDF reconstruction (missing 0, 01, 1, 157599, 2, 20, 20, 2009, 20651008, 21, 57599, 9; unexpected 310).",
+          "page_number": 1,
+          "element_id": null
+        },
+        {
+          "severity": "critical",
+          "code": "overlap",
+          "message": "Page 1: Element p1-e54: [overlap] Translated text at 24.9 pt box (574.6, 679.9, 581.0, 714.2) overlaps element p1-e56 box (574.1, 703.0, 575.0, 724.1) by 5.4 pt² (26.5% of the smaller box); check the preview for colliding text. Reason: the adjusted text box is larger than the free space between neighbours. Overlap status: detected.",
+          "page_number": 1,
+          "element_id": "p1-e54"
+        },
+        {
+          "severity": "critical",
+          "code": "unresolved",
+          "message": "Page 1: Element p1-e2: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+          "page_number": 1,
+          "element_id": "p1-e2"
+        },
+        {
+          "severity": "critical",
+          "code": "unresolved",
+          "message": "Page 1: Element p1-e3: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+          "page_number": 1,
+          "element_id": "p1-e3"
+        },
+        {
+          "severity": "informational",
+          "code": "layout_expanded",
+          "message": "Page 1: Element p1-e5: [layout-expanded] Text box expanded from (568.3, 85.4, 569.3, 112.3) to (568.3, 85.4, 576.6, 129.0) (extended downwards by 16.7 pt) at 31.7 pt (original 31.7 pt). Reason: the translated text needed more space than the original box. Overlap status: none detected.",
+          "page_number": 1,
+          "element_id": "p1-e5"
+        },
+        {
+          "severity": "critical",
+          "code": "unresolved",
+          "message": "Page 1: Element p1-e6: [unresolved] Translated text could not be placed completely at the minimum font size 10.6 pt inside (249.4, 113.8, 567.3, 115.4) (original bbox (249.4, 99.1, 361.7, 115.4), original font size 19.3 pt). The complete translation was preserved in the layout JSON and translated-text output; no truncated text was inserted into the PDF. Reason: the complete translation was larger than the free space allowed by neighbours, table rules, images and page margins. Overlap status: none detected.",
+          "page_number": 1,
+          "element_id": "p1-e6"
+        },
+        {
+          "severity": "warning",
+          "code": "significant_shrink",
+          "message": "Page 1: Element p1-e6: [significant-shrink] Font size was attempted down to 10.6 pt from 19.3 pt, but the complete translation still did not fit inside (249.4, 113.8, 567.3, 115.4). Overlap status: none detected.",
+          "page_number": 1,
+          "element_id": "p1-e6"
+        },
+        {
+          "severity": "warning",
+          "code": "significant_shrink",
+          "message": "Page 1: Element p1-e7: [significant-shrink] Font size reduced from 10.8 pt to 8.8 pt (81% of original) after wrapping and box expansion. Original bbox (199.9, 116.2, 411.6, 126.7); adjusted bbox (199.9, 116.2, 372.0, 128.2). Reason: the translated text did not fit the original box. Overlap status: none detected.",
+          "page_number": 1,
+          "element_id": "p1-e7"
+        },
+        {
+          "severity": "informational",
+          "code": "layout_expanded",
+          "message": "Page 1: Element p1-e8: [layout-expanded] Text box expanded from (235.4, 129.1, 376.1, 140.2) to (235.4, 130.0, 385.0, 145.5) (widened by 8.9 pt, extended downwards by 5.3 pt) at 11.3 pt (original 11.3 pt). Reason: the translated text needed more space than the original box. Overlap status: none detected.",
+          "page_number": 1,
+          "element_id": "p1-e8"
+        },
+        {
+          "severity": "informational",
+          "code": "layout_expanded",
+          "message": "Page 1: Element p1-e9: [layout-expanded] Text box expanded from (180.7, 151.2, 430.6, 197.8) to (180.7, 151.2, 483.7, 207.5) (widened by 53.1 pt, extended downwards by 9.7 pt) at 21.1 pt (original 21.1 pt). Reason: the translated text needed more space than the original box. Overlap status: none detected.",
+          "page_number": 1,
+          "element_id": "p1-e9"
+        },
+        {
+          "severity": "informational",
+          "code": "layout_expanded",
+          "message": "Page 1: Element p1-e11: [layout-expanded] Text box expanded from (37.9, 229.9, 336.2, 247.2) to (37.9, 229.9, 406.1, 245.3) (widened by 69.9 pt) at 11.2 pt (original 11.2 pt). Reason: the translated text needed more space than the original box. Overlap status: none detected.",
+          "page_number": 1,
+          "element_id": "p1-e11"
+        },
+        {
+          "severity": "critical",
+          "code": "unresolved",
+          "message": "Page 1: Element p1-e17: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+          "page_number": 1,
+          "element_id": "p1-e17"
+        },
+        {
+          "severity": "critical",
+          "code": "unresolved",
+          "message": "Page 1: Element p1-e20: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+          "page_number": 1,
+          "element_id": "p1-e20"
+        },
+        {
+          "severity": "critical",
+          "code": "unresolved",
+          "message": "Page 1: Element p1-e24: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+          "page_number": 1,
+          "element_id": "p1-e24"
+        },
+        {
+          "severity": "critical",
+          "code": "unresolved",
+          "message": "Page 1: Element p1-e27: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+          "page_number": 1,
+          "element_id": "p1-e27"
+        },
+        {
+          "severity": "critical",
+          "code": "unresolved",
+          "message": "Page 1: Element p1-e28: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+          "page_number": 1,
+          "element_id": "p1-e28"
+        },
+        {
+          "severity": "critical",
+          "code": "unresolved",
+          "message": "Page 1: Element p1-e29: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+          "page_number": 1,
+          "element_id": "p1-e29"
+        },
+        {
+          "severity": "critical",
+          "code": "unresolved",
+          "message": "Page 1: Element p1-e31: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+          "page_number": 1,
+          "element_id": "p1-e31"
+        },
+        {
+          "severity": "critical",
+          "code": "unresolved",
+          "message": "Page 1: Element p1-e32: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+          "page_number": 1,
+          "element_id": "p1-e32"
+        },
+        {
+          "severity": "critical",
+          "code": "unresolved",
+          "message": "Page 1: Element p1-e33: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+          "page_number": 1,
+          "element_id": "p1-e33"
+        },
+        {
+          "severity": "critical",
+          "code": "unresolved",
+          "message": "Page 1: Element p1-e37: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+          "page_number": 1,
+          "element_id": "p1-e37"
+        },
+        {
+          "severity": "critical",
+          "code": "unresolved",
+          "message": "Page 1: Element p1-e38: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+          "page_number": 1,
+          "element_id": "p1-e38"
+        },
+        {
+          "severity": "critical",
+          "code": "unresolved",
+          "message": "Page 1: Element p1-e39: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+          "page_number": 1,
+          "element_id": "p1-e39"
+        },
+        {
+          "severity": "critical",
+          "code": "unresolved",
+          "message": "Page 1: Element p1-e41: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+          "page_number": 1,
+          "element_id": "p1-e41"
+        },
+        {
+          "severity": "critical",
+          "code": "unresolved",
+          "message": "Page 1: Element p1-e42: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+          "page_number": 1,
+          "element_id": "p1-e42"
+        },
+        {
+          "severity": "critical",
+          "code": "unresolved",
+          "message": "Page 1: Element p1-e43: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+          "page_number": 1,
+          "element_id": "p1-e43"
+        },
+        {
+          "severity": "critical",
+          "code": "unresolved",
+          "message": "Page 1: Element p1-e49: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+          "page_number": 1,
+          "element_id": "p1-e49"
+        },
+        {
+          "severity": "critical",
+          "code": "unresolved",
+          "message": "Page 1: Element p1-e50: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+          "page_number": 1,
+          "element_id": "p1-e50"
+        },
+        {
+          "severity": "informational",
+          "code": "layout_expanded",
+          "message": "Page 1: Element p1-e54: [layout-expanded] Text box expanded from (574.6, 679.9, 575.5, 701.0) to (574.6, 679.9, 581.0, 714.2) (extended downwards by 13.1 pt) at 24.9 pt (original 24.9 pt). Reason: the translated text needed more space than the original box. Overlap status: detected with p1-e56.",
+          "page_number": 1,
+          "element_id": "p1-e54"
+        },
+        {
+          "severity": "critical",
+          "code": "unresolved",
+          "message": "Page 1: Element p1-e56: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+          "page_number": 1,
+          "element_id": "p1-e56"
+        },
+        {
+          "severity": "informational",
+          "code": "minor_shrink",
+          "message": "Page 1: Element p1-e59: [minor-shrink] Font size reduced from 8.9 pt to 8.4 pt (94% of original) after wrapping and box expansion. Original bbox (50.4, 741.8, 281.0, 753.4); adjusted bbox (50.4, 741.8, 218.1, 753.4). Reason: the translated text did not fit the original box. Overlap status: none detected.",
+          "page_number": 1,
+          "element_id": "p1-e59"
+        },
+        {
+          "severity": "informational",
+          "code": "layout_expanded",
+          "message": "Page 1: Element p1-e60: [layout-expanded] Text box expanded from (49.4, 753.8, 256.6, 771.4) to (49.4, 754.4, 309.5, 763.8) (widened by 52.9 pt) at 6.8 pt (original 11.3 pt). Reason: the translated text needed more space than the original box. Overlap status: none detected.",
+          "page_number": 1,
+          "element_id": "p1-e60"
+        },
+        {
+          "severity": "warning",
+          "code": "significant_shrink",
+          "message": "Page 1: Element p1-e60: [significant-shrink] Font size reduced from 11.3 pt to 6.8 pt (60% of original) after wrapping and box expansion. Original bbox (49.4, 753.8, 256.6, 771.4); adjusted bbox (49.4, 754.4, 309.5, 763.8). Reason: the translated text did not fit the original box. Overlap status: none detected.",
+          "page_number": 1,
+          "element_id": "p1-e60"
+        },
+        {
+          "severity": "critical",
+          "code": "unresolved",
+          "message": "Page 1: Element p1-e69: [unresolved] Translated text could not be placed completely at the minimum font size 6.0 pt inside (287.3, 833.5, 587.0, 840.0) (original bbox (287.3, 833.5, 301.7, 838.8), original font size 6.2 pt). The complete translation was preserved in the layout JSON and translated-text output; no truncated text was inserted into the PDF. Reason: the complete translation was larger than the free space allowed by neighbours, table rules, images and page margins. Overlap status: none detected.",
+          "page_number": 1,
+          "element_id": "p1-e69"
+        },
+        {
+          "severity": "warning",
+          "code": "significant_shrink",
+          "message": "Page 1: Element p1-e69: [significant-shrink] Font size was attempted down to 6.0 pt from 6.2 pt, but the complete translation still did not fit inside (287.3, 833.5, 587.0, 840.0). Overlap status: none detected.",
+          "page_number": 1,
+          "element_id": "p1-e69"
+        },
+        {
+          "severity": "informational",
+          "code": "layout_expanded",
+          "message": "Page 1: Element p1-e70: [layout-expanded] Text box expanded from (583.7, 805.7, 587.0, 810.5) to (583.7, 805.7, 585.0, 813.9) (extended downwards by 3.4 pt) at 6.0 pt (original 6.0 pt). Reason: the translated text needed more space than the original box. Overlap status: none detected.",
+          "page_number": 1,
+          "element_id": "p1-e70"
+        }
+      ],
+      "pages": [
+        {
+          "page_number": 1,
+          "original_width": 595.0,
+          "original_height": 842.0,
+          "translated_width": 595.0,
+          "translated_height": 842.0,
+          "original_rotation": 0,
+          "translated_rotation": 0,
+          "original_text_elements": 70,
+          "output_text_blocks": 9,
+          "translated_text_elements_expected": 19,
+          "translated_text_elements_found": 4,
+          "translated_text_elements_missing": 15,
+          "translated_text_elements_not_changed": 47,
+          "bbox_elements_measured": 4,
+          "mean_bbox_anchor_shift_pt": 0.13,
+          "max_bbox_anchor_shift_pt": 0.52,
+          "overlap_count": 1,
+          "text_overflow_elements": 0,
+          "table_like_elements": 53,
+          "images_before": 1,
+          "images_after": 1,
+          "drawings_before": 0,
+          "drawings_after": 124,
+          "signature_candidates": 1,
+          "signature_uncertain": 0,
+          "signature_replacements_expected": 1,
+          "signature_replacements_found": 0,
+          "font_size_reductions": 5,
+          "elements_expanded": 9,
+          "elements_truncated": 0
+        }
+      ],
+      "font_size_reductions": 5,
+      "elements_expanded": 9,
+      "elements_truncated": 0,
+      "text_overflow_elements": 0
+    }
+  },
+  "report": {
+    "report_version": 1,
+    "filename": "janmadarta.pdf",
+    "page_count": 1,
+    "extracted_text_elements": 70,
+    "nepali_elements_detected": 8,
+    "english_elements_detected": 26,
+    "english_elements_preserved": 26,
+    "ambiguous_language_elements": 19,
+    "translated_elements": 19,
+    "ocr_generated_elements": 70,
+    "signature_replacements": 0,
+    "uncertain_signature_detections": 0,
+    "failed_translations": 0,
+    "skipped_translations": 51,
+    "empty_translations": 0,
+    "validation_status": "critical",
+    "validation_warnings": [
+      {
+        "severity": "warning",
+        "code": "signature_replacement_missing",
+        "message": "Page 1: 1 accepted signature region(s) do not contain the '[signature]' marker in the output.",
+        "page_number": 1,
+        "element_id": null
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e7 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e7"
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e8 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e8"
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e10 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e10"
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e13 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e13"
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e14 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e14"
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e15 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e15"
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e16 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e16"
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e18 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e18"
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e19 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e19"
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e21 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e21"
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e22 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e22"
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e23 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e23"
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e24 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e24"
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e25 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e25"
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e27 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e27"
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e28 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e28"
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e30 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e30"
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e32 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e32"
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e33 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e33"
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e35 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e35"
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e36 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e36"
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e38 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e38"
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e39 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e39"
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e40 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e40"
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e41 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e41"
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e43 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e43"
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e44 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e44"
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e45 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e45"
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e46 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e46"
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e47 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e47"
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e48 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e48"
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e50 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e50"
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e51 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e51"
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e52 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e52"
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e53 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e53"
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e58 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e58"
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e59 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e59"
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e61 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e61"
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e62 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e62"
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e63 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e63"
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e64 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e64"
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e65 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e65"
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e66 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e66"
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e67 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e67"
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e68 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e68"
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e69 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e69"
+      },
+      {
+        "severity": "warning",
+        "code": "ocr_translation_unchanged",
+        "message": "Page 1: OCR element p1-e70 was unchanged by translation and remains only in the original page image; its translated text cannot be verified from the PDF text layer. Review its OCR text and confidence.",
+        "page_number": 1,
+        "element_id": "p1-e70"
+      },
+      {
+        "severity": "warning",
+        "code": "significant_shrink",
+        "message": "Page 1: Element p1-e6: [significant-shrink] Font size was attempted down to 10.6 pt from 19.3 pt, but the complete translation still did not fit inside (249.4, 113.8, 567.3, 115.4). Overlap status: none detected.",
+        "page_number": 1,
+        "element_id": "p1-e6"
+      },
+      {
+        "severity": "warning",
+        "code": "significant_shrink",
+        "message": "Page 1: Element p1-e7: [significant-shrink] Font size reduced from 10.8 pt to 8.8 pt (81% of original) after wrapping and box expansion. Original bbox (199.9, 116.2, 411.6, 126.7); adjusted bbox (199.9, 116.2, 372.0, 128.2). Reason: the translated text did not fit the original box. Overlap status: none detected.",
+        "page_number": 1,
+        "element_id": "p1-e7"
+      },
+      {
+        "severity": "warning",
+        "code": "significant_shrink",
+        "message": "Page 1: Element p1-e60: [significant-shrink] Font size reduced from 11.3 pt to 6.8 pt (60% of original) after wrapping and box expansion. Original bbox (49.4, 753.8, 256.6, 771.4); adjusted bbox (49.4, 754.4, 309.5, 763.8). Reason: the translated text did not fit the original box. Overlap status: none detected.",
+        "page_number": 1,
+        "element_id": "p1-e60"
+      },
+      {
+        "severity": "warning",
+        "code": "significant_shrink",
+        "message": "Page 1: Element p1-e69: [significant-shrink] Font size was attempted down to 6.0 pt from 6.2 pt, but the complete translation still did not fit inside (287.3, 833.5, 587.0, 840.0). Overlap status: none detected.",
+        "page_number": 1,
+        "element_id": "p1-e69"
+      }
+    ],
+    "critical_errors": [
+      {
+        "severity": "critical",
+        "code": "missing_translated_text",
+        "message": "Page 1: translated text for element p1-e1 has no unique matching occurrence and bounding box in the generated PDF.",
+        "page_number": 1,
+        "element_id": "p1-e1"
+      },
+      {
+        "severity": "critical",
+        "code": "missing_translated_text",
+        "message": "Page 1: translated text for element p1-e2 has no unique matching occurrence and bounding box in the generated PDF.",
+        "page_number": 1,
+        "element_id": "p1-e2"
+      },
+      {
+        "severity": "critical",
+        "code": "missing_translated_text",
+        "message": "Page 1: translated text for element p1-e3 has no unique matching occurrence and bounding box in the generated PDF.",
+        "page_number": 1,
+        "element_id": "p1-e3"
+      },
+      {
+        "severity": "critical",
+        "code": "missing_translated_text",
+        "message": "Page 1: translated text for element p1-e4 has no unique matching occurrence and bounding box in the generated PDF.",
+        "page_number": 1,
+        "element_id": "p1-e4"
+      },
+      {
+        "severity": "critical",
+        "code": "missing_translated_text",
+        "message": "Page 1: translated text for element p1-e6 has no unique matching occurrence and bounding box in the generated PDF.",
+        "page_number": 1,
+        "element_id": "p1-e6"
+      },
+      {
+        "severity": "critical",
+        "code": "missing_translated_text",
+        "message": "Page 1: translated text for element p1-e17 has no unique matching occurrence and bounding box in the generated PDF.",
+        "page_number": 1,
+        "element_id": "p1-e17"
+      },
+      {
+        "severity": "critical",
+        "code": "missing_translated_text",
+        "message": "Page 1: translated text for element p1-e20 has no unique matching occurrence and bounding box in the generated PDF.",
+        "page_number": 1,
+        "element_id": "p1-e20"
+      },
+      {
+        "severity": "critical",
+        "code": "missing_translated_text",
+        "message": "Page 1: translated text for element p1-e26 has no unique matching occurrence and bounding box in the generated PDF.",
+        "page_number": 1,
+        "element_id": "p1-e26"
+      },
+      {
+        "severity": "critical",
+        "code": "missing_translated_text",
+        "message": "Page 1: translated text for element p1-e29 has no unique matching occurrence and bounding box in the generated PDF.",
+        "page_number": 1,
+        "element_id": "p1-e29"
+      },
+      {
+        "severity": "critical",
+        "code": "missing_translated_text",
+        "message": "Page 1: translated text for element p1-e34 has no unique matching occurrence and bounding box in the generated PDF.",
+        "page_number": 1,
+        "element_id": "p1-e34"
+      },
+      {
+        "severity": "critical",
+        "code": "missing_translated_text",
+        "message": "Page 1: translated text for element p1-e37 has no unique matching occurrence and bounding box in the generated PDF.",
+        "page_number": 1,
+        "element_id": "p1-e37"
+      },
+      {
+        "severity": "critical",
+        "code": "missing_translated_text",
+        "message": "Page 1: translated text for element p1-e42 has no unique matching occurrence and bounding box in the generated PDF.",
+        "page_number": 1,
+        "element_id": "p1-e42"
+      },
+      {
+        "severity": "critical",
+        "code": "missing_translated_text",
+        "message": "Page 1: translated text for element p1-e49 has no unique matching occurrence and bounding box in the generated PDF.",
+        "page_number": 1,
+        "element_id": "p1-e49"
+      },
+      {
+        "severity": "critical",
+        "code": "missing_translated_text",
+        "message": "Page 1: translated text for element p1-e55 has no unique matching occurrence and bounding box in the generated PDF.",
+        "page_number": 1,
+        "element_id": "p1-e55"
+      },
+      {
+        "severity": "critical",
+        "code": "missing_translated_text",
+        "message": "Page 1: translated text for element p1-e57 has no unique matching occurrence and bounding box in the generated PDF.",
+        "page_number": 1,
+        "element_id": "p1-e57"
+      },
+      {
+        "severity": "critical",
+        "code": "numeric_values_changed",
+        "message": "Page 1: numeric values differ after PDF reconstruction (missing 0, 01, 1, 157599, 2, 20, 20, 2009, 20651008, 21, 57599, 9; unexpected 310).",
+        "page_number": 1,
+        "element_id": null
+      },
+      {
+        "severity": "critical",
+        "code": "overlap",
+        "message": "Page 1: Element p1-e54: [overlap] Translated text at 24.9 pt box (574.6, 679.9, 581.0, 714.2) overlaps element p1-e56 box (574.1, 703.0, 575.0, 724.1) by 5.4 pt² (26.5% of the smaller box); check the preview for colliding text. Reason: the adjusted text box is larger than the free space between neighbours. Overlap status: detected.",
+        "page_number": 1,
+        "element_id": "p1-e54"
+      },
+      {
+        "severity": "critical",
+        "code": "unresolved",
+        "message": "Page 1: Element p1-e2: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+        "page_number": 1,
+        "element_id": "p1-e2"
+      },
+      {
+        "severity": "critical",
+        "code": "unresolved",
+        "message": "Page 1: Element p1-e3: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+        "page_number": 1,
+        "element_id": "p1-e3"
+      },
+      {
+        "severity": "critical",
+        "code": "unresolved",
+        "message": "Page 1: Element p1-e6: [unresolved] Translated text could not be placed completely at the minimum font size 10.6 pt inside (249.4, 113.8, 567.3, 115.4) (original bbox (249.4, 99.1, 361.7, 115.4), original font size 19.3 pt). The complete translation was preserved in the layout JSON and translated-text output; no truncated text was inserted into the PDF. Reason: the complete translation was larger than the free space allowed by neighbours, table rules, images and page margins. Overlap status: none detected.",
+        "page_number": 1,
+        "element_id": "p1-e6"
+      },
+      {
+        "severity": "critical",
+        "code": "unresolved",
+        "message": "Page 1: Element p1-e17: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+        "page_number": 1,
+        "element_id": "p1-e17"
+      },
+      {
+        "severity": "critical",
+        "code": "unresolved",
+        "message": "Page 1: Element p1-e20: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+        "page_number": 1,
+        "element_id": "p1-e20"
+      },
+      {
+        "severity": "critical",
+        "code": "unresolved",
+        "message": "Page 1: Element p1-e24: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+        "page_number": 1,
+        "element_id": "p1-e24"
+      },
+      {
+        "severity": "critical",
+        "code": "unresolved",
+        "message": "Page 1: Element p1-e27: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+        "page_number": 1,
+        "element_id": "p1-e27"
+      },
+      {
+        "severity": "critical",
+        "code": "unresolved",
+        "message": "Page 1: Element p1-e28: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+        "page_number": 1,
+        "element_id": "p1-e28"
+      },
+      {
+        "severity": "critical",
+        "code": "unresolved",
+        "message": "Page 1: Element p1-e29: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+        "page_number": 1,
+        "element_id": "p1-e29"
+      },
+      {
+        "severity": "critical",
+        "code": "unresolved",
+        "message": "Page 1: Element p1-e31: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+        "page_number": 1,
+        "element_id": "p1-e31"
+      },
+      {
+        "severity": "critical",
+        "code": "unresolved",
+        "message": "Page 1: Element p1-e32: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+        "page_number": 1,
+        "element_id": "p1-e32"
+      },
+      {
+        "severity": "critical",
+        "code": "unresolved",
+        "message": "Page 1: Element p1-e33: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+        "page_number": 1,
+        "element_id": "p1-e33"
+      },
+      {
+        "severity": "critical",
+        "code": "unresolved",
+        "message": "Page 1: Element p1-e37: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+        "page_number": 1,
+        "element_id": "p1-e37"
+      },
+      {
+        "severity": "critical",
+        "code": "unresolved",
+        "message": "Page 1: Element p1-e38: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+        "page_number": 1,
+        "element_id": "p1-e38"
+      },
+      {
+        "severity": "critical",
+        "code": "unresolved",
+        "message": "Page 1: Element p1-e39: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+        "page_number": 1,
+        "element_id": "p1-e39"
+      },
+      {
+        "severity": "critical",
+        "code": "unresolved",
+        "message": "Page 1: Element p1-e41: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+        "page_number": 1,
+        "element_id": "p1-e41"
+      },
+      {
+        "severity": "critical",
+        "code": "unresolved",
+        "message": "Page 1: Element p1-e42: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+        "page_number": 1,
+        "element_id": "p1-e42"
+      },
+      {
+        "severity": "critical",
+        "code": "unresolved",
+        "message": "Page 1: Element p1-e43: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+        "page_number": 1,
+        "element_id": "p1-e43"
+      },
+      {
+        "severity": "critical",
+        "code": "unresolved",
+        "message": "Page 1: Element p1-e49: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+        "page_number": 1,
+        "element_id": "p1-e49"
+      },
+      {
+        "severity": "critical",
+        "code": "unresolved",
+        "message": "Page 1: Element p1-e50: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+        "page_number": 1,
+        "element_id": "p1-e50"
+      },
+      {
+        "severity": "critical",
+        "code": "unresolved",
+        "message": "Page 1: Element p1-e56: [unresolved] No non-overlapping text area remains around the original bounding box. Overlap status: none detected.",
+        "page_number": 1,
+        "element_id": "p1-e56"
+      },
+      {
+        "severity": "critical",
+        "code": "unresolved",
+        "message": "Page 1: Element p1-e69: [unresolved] Translated text could not be placed completely at the minimum font size 6.0 pt inside (287.3, 833.5, 587.0, 840.0) (original bbox (287.3, 833.5, 301.7, 838.8), original font size 6.2 pt). The complete translation was preserved in the layout JSON and translated-text output; no truncated text was inserted into the PDF. Reason: the complete translation was larger than the free space allowed by neighbours, table rules, images and page margins. Overlap status: none detected.",
+        "page_number": 1,
+        "element_id": "p1-e69"
+      }
+    ],
+    "output_pdf_generated": true,
+    "output_pdf_downloadable": true,
+    "output_pdf_size_bytes": 1558795,
+    "processing_error": null,
+    "processing_duration_seconds": 688.095,
+    "peak_memory_bytes": null,
+    "peak_memory_status": "not_measured"
+  },
+  "translation_status": "completed",
+  "review_status": "available",
+  "validation_status": "critical",
+  "pages": [
+    {
+      "page_number": 1,
+      "page_type": "scanned",
+      "source": "ocr",
+      "width": 595.0,
+      "height": 842.0,
+      "rotation": 0,
+      "ocr_used": true,
+      "ocr_confidence": 0.6913,
+      "ocr_languages": "nep+eng",
+      "ocr_low_confidence_words": 85,
+      "ocr_invalid_bbox_words": 0,
+      "ocr_clipped_bbox_words": 0,
+      "ocr_effective_dpi": 149.9,
+      "ocr_preprocessing": [
+        "enhanced pass rejected; original OCR retained to preserve recognized-word coverage"
+      ],
+      "ocr_rotation_correction": 0,
+      "ocr_detected_language": "mixed",
+      "element_count": 70,
+      "translated_elements": 51,
+      "failed_elements": 0,
+      "skipped_elements": 19,
+      "original_text": "Comyniomeemeeee २० ° (नियम २० को उपनियम (१) को खण्ड (क) सँग सम्बन्धित)\nनेपाल सरकार ( Government of Nepal )\nस्थानीय पञ्जिकाधिकारीको कार्यालय (0 {fice of Local Registrar )\nवडा नं .२, sans गाउँपालिका -\n|\nझापा , कोशी प्रदेश\nWard No.2, Buddhashanti Rural Municipality\nJhapa District, Koshi Province\nजन्म दर्ता प्रमाणपत्र (Birth Registration Certificate)\nप्रतिलिपि नं.: (Copy No.: 1)\nदर्ता नम्बर (Registration No.): 20& 480008433 (2065100809533)\nदर्ता मिति (Registration Date): २०७२-०२-१२ B.S. (26-05-2015 A.D.)\nराष्ट्रिय परिचय नम्बर (NIN): () |\na!) lL. |) lV\nOe |\n| ull Neime = Nilom — ।\n: जन्म मिति (Date of Birth): विसं. २०६५१००८ BS, (21-01-2009 A.D.)\nलिङ्ग/(£%): महिला (PEMALB)\nBE poy\nस्थायी ठेगाना: बुद्धेशान्ति गाउँपालिका-वडा नं,२, झापा जिल्ला, कोशी प्रदेश\n$e et\nत\nath stung 44a at eens amu mes et\nPermanent Address: Buddhashanti Rural Municipality-Ward No.2, Jhapa District, Koshi\nSean cana भागका मनन. न roam माला etm\nजन्म SY Birth h Places बिर्तामोड नगरपालिका-वडा नं. ९, झापा जिल्ला, कोशी प्रदेश (Birtamode Municipality-Ward\nNo.9, Shapa Dis\ni Provinee)\n‘ बाबुको विवरण [पूरा नाम: टिकाराम सुवेदी\nfather’s\n=\nDetails)\nFull Name: Jikaram Subedi\nNo. or Passport No.: (५७५९९ (157599) राहदानी or Citizenship Certificate परिचय नं. वा नागरिकता प्रमाणपत्र नं. वा राहदानी नं. / NIN or Ci\nभा\nOo on eee pee\n। आमाको विवरण पूरा नामः गंगा दाहाल\nDetgils)\nFull Name; Ganga Dahal\n+ क\n0060\nपरिचय नं. वा नागरिकता प्रमाणपत्र नं.\ncae\nNa, or Passport No. १४८६०३ (148603) नं. वा राहदानी नं. / NIN or Citizenship Certificate\n1113 विजया $ Full Name: Tikaram Subedi\nnamin meee\nDetaths)\n9०4५०७००३/४ ० : १४१ SIRE SS oP कसी Sa Re कक\nराष्ट्रिय परिचय नं. वा प्रमाणपत्र नं, वा राहदानी\nc i Mitton | | |\nहु | Noor Passport seg १५७५९९ (: (157599) राहदानी A. (NIN or Citizenship Certificate |\nदस्तखत (Signature):\n4\n|\nप्रतिलिपि प्रमाणित गर्ने स्थानीय सीता भट्टराई ति\n|\nपज्जिकाधिकारीको नाम:\nही 73/or\nLocal Kegistrar to Certify Copy: 310 Bhatiarai\nyn दर्ता नं. (ond Reg No.) Ct (Bi)\nese\nirate): कारी विति (Copy 104० २०८३-०८-०३ (19 0101 2020)\nप्रतिलिपि |\nee\nSS ee त त\neo\nLL शलालमममामरिमाामममाममाहमाकामाहररमा\n७ ~~\nis\ni",
+      "translated_text": "Comyniomeemeeee 20° (related to clause (a) of sub-clause (1) of Rule 20)\nGovernment of Nepal\nOffice of Local Registrar (0 {fice of Local Registerar )\nWard No. 2, sans village -\n|\nJapa, Koshi Region\nWard No.2, Buddhashanti Rural Municipality\nJhapa District, Koshi Province\nBirth registration certificate (birth registration certificate)\nप्रतिलिपि नं.: (Copy No.: 1)\nRegistration number (Registration No.): 20& 480008433 (2065100809533)\nRegistration Date: 2072-02-12 B.S. (26-05-2015 A.D.)\nराष्ट्रिय परिचय नम्बर (NIN): () |\na!) lL. |) lV\nOe |\n| ull Neime = Nilom — ।\nDate of birth: Viss.  20651008 BS, (21-01-2009 A.D.)\nलिङ्ग/(£%): महिला (PEMALB)\nBE poy\nPermanent address: Budheshanti village-Wada No. 2, Jhapa district, Koshi Pradesh\n$e et\nत\nath stung 44a at eens amu mes et\nPermanent Address: Buddhashanti Rural Municipality-Ward No.2, Jhapa District, Koshi\nSean cana भागका मनन. न roam माला etm\nBirth SY Birth h Places Birtamode Municipality- Ward No. 9, Jhapa District, Koshi Pradesh (Birtamode Municipal-Ward)\nNo.9, Shapa Dis\ni Provinee)\nFather's description [full name: Tikaram Suvedi]\nfather’s\n=\nDetails)\nFull Name: Jikaram Subedi\nNo. or Passport No.: (57599 (157599) passport or Citizenship Certificate ID No.\nभा\nOo on eee pee\nMother's full name: Ganga Dahal\nDetgils)\nFull Name; Ganga Dahal\n+ क\n0060\nIdentification No. or citizenship certificate No.\ncae\nNa, or Passport No. १४८६०३ (148603) नं. वा राहदानी नं. / NIN or Citizenship Certificate\n1113 विजया $ Full Name: Tikaram Subedi\nnamin meee\nDetaths)\n9०4५०७००३/४ ० : १४१ SIRE SS oP कसी Sa Re कक\nNational ID number or certificate number, or passport\nc i Mitton | | |\nहु | Noor Passport seg १५७५९९ (: (157599) राहदानी A. (NIN or Citizenship Certificate |\nदस्तखत (Signature):\n4\n|\nA local Sith Bhatara who verifies the copy\n|\nName of the official:\nही 73/or\nLocal Kegistrar to Certify Copy: 310 Bhatiarai\nIn addition to the above, the following information can be found in the following pages:\nese\nirate): कारी विति (Copy 104० २०८३-०८-०३ (19 0101 2020)\nप्रतिलिपि |\nee\nSS ee त त\neo\nLL शलालमममामरिमाामममाममाहमाकामाहररमा\n७ ~~\nis\ni",
+      "warnings": [
+        "Page 1: 85 OCR word(s) below 40% confidence; review them manually."
+      ]
+    }
+  ],
+  "original_text": "Comyniomeemeeee २० ° (नियम २० को उपनियम (१) को खण्ड (क) सँग सम्बन्धित)\nनेपाल सरकार ( Government of Nepal )\nस्थानीय पञ्जिकाधिकारीको कार्यालय (0 {fice of Local Registrar )\nवडा नं .२, sans गाउँपालिका -\n|\nझापा , कोशी प्रदेश\nWard No.2, Buddhashanti Rural Municipality\nJhapa District, Koshi Province\nजन्म दर्ता प्रमाणपत्र (Birth Registration Certificate)\nप्रतिलिपि नं.: (Copy No.: 1)\nदर्ता नम्बर (Registration No.): 20& 480008433 (2065100809533)\nदर्ता मिति (Registration Date): २०७२-०२-१२ B.S. (26-05-2015 A.D.)\nराष्ट्रिय परिचय नम्बर (NIN): () |\na!) lL. |) lV\nOe |\n| ull Neime = Nilom — ।\n: जन्म मिति (Date of Birth): विसं. २०६५१००८ BS, (21-01-2009 A.D.)\nलिङ्ग/(£%): महिला (PEMALB)\nBE poy\nस्थायी ठेगाना: बुद्धेशान्ति गाउँपालिका-वडा नं,२, झापा जिल्ला, कोशी प्रदेश\n$e et\nत\nath stung 44a at eens amu mes et\nPermanent Address: Buddhashanti Rural Municipality-Ward No.2, Jhapa District, Koshi\nSean cana भागका मनन. न roam माला etm\nजन्म SY Birth h Places बिर्तामोड नगरपालिका-वडा नं. ९, झापा जिल्ला, कोशी प्रदेश (Birtamode Municipality-Ward\nNo.9, Shapa Dis\ni Provinee)\n‘ बाबुको विवरण [पूरा नाम: टिकाराम सुवेदी\nfather’s\n=\nDetails)\nFull Name: Jikaram Subedi\nNo. or Passport No.: (५७५९९ (157599) राहदानी or Citizenship Certificate परिचय नं. वा नागरिकता प्रमाणपत्र नं. वा राहदानी नं. / NIN or Ci\nभा\nOo on eee pee\n। आमाको विवरण पूरा नामः गंगा दाहाल\nDetgils)\nFull Name; Ganga Dahal\n+ क\n0060\nपरिचय नं. वा नागरिकता प्रमाणपत्र नं.\ncae\nNa, or Passport No. १४८६०३ (148603) नं. वा राहदानी नं. / NIN or Citizenship Certificate\n1113 विजया $ Full Name: Tikaram Subedi\nnamin meee\nDetaths)\n9०4५०७००३/४ ० : १४१ SIRE SS oP कसी Sa Re कक\nराष्ट्रिय परिचय नं. वा प्रमाणपत्र नं, वा राहदानी\nc i Mitton | | |\nहु | Noor Passport seg १५७५९९ (: (157599) राहदानी A. (NIN or Citizenship Certificate |\nदस्तखत (Signature):\n4\n|\nप्रतिलिपि प्रमाणित गर्ने स्थानीय सीता भट्टराई ति\n|\nपज्जिकाधिकारीको नाम:\nही 73/or\nLocal Kegistrar to Certify Copy: 310 Bhatiarai\nyn दर्ता नं. (ond Reg No.) Ct (Bi)\nese\nirate): कारी विति (Copy 104० २०८३-०८-०३ (19 0101 2020)\nप्रतिलिपि |\nee\nSS ee त त\neo\nLL शलालमममामरिमाामममाममाहमाकामाहररमा\n७ ~~\nis\ni",
+  "translated_text": "Comyniomeemeeee 20° (related to clause (a) of sub-clause (1) of Rule 20)\nGovernment of Nepal\nOffice of Local Registrar (0 {fice of Local Registerar )\nWard No. 2, sans village -\n|\nJapa, Koshi Region\nWard No.2, Buddhashanti Rural Municipality\nJhapa District, Koshi Province\nBirth registration certificate (birth registration certificate)\nप्रतिलिपि नं.: (Copy No.: 1)\nRegistration number (Registration No.): 20& 480008433 (2065100809533)\nRegistration Date: 2072-02-12 B.S. (26-05-2015 A.D.)\nराष्ट्रिय परिचय नम्बर (NIN): () |\na!) lL. |) lV\nOe |\n| ull Neime = Nilom — ।\nDate of birth: Viss.  20651008 BS, (21-01-2009 A.D.)\nलिङ्ग/(£%): महिला (PEMALB)\nBE poy\nPermanent address: Budheshanti village-Wada No. 2, Jhapa district, Koshi Pradesh\n$e et\nत\nath stung 44a at eens amu mes et\nPermanent Address: Buddhashanti Rural Municipality-Ward No.2, Jhapa District, Koshi\nSean cana भागका मनन. न roam माला etm\nBirth SY Birth h Places Birtamode Municipality- Ward No. 9, Jhapa District, Koshi Pradesh (Birtamode Municipal-Ward)\nNo.9, Shapa Dis\ni Provinee)\nFather's description [full name: Tikaram Suvedi]\nfather’s\n=\nDetails)\nFull Name: Jikaram Subedi\nNo. or Passport No.: (57599 (157599) passport or Citizenship Certificate ID No.\nभा\nOo on eee pee\nMother's full name: Ganga Dahal\nDetgils)\nFull Name; Ganga Dahal\n+ क\n0060\nIdentification No. or citizenship certificate No.\ncae\nNa, or Passport No. १४८६०३ (148603) नं. वा राहदानी नं. / NIN or Citizenship Certificate\n1113 विजया $ Full Name: Tikaram Subedi\nnamin meee\nDetaths)\n9०4५०७००३/४ ० : १४१ SIRE SS oP कसी Sa Re कक\nNational ID number or certificate number, or passport\nc i Mitton | | |\nहु | Noor Passport seg १५७५९९ (: (157599) राहदानी A. (NIN or Citizenship Certificate |\nदस्तखत (Signature):\n4\n|\nA local Sith Bhatara who verifies the copy\n|\nName of the official:\nही 73/or\nLocal Kegistrar to Certify Copy: 310 Bhatiarai\nIn addition to the above, the following information can be found in the following pages:\nese\nirate): कारी विति (Copy 104० २०८३-०८-०३ (19 0101 2020)\nप्रतिलिपि |\nee\nSS ee त त\neo\nLL शलालमममामरिमाामममाममाहमाकामाहररमा\n७ ~~\nis\ni",
+  "preview_available": true,
+  "translated_preview_available": true,
+  "download_available": true,
+  "layout_available": true,
+  "preview_url": "/api/pdf/jobs/8bb6b8e6e6b24e798472ca42e1b46252/preview",
+  "original_preview_url": "/api/pdf/jobs/8bb6b8e6e6b24e798472ca42e1b46252/preview?source=original",
+  "translated_preview_url": "/api/pdf/jobs/8bb6b8e6e6b24e798472ca42e1b46252/preview?source=translated",
+  "download_url": "/api/pdf/jobs/8bb6b8e6e6b24e798472ca42e1b46252/download",
+  "layout_url": "/api/pdf/jobs/8bb6b8e6e6b24e798472ca42e1b46252/layout"
+}

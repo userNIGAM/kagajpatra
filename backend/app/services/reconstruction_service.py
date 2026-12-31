@@ -88,6 +88,7 @@ class PageReconstruction:
     elements_spacing_adjusted: int = 0
     elements_shifted: int = 0
     elements_truncated: int = 0
+    signatures_replaced: int = 0
     overlaps: int = 0
     images_before: int = 0
     images_after: int = 0
@@ -137,6 +138,11 @@ def _normalise_text(text: str) -> str:
 
 def _clamp(value: float, minimum: float, maximum: float) -> float:
     return max(minimum, min(maximum, value))
+
+
+def _unrotated_page_rect(page: pymupdf.Page) -> pymupdf.Rect:
+    cropbox = page.cropbox
+    return pymupdf.Rect(0.0, 0.0, float(cropbox.width), float(cropbox.height))
 
 
 def _rgb_from_int(value: int) -> tuple[float, float, float]:
@@ -428,11 +434,13 @@ def _horizontal_limits(
     elements: list[LayoutElement],
     text_limits: tuple[float, float],
     image_rects: list[pymupdf.Rect] | None = None,
+    occupied_rects: list[pymupdf.Rect] | None = None,
 ) -> tuple[float, float]:
     """Largest x range available without crossing a column or neighbour."""
     base = pymupdf.Rect(element.bbox)
-    left = max(float(text_limits[0]), float(page.mediabox.x0) + 2.0)
-    right = min(float(text_limits[1]), float(page.mediabox.x1) - 2.0)
+    page_rect = _unrotated_page_rect(page)
+    left = max(float(text_limits[0]), float(page_rect.x0) + 2.0)
+    right = min(float(text_limits[1]), float(page_rect.x1) - 2.0)
 
     for boundary in _vertical_drawing_bounds(page, base):
         if boundary <= base.x0 + 0.5:
@@ -444,11 +452,12 @@ def _horizontal_limits(
         pymupdf.Rect(other.bbox) for other in elements if other is not element
     ]
     broad_obstacles.extend(image_rects or [])
+    broad_obstacles.extend(occupied_rects or [])
     for other_rect in broad_obstacles:
         if other_rect.is_empty:
             continue
         overlap = min(base.y1, other_rect.y1) - max(base.y0, other_rect.y0)
-        if overlap < min(base.height, other_rect.height) * 0.35:
+        if overlap <= 0:
             continue
         if other_rect.x1 <= base.x0 + 0.5:
             left = max(left, float(other_rect.x1) + 1.0)
@@ -465,6 +474,7 @@ def _vertical_limits(
     x_range: tuple[float, float],
     horizontal_rules: list[pymupdf.Rect] | None = None,
     image_rects: list[pymupdf.Rect] | None = None,
+    occupied_rects: list[pymupdf.Rect] | None = None,
 ) -> tuple[float, float]:
     """Nearest free vertical space above and below the element.
 
@@ -473,8 +483,9 @@ def _vertical_limits(
     are passed in because scanning the page for each element is expensive.
     """
     base = pymupdf.Rect(element.bbox)
-    top = float(page.mediabox.y0) + 2.0
-    bottom = float(page.mediabox.y1) - 2.0
+    page_rect = _unrotated_page_rect(page)
+    top = float(page_rect.y0) + 2.0
+    bottom = float(page_rect.y1) - 2.0
 
     def x_overlaps(rect: pymupdf.Rect) -> bool:
         return (
@@ -487,11 +498,18 @@ def _vertical_limits(
         other_rect = pymupdf.Rect(other.bbox)
         if other_rect.is_empty or not x_overlaps(other_rect):
             continue
-        if other_rect.y1 <= base.y0 + 0.5:
+        if other_rect.y1 <= base.y0 + 1.0:
             top = max(top, float(other_rect.y1) + 1.0)
-        elif other_rect.y0 >= base.y1 - 0.5:
+        elif other_rect.y0 >= base.y1 - 1.0:
             # Keep a hairline gap; the next element's ink starts at y0.
             bottom = min(bottom, float(other_rect.y0) - 0.5)
+        else:
+            base_center = (base.y0 + base.y1) / 2.0
+            other_center = (other_rect.y0 + other_rect.y1) / 2.0
+            if other_center < base_center:
+                top = max(top, float(other_rect.y1) + 1.0)
+            elif other_center > base_center:
+                bottom = min(bottom, float(other_rect.y0) - 0.5)
 
     for rect in horizontal_rules or []:
         if rect.is_empty or not x_overlaps(rect):
@@ -509,6 +527,21 @@ def _vertical_limits(
         elif rect.y0 >= base.y1 - 0.5:
             bottom = min(bottom, float(rect.y0) - 1.0)
 
+    for rect in occupied_rects or []:
+        if rect.is_empty or not x_overlaps(rect):
+            continue
+        if rect.y1 <= base.y0 + 0.5:
+            top = max(top, float(rect.y1) + 1.0)
+        elif rect.y0 >= base.y1 - 0.5:
+            bottom = min(bottom, float(rect.y0) - 0.5)
+        else:
+            center = (base.y0 + base.y1) / 2.0
+            other_center = (rect.y0 + rect.y1) / 2.0
+            if other_center < center:
+                top = max(top, float(rect.y1) + 1.0)
+            elif other_center > center:
+                bottom = min(bottom, float(rect.y0) - 0.5)
+
     if element.source == "ocr":
         # Raster text sits on an image.  Expanding it arbitrarily far would
         # write over photos/logos that OCR did not classify as text.
@@ -517,7 +550,7 @@ def _vertical_limits(
         bottom = min(bottom, float(base.y1) + extra)
         top = max(top, float(base.y0))
 
-    return min(top, float(base.y0)), max(bottom, float(base.y1))
+    return top, bottom
 
 
 def _horizontal_candidate(
@@ -625,8 +658,40 @@ def _safe_fill_textbox(
         return ["__does_not_fit__"]
 
 
-def _inserted_text_bbox(
+def _page_text_signatures(
     page: pymupdf.Page, clip: pymupdf.Rect
+) -> dict[tuple[str, tuple[float, float, float, float]], int]:
+    try:
+        data = page.get_text("dict", clip=pymupdf.Rect(clip))
+    except Exception:  # pragma: no cover - defensive
+        return {}
+    signatures: dict[tuple[str, tuple[float, float, float, float]], int] = {}
+    for block in data.get("blocks", []):
+        if block.get("type") not in (0, None):
+            continue
+        for line in block.get("lines", []):
+            for span in line.get("spans", []):
+                text = (span.get("text") or "").strip()
+                if not text:
+                    continue
+                bbox = tuple(
+                    round(float(value), 2)
+                    for value in span.get("bbox", (0, 0, 0, 0))
+                )
+                if len(bbox) != 4:
+                    continue
+                signature = (text, bbox)
+                signatures[signature] = signatures.get(signature, 0) + 1
+    return signatures
+
+
+def _inserted_text_bbox(
+    page: pymupdf.Page,
+    clip: pymupdf.Rect,
+    expected_text: str,
+    previous_signatures: dict[
+        tuple[str, tuple[float, float, float, float]], int
+    ] | None = None,
 ) -> pymupdf.Rect | None:
     """Return the visible text bbox inside ``clip`` after a text insertion.
 
@@ -650,7 +715,12 @@ def _inserted_text_bbox(
     # would reject our own line when the font's line box extends a few points
     # below the candidate, and then we would fall back to the over-wide
     # TextWriter box we are trying to avoid.
+    expected = _normalise_text(expected_text)
+    expected_folded = expected.casefold()
     boxes: list[pymupdf.Rect] = []
+    seen_signatures: dict[
+        tuple[str, tuple[float, float, float, float]], int
+    ] = {}
     for block in data.get("blocks", []):
         if block.get("type") not in (0, None):
             continue
@@ -661,6 +731,19 @@ def _inserted_text_bbox(
                 box = pymupdf.Rect(span.get("bbox", (0, 0, 0, 0)))
                 if box.is_empty:
                     continue
+                signature = (
+                    span["text"].strip(),
+                    tuple(round(float(value), 2) for value in box),
+                )
+                seen_signatures[signature] = (
+                    seen_signatures.get(signature, 0) + 1
+                )
+                if (
+                    previous_signatures is not None
+                    and seen_signatures[signature]
+                    <= previous_signatures.get(signature, 0)
+                ):
+                    continue
                 intersection = box & clip
                 if (
                     intersection.is_empty
@@ -668,6 +751,26 @@ def _inserted_text_bbox(
                     or intersection.height < 1.0
                 ):
                     continue
+                # A widened candidate can contain text from adjacent table
+                # cells.  Primary ownership signal: spans that did not exist in
+                # this clip before this element was written belong to this
+                # element (we only write one element at a time).  Keep a
+                # conservative text check as a fallback when previous
+                # signatures are unavailable.
+                if previous_signatures is None:
+                    span_text = _normalise_text(span.get("text", ""))
+                    span_folded = span_text.casefold()
+                    if span_folded and expected_folded:
+                        compact_span = "".join(span_folded.split())
+                        compact_expected = "".join(expected_folded.split())
+                        belongs_to_element = (
+                            compact_span == compact_expected
+                            or compact_span in compact_expected
+                            or compact_expected in compact_span
+                            or compact_expected.startswith(compact_span)
+                        )
+                        if not belongs_to_element:
+                            continue
                 area = max(1.0, box.width * box.height)
                 if (intersection.width * intersection.height) / area >= 0.5:
                     boxes.append(box)
@@ -693,6 +796,7 @@ def _fit_text(
     text_limits: tuple[float, float],
     horizontal_rules: list[pymupdf.Rect] | None = None,
     image_rects: list[pymupdf.Rect] | None = None,
+    occupied_rects: list[pymupdf.Rect] | None = None,
 ) -> FitResult:
     """Insert text while preserving the original font size wherever possible.
 
@@ -709,7 +813,7 @@ def _fit_text(
     size.
     """
     warnings: list[str] = []
-    page_rect = pymupdf.Rect(page.mediabox)
+    page_rect = _unrotated_page_rect(page)
     original_rect = pymupdf.Rect(rect) & page_rect
     if original_rect.is_empty:
         return FitResult(
@@ -737,7 +841,12 @@ def _fit_text(
     sizes.append(round(min_size, 2))
 
     left, right = _horizontal_limits(
-        page, element, elements, text_limits, image_rects=image_rects
+        page,
+        element,
+        elements,
+        text_limits,
+        image_rects=image_rects,
+        occupied_rects=occupied_rects,
     )
     horizontal = _horizontal_candidate(original_rect, align, left, right)
     top, bottom = _vertical_limits(
@@ -747,26 +856,38 @@ def _fit_text(
         (horizontal.x0, horizontal.x1),
         horizontal_rules=horizontal_rules,
         image_rects=image_rects,
+        occupied_rects=occupied_rects,
     )
 
-    candidates = _dedupe_rects(
-        [
-            pymupdf.Rect(original_rect),
-            horizontal,
-            pymupdf.Rect(
-                original_rect.x0,
-                original_rect.y0,
-                original_rect.x1,
-                bottom,
-            ),
-            pymupdf.Rect(
-                horizontal.x0,
-                original_rect.y0,
-                horizontal.x1,
-                bottom,
-            ),
-        ]
-    )
+    candidates: list[pymupdf.Rect] = []
+    if original_rect.y0 >= top - 0.5 and original_rect.y1 <= bottom + 0.5:
+        candidates.extend([pymupdf.Rect(original_rect), horizontal])
+    else:
+        safe_top = max(float(original_rect.y0), top)
+        safe_bottom = min(float(original_rect.y1), bottom)
+        if safe_bottom > safe_top:
+            candidates.append(
+                pymupdf.Rect(
+                    horizontal.x0, safe_top, horizontal.x1, safe_bottom
+                )
+            )
+    if bottom > original_rect.y1 + 0.5 and top <= original_rect.y0 + 0.5:
+        candidates.extend(
+            [
+                pymupdf.Rect(
+                    original_rect.x0,
+                    original_rect.y0,
+                    original_rect.x1,
+                    bottom,
+                ),
+                pymupdf.Rect(
+                    horizontal.x0,
+                    original_rect.y0,
+                    horizontal.x1,
+                    bottom,
+                ),
+            ]
+        )
     if top < original_rect.y0 - 0.5:
         # Shift only as far as needed to unlock a little extra height: moving
         # a heading to the top of the page would preserve the font size but
@@ -781,7 +902,25 @@ def _fit_text(
         )
         if shifted.height > original_rect.height + 1.0:
             candidates.append(shifted)
+    elif top > original_rect.y0 + 0.5:
+        max_shift = max(original_rect.height * 0.5, 12.0)
+        shift = top - original_rect.y0
+        if shift <= max_shift and bottom > top + 1.0:
+            candidates.append(
+                pymupdf.Rect(horizontal.x0, top, horizontal.x1, bottom)
+            )
     candidates = _dedupe_rects(candidates)
+    if not candidates:
+        return FitResult(
+            status="skipped",
+            rect=original_rect,
+            font_size=min_size,
+            text=text,
+            warnings=[
+                "[unresolved] No non-overlapping text area remains around the "
+                "original bounding box."
+            ],
+        )
 
     natural_lineheight = _clamp(abs(font.ascender - font.descender), 1.0, 1.6)
     preferred_lineheight = _preferred_lineheight(element, natural_lineheight)
@@ -791,7 +930,7 @@ def _fit_text(
         lineheights.append(round(compact_lineheight, 3))
 
     words = [word for word in text.split() if word]
-    writer_rect = pymupdf.Rect(page.mediabox)
+    writer_rect = page_rect
     for candidate_size in sizes:
         font_reduced = candidate_size < original_size - 0.05
         for lineheight in lineheights:
@@ -840,12 +979,39 @@ def _fit_text(
                 if ink_bottom > bottom + 0.25:
                     continue
 
+                # The candidate limits are based on source boxes, but font
+                # metrics can make the actual ink box taller or wider than
+                # that source geometry.  Reject such a candidate before
+                # writing it when its measured TextWriter box enters a
+                # neighbouring source element; otherwise a later global
+                # overlap pass would only report the collision after the
+                # layout had already been damaged.
+                writer_actual = pymupdf.Rect(writer.text_rect) & candidate
+                if not writer_actual.is_empty:
+                    touches_neighbour = any(
+                        other is not element
+                        and _rect_intersection(
+                            writer_actual, pymupdf.Rect(other.bbox)
+                        )
+                        > 0.5
+                        for other in elements
+                    )
+                    touches_inserted = any(
+                        _rect_intersection(writer_actual, occupied) > 0.5
+                        for occupied in occupied_rects or []
+                    )
+                    if touches_neighbour or touches_inserted:
+                        continue
+
+                previous_signatures = _page_text_signatures(page, candidate)
                 writer.write_text(page, color=color, opacity=1, overlay=True)
 
                 # The candidate rectangle is only the available space.  Report
                 # and compare the actual text box, otherwise a tall empty box
                 # would look like a layout change and create false overlaps.
-                actual = _inserted_text_bbox(page, candidate)
+                actual = _inserted_text_bbox(
+                    page, candidate, text, previous_signatures
+                )
                 if actual is None:
                     # Rotated pages and exotic fonts: TextWriter's text_rect
                     # can be wider than the visible glyphs, so clip it to the
@@ -943,58 +1109,32 @@ def _fit_text(
                     shifted=was_shifted,
                 )
 
-    # Everything failed: truncate at the largest box and minimum size, but say
-    # so explicitly.  The full translation stays in the layout JSON and in the
-    # translated-text export.
+    # Never write a partial translation.  An ellipsis in the PDF would make
+    # the output look successful while silently deleting translated content.
+    # Keep the complete translation in the layout/status exports and make the
+    # reconstruction fail validation through the explicit unresolved issue.
     target = max(candidates, key=lambda candidate: candidate.width * candidate.height)
-    truncated = _truncate_to_fit(
-        page, target, text, font, min_size, align, color
-    )
-    if truncated is None:
-        warnings.append(
-            f"[unresolved] Translated text could not be placed at the minimum "
-            f"font size {min_size:.1f} pt inside {_bbox_str(target)} "
-            f"(original bbox {_bbox_str(original_rect)}, original font size "
-            f"{original_size:.1f} pt). Reason: the translated text is larger "
-            "than the free space allowed by neighbours, table rules, images "
-            "and page margins. The element was left untranslated; the full "
-            "translation is preserved in the layout JSON and translated-text "
-            "output."
-        )
-        return FitResult(
-            status="skipped",
-            rect=target,
-            font_size=min_size,
-            text="",
-            warnings=warnings,
-            font_reduced=True,
-            truncated=True,
-        )
-
-    fitted_text, removed = truncated
     warnings.append(
-        f"[unresolved] Translated text did not fit at the minimum font size "
-        f"{min_size:.1f} pt inside {_bbox_str(target)} "
+        f"[unresolved] Translated text could not be placed completely at the "
+        f"minimum font size {min_size:.1f} pt inside {_bbox_str(target)} "
         f"(original bbox {_bbox_str(original_rect)}, original font size "
-        f"{original_size:.1f} pt). {removed} character(s) were truncated and "
-        "an ellipsis was added. Reason: the translated text is larger than the "
-        "free space allowed by neighbours, table rules, images and page "
-        "margins. The full translation is preserved in the layout JSON and "
-        "translated-text output."
+        f"{original_size:.1f} pt). The complete translation was preserved in "
+        "the layout JSON and translated-text output; no truncated text was "
+        "inserted into the PDF. Reason: the complete translation was larger "
+        "than the free space allowed by neighbours, table rules, images and "
+        "page margins."
     )
     warnings.append(
-        f"[significant-shrink] Font size reduced from {original_size:.1f} pt "
-        f"to {min_size:.1f} pt to make the translation fit. Original bbox "
-        f"{_bbox_str(original_rect)}; adjusted bbox {_bbox_str(target)}. "
-        "Reason: the translated text did not fit the original box at an "
-        "acceptable font size."
+        f"[significant-shrink] Font size was attempted down to {min_size:.1f} pt "
+        f"from {original_size:.1f} pt, but the complete translation still did "
+        f"not fit inside {_bbox_str(target)}."
     )
     return FitResult(
-        status="truncated",
+        status="skipped",
         rect=target,
         font_size=min_size,
-        text=fitted_text,
-        truncated_chars=removed,
+        text=text,
+        truncated_chars=0,
         warnings=warnings,
         expanded=(
             target.width > original_rect.width + 0.5
@@ -1003,7 +1143,7 @@ def _fit_text(
         ),
         font_reduced=True,
         shifted=target.y0 < original_rect.y0 - 0.5,
-        truncated=True,
+        truncated=False,
     )
 
 
@@ -1020,7 +1160,7 @@ def _truncate_to_fit(
     tokens = text.split()
     if not tokens:
         return None
-    writer_rect = pymupdf.Rect(page.mediabox)
+    writer_rect = _unrotated_page_rect(page)
 
     def fits(candidate: str) -> bool:
         writer = pymupdf.TextWriter(writer_rect)
@@ -1031,7 +1171,7 @@ def _truncate_to_fit(
             font,
             font_size,
             align,
-            page_x0=float(page.mediabox.x0),
+            page_x0=float(writer_rect.x0),
         )
         return not leftover
 
@@ -1051,9 +1191,9 @@ def _truncate_to_fit(
             high = mid - 1
 
     if best == 0:
-        candidate = "\u2026"
-    else:
-        candidate = " ".join(tokens[:best]).strip() + " \u2026"
+        return None
+
+    candidate = " ".join(tokens[:best]).strip() + " \u2026"
 
     writer = pymupdf.TextWriter(writer_rect)
     leftover = _safe_fill_textbox(
@@ -1063,7 +1203,7 @@ def _truncate_to_fit(
         font,
         font_size,
         align,
-        page_x0=float(page.mediabox.x0),
+        page_x0=float(writer_rect.x0),
     )
     if leftover:
         return None
@@ -1084,6 +1224,53 @@ def _digital_redaction_rects(element: LayoutElement) -> list[pymupdf.Rect]:
     return rects
 
 
+
+def _merge_touching_rects(rects: list[pymupdf.Rect], threshold: float = 1.5) -> list[pymupdf.Rect]:
+    merged = [pymupdf.Rect(r) for r in rects if not pymupdf.Rect(r).is_empty]
+    changed = True
+    while changed:
+        changed = False
+        out: list[pymupdf.Rect] = []
+        for rect in merged:
+            placed = False
+            for i, other in enumerate(out):
+                expanded = _expand_rect(other, threshold)
+                if not (rect.x1 < expanded.x0 or rect.x0 > expanded.x1 or rect.y1 < expanded.y0 or rect.y0 > expanded.y1):
+                    out[i] = other | rect
+                    placed = True
+                    changed = True
+                    break
+            if not placed:
+                out.append(rect)
+        merged = out
+    return merged
+
+def _ocr_redaction_rects(element: LayoutElement) -> list[pymupdf.Rect]:
+    base = pymupdf.Rect(element.bbox)
+    raw = [pymupdf.Rect(span.bbox) for span in element.spans if not pymupdf.Rect(span.bbox).is_empty]
+    if not raw:
+        raw = [pymupdf.Rect(line.bbox) for line in getattr(element, "lines", []) if not pymupdf.Rect(line.bbox).is_empty]
+    if not raw:
+        raw = [pymupdf.Rect(base)]
+    rects: list[pymupdf.Rect] = []
+    base_area = max(1.0, base.get_area())
+    for rect in raw:
+        if rect.is_empty:
+            continue
+        clipped = rect & base
+        if clipped.is_empty or clipped.get_area() < rect.get_area() * 0.2:
+            clipped = pymupdf.Rect(base)
+        # Reject absurd OCR span boxes (e.g. full-page em dash spans) that would
+        # create destructive white fills over unrelated form content.
+        if clipped.get_area() > max(base_area * 4.0, 12000.0):
+            clipped = pymupdf.Rect(base)
+        if clipped.width > max(base.width * 2.5, 240.0) and clipped.height < max(base.height * 2.0, 24.0):
+            clipped = pymupdf.Rect(base)
+        rects.append(clipped)
+    merged = _merge_touching_rects([_expand_rect(r, 0.3) for r in rects if not r.is_empty], threshold=1.5)
+    return merged or ([pymupdf.Rect(base)] if not base.is_empty else [])
+
+
 def _expand_rect(rect: pymupdf.Rect, padding: float) -> pymupdf.Rect:
     rect = pymupdf.Rect(rect)
     rect.x0 -= padding
@@ -1091,6 +1278,33 @@ def _expand_rect(rect: pymupdf.Rect, padding: float) -> pymupdf.Rect:
     rect.x1 += padding
     rect.y1 += padding
     return rect
+
+
+def _rect_fits_inside(
+    inner: pymupdf.Rect, outer: pymupdf.Rect, tolerance: float = 1.0
+) -> bool:
+    inner = pymupdf.Rect(inner)
+    outer = pymupdf.Rect(outer)
+    if inner.is_empty:
+        return True
+    return (
+        inner.x0 >= outer.x0 - tolerance
+        and inner.y0 >= outer.y0 - tolerance
+        and inner.x1 <= outer.x1 + tolerance
+        and inner.y1 <= outer.y1 + tolerance
+    )
+
+
+def _drawing_crosses_region(
+    drawing_rect: pymupdf.Rect, region_rects: list[pymupdf.Rect]
+) -> bool:
+    """True when a drawing overlaps a region but extends beyond it."""
+    for region in region_rects:
+        if _rect_intersection(drawing_rect, region) <= 1.0:
+            continue
+        if not _rect_fits_inside(drawing_rect, region):
+            return True
+    return False
 
 
 def _drawings_intersect(
@@ -1105,15 +1319,126 @@ def _drawings_intersect(
     return False
 
 
+def _replace_signatures(
+    page: pymupdf.Page,
+    regions,
+    page_rect: pymupdf.Rect,
+    warnings: list[str],
+    *,
+    protected_rects: list[pymupdf.Rect] | None = None,
+    decisions: list[dict] | None = None,
+) -> int:
+    """Remove accepted visible signature marks and write ``[signature]``."""
+    active = [
+        region
+        for region in (regions or [])
+        if getattr(region, "status", "candidate") != "uncertain"
+        and float(getattr(region, "confidence", 0.0) or 0.0) > 0.0
+    ]
+    if not active:
+        return 0
+
+    rects: list[tuple[object, pymupdf.Rect]] = []
+    protected = protected_rects or []
+    for region in active:
+        rect = pymupdf.Rect(getattr(region, "bbox"))
+        rect = _expand_rect(rect, 1.0) & page_rect
+        if rect.is_empty or rect.width < 8 or rect.height < 5:
+            msg = f"Signature candidate {getattr(region, 'id', '?')} has an invalid or empty bounding box and was preserved."
+            warnings.append(msg)
+            if decisions is not None:
+                decisions.append({"id": getattr(region, "id", "?"), "action": "preserved", "reason": "invalid_bbox", "bbox": list(rect)})
+            continue
+        overlaps = [r for r in protected if not r.is_empty and (rect & r).get_area() > max(2.0, r.get_area() * 0.2)]
+        if overlaps:
+            msg = f"[SAFETY_GUARD] Signature candidate {getattr(region, 'id', '?')} overlaps unrelated text/content ({len(overlaps)} regions) and was preserved for review."
+            warnings.append(msg)
+            if decisions is not None:
+                decisions.append({"id": getattr(region, "id", "?"), "action": "preserved", "reason": "overlaps_unrelated_text", "bbox": list(rect), "overlap_count": len(overlaps)})
+            continue
+        page.add_redact_annot(rect, fill=(1, 1, 1), cross_out=False)
+        rects.append((region, rect))
+        if decisions is not None:
+            decisions.append({"id": getattr(region, "id", "?"), "action": "redacted", "reason": "accepted_signature_candidate", "bbox": list(rect)})
+
+    if not rects:
+        return 0
+
+    # ``REMOVE_IF_COVERED`` can leave multi-item ink paths partly visible even
+    # when every item is inside the region.  Use ``REMOVE_IF_TOUCHED`` for a
+    # compact, self-contained signature mark, but never when a larger drawing
+    # (for example a table border) merely passes through the region: removing
+    # that whole path would damage the layout.
+    try:
+        page_drawings = page.get_drawings()
+    except Exception:  # pragma: no cover - defensive
+        page_drawings = []
+    region_rects = [rect for _, rect in rects]
+    crosses_larger_drawing = any(
+        _drawing_crosses_region(
+            pymupdf.Rect(drawing.get("rect", (0, 0, 0, 0))), region_rects
+        )
+        for drawing in page_drawings
+    )
+    graphics_mode = (
+        pymupdf.PDF_REDACT_LINE_ART_REMOVE_IF_COVERED
+        if crosses_larger_drawing
+        else pymupdf.PDF_REDACT_LINE_ART_REMOVE_IF_TOUCHED
+    )
+    if crosses_larger_drawing:
+        warnings.append(
+            "A signature region overlaps a larger drawing (such as a table "
+            "border); only fully covered line art was removed. Review the "
+            "page for residual signature ink."
+        )
+    try:
+        page.apply_redactions(
+            images=pymupdf.PDF_REDACT_IMAGE_PIXELS,
+            graphics=graphics_mode,
+            text=pymupdf.PDF_REDACT_TEXT_REMOVE,
+        )
+    except Exception as exc:
+        warnings.append(
+            f"Signature redaction failed: {exc}. Signature pixels may remain visible."
+        )
+        return 0
+
+    replaced = 0
+    for region, rect in rects:
+        text = str(getattr(region, "replacement", "[signature]") or "[signature]")
+        size = max(6.0, min(14.0, rect.height * 0.72))
+        while size >= 5.0:
+            result = page.insert_textbox(
+                rect,
+                text,
+                fontname="helv",
+                fontsize=size,
+                color=(0, 0, 0),
+                align=1,
+                overlay=True,
+            )
+            if result >= 0:
+                replaced += 1
+                break
+            size -= 0.5
+        else:
+            warnings.append(
+                f"Signature candidate {getattr(region, 'id', '?')} could not "
+                "fit the literal replacement."
+            )
+    return replaced
+
+
 def _element_is_translatable(element: LayoutElement) -> bool:
     if element.translation_status != "success":
         return False
     translated = _normalise_text(element.translated_text or "")
-    original = _normalise_text(element.content or "")
     if not translated:
         return False
-    if translated == original:
-        return False
+    # Reinsert unchanged successful elements as well.  This is important for
+    # protected identifiers and Latin text embedded in a legacy-font document:
+    # the original text layer may be redacted, and leaving it in place would
+    # preserve undecodable glyph codes instead of valid Unicode text.
     return True
 
 
@@ -1173,7 +1498,14 @@ def reconstruct_document(
 
         page_results: list[PageReconstruction] = []
         document_warnings: list[str] = []
+        ocr_safety_decisions: list[dict] = []
+        signature_safety_decisions: list[dict] = []
 
+        logger.debug(
+            "Reconstructing %s PDF page(s) from %s layout page(s)",
+            document.page_count,
+            len(layout.pages),
+        )
         for index, layout_page in enumerate(layout.pages):
             page = document.load_page(index)
             result = PageReconstruction(page_number=layout_page.page_number)
@@ -1181,8 +1513,9 @@ def reconstruct_document(
 
             original_rotation = page.rotation
             original_mediabox = pymupdf.Rect(page.mediabox)
-            if abs(original_mediabox.width - layout_page.width) > 2.0 or abs(
-                original_mediabox.height - layout_page.height
+            original_page_rect = _unrotated_page_rect(page)
+            if abs(original_page_rect.width - layout_page.width) > 2.0 or abs(
+                original_page_rect.height - layout_page.height
             ) > 2.0:
                 page_warnings.append(
                     "The page dimensions differ from the analysed layout by more "
@@ -1243,7 +1576,7 @@ def reconstruct_document(
 
             elements = _page_elements(layout_page)
             result.elements_translated = len(elements)
-            if not elements:
+            if not elements and not layout_page.signature_regions:
                 result.images_after = result.images_before
                 result.drawings_after = result.drawings_before
                 page_results.append(result)
@@ -1258,6 +1591,25 @@ def reconstruct_document(
                 # the page's viewing rotation after text placement.
                 page.set_rotation(0)
 
+            if layout_page.signature_regions:
+                protected_rects = [
+                    pymupdf.Rect(element.bbox)
+                    for element in layout_page.elements
+                    if (getattr(element, "content", "") or "").strip()
+                ]
+                sig_decisions = []
+                result.signatures_replaced = _replace_signatures(
+                    page,
+                    layout_page.signature_regions,
+                    original_page_rect,
+                    page_warnings,
+                    protected_rects=protected_rects,
+                    decisions=sig_decisions,
+                )
+                if sig_decisions:
+                    signature_safety_decisions.extend(sig_decisions)
+
+            elements = _page_elements(layout_page)
             ocr_elements = [e for e in elements if e.source == "ocr"]
             digital_elements = [e for e in elements if e.source != "ocr"]
 
@@ -1297,7 +1649,7 @@ def reconstruct_document(
             if digital_elements:
                 for element in digital_elements:
                     for rect in _digital_redaction_rects(element):
-                        clipped = _expand_rect(rect, 0.5) & page.mediabox
+                        clipped = _expand_rect(rect, 0.5) & _unrotated_page_rect(page)
                         if clipped.is_empty:
                             continue
                         page.add_redact_annot(clipped, fill=None, cross_out=False)
@@ -1315,27 +1667,96 @@ def reconstruct_document(
 
             # --- 2. Cover raster text with a sampled background colour --------
             if ocr_elements:
+                preserved_ocr_ids: set[str] = set()
+                ocr_decisions: list[dict] = []
+                signature_rects = [
+                    _expand_rect(pymupdf.Rect(getattr(region, "bbox", (0, 0, 0, 0))), 1.0) & original_page_rect
+                    for region in (layout_page.signature_regions or [])
+                ]
                 for element in ocr_elements:
-                    box = pymupdf.Rect(element.bbox)
-                    if box.is_empty:
-                        continue
-                    fill = (
-                        raster.sample_background(element.bbox)
-                        if raster is not None
-                        else (1.0, 1.0, 1.0)
-                    )
-                    if _drawings_intersect(page, box):
+                    base = pymupdf.Rect(element.bbox)
+                    conf = float(getattr(element, "confidence", 0.0) or 0.0)
+                    area = float(base.get_area())
+                    decision = {
+                        "page_number": layout_page.page_number,
+                        "element_id": element.id,
+                        "bbox": [float(v) for v in base],
+                        "confidence": conf,
+                        "area": area,
+                        "eligible_redaction": False,
+                        "eligible_insertion": False,
+                        "redaction_annots_created": 0,
+                        "reason": "",
+                    }
+                    # Borderline OCR confidence is only trusted for small, tight word/line
+                    # regions; low-confidence wide or tall boxes are raster garbage/table bands
+                    # and must be preserved rather than painted over.
+                    low_conf = conf < 0.30 or (conf < 0.35 and (area > 3000.0 or base.width > 220.0 or base.height > 30.0))
+                    oversized = area > 12000.0 or (base.width > 260.0 and base.height > 24.0)
+                    if low_conf or oversized:
+                        decision["reason"] = "low_confidence" if low_conf else "oversized_bbox"
                         page_warnings.append(
-                            f"Element {element.id}: a vector drawing crosses the "
-                            "OCR text area; covering the raster text may also "
-                            "cover part of that line."
+                            f"[SAFETY_GUARD] Element {element.id}: OCR region preserved ({decision['reason']}, "
+                            f"confidence={conf:.2f}, area={area:.1f}, bbox={_bbox_str(base)})."
                         )
-                    clipped = _expand_rect(box, 1.0) & page.mediabox
-                    if clipped.is_empty:
+                        preserved_ocr_ids.add(element.id)
+                        ocr_decisions.append(decision)
                         continue
-                    page.add_redact_annot(
-                        clipped, fill=fill, cross_out=False
-                    )
+
+                    rects = _ocr_redaction_rects(element)
+                    if not rects:
+                        decision["reason"] = "no_safe_redaction_rect"
+                        preserved_ocr_ids.add(element.id)
+                        ocr_decisions.append(decision)
+                        continue
+
+                    unsafe_reason = ""
+                    safe_rects: list[pymupdf.Rect] = []
+                    for box in rects:
+                        clipped = _expand_rect(box, 0.2) & _unrotated_page_rect(page)
+                        if clipped.is_empty:
+                            continue
+                        if any((clipped & sig).get_area() > 1.0 for sig in signature_rects if not sig.is_empty):
+                            unsafe_reason = "overlaps_signature_region"
+                            break
+                        if _drawings_intersect(page, clipped):
+                            unsafe_reason = "intersects_vector_drawing"
+                            break
+                        neighbor_conflict = False
+                        for other in ocr_elements:
+                            if other is element:
+                                continue
+                            other_rect = pymupdf.Rect(other.bbox)
+                            inter = clipped & other_rect
+                            if inter.get_area() > 0 and inter.get_area() > max(2.0, other_rect.get_area() * 0.2):
+                                neighbor_conflict = True
+                                break
+                        if neighbor_conflict:
+                            unsafe_reason = "overlaps_neighbor_text"
+                            break
+                        safe_rects.append(clipped)
+
+                    if unsafe_reason or not safe_rects:
+                        decision["reason"] = unsafe_reason or "no_safe_redaction_rect"
+                        page_warnings.append(
+                            f"[SAFETY_GUARD] Element {element.id}: OCR region preserved ({decision['reason']}, "
+                            f"confidence={conf:.2f}, area={area:.1f}, bbox={_bbox_str(base)})."
+                        )
+                        preserved_ocr_ids.add(element.id)
+                        ocr_decisions.append(decision)
+                        continue
+
+                    annots = 0
+                    for clipped in safe_rects:
+                        fill = raster.sample_background(tuple(clipped)) if raster is not None else (1.0, 1.0, 1.0)
+                        page.add_redact_annot(clipped, fill=fill, cross_out=False)
+                        annots += 1
+                    decision["eligible_redaction"] = annots > 0
+                    decision["eligible_insertion"] = annots > 0
+                    decision["redaction_annots_created"] = annots
+                    decision["reason"] = "eligible"
+                    ocr_decisions.append(decision)
+
                 try:
                     page.apply_redactions(
                         images=pymupdf.PDF_REDACT_IMAGE_PIXELS,
@@ -1343,14 +1764,19 @@ def reconstruct_document(
                         text=pymupdf.PDF_REDACT_TEXT_REMOVE,
                     )
                     page_warnings.append(
-                        "Raster (OCR) text pixels were covered with a sampled "
-                        "background colour; the rest of the page image was kept."
+                        "[SAFETY_GUARD] Raster (OCR) redaction applied with safety checks; unsafe regions were preserved."
                     )
                 except Exception as exc:
                     page_warnings.append(
-                        f"Raster text covering failed: {exc}. Original OCR text "
-                        "may remain visible."
+                        f"Raster text covering failed: {exc}. Original OCR text may remain visible."
                     )
+
+                if preserved_ocr_ids:
+                    elements = [e for e in elements if e.id not in preserved_ocr_ids]
+                    ocr_elements = [e for e in ocr_elements if e.id not in preserved_ocr_ids]
+                    result.elements_skipped += len(preserved_ocr_ids)
+                ocr_safety_decisions.extend(ocr_decisions)
+
 
             # --- 3. Insert translated text ------------------------------------
             # Available text margins for this page, used to widen headings and
@@ -1373,8 +1799,8 @@ def reconstruct_document(
                 )
             else:
                 text_limits = (
-                    float(page.mediabox.x0),
-                    float(page.mediabox.x1),
+                    float(_unrotated_page_rect(page).x0),
+                    float(_unrotated_page_rect(page).x1),
                 )
 
             inserted_rects: list[tuple[str, pymupdf.Rect]] = []
@@ -1423,6 +1849,7 @@ def reconstruct_document(
                     text_limits=text_limits,
                     horizontal_rules=horizontal_rules,
                     image_rects=image_rects,
+                    occupied_rects=[rect for _id, rect in inserted_rects],
                 )
                 fit_results.append((element.id, fit))
                 if fit.expanded:
@@ -1442,7 +1869,7 @@ def reconstruct_document(
                 result.elements_inserted += 1
                 inserted_rects.append((element.id, fit.rect))
 
-                page_box = pymupdf.Rect(page.mediabox)
+                page_box = _unrotated_page_rect(page)
                 if (
                     fit.rect.y1 > float(page_box.y1) - 0.5
                     or fit.rect.x1 > float(page_box.x1) - 0.5
@@ -1590,27 +2017,50 @@ def reconstruct_document(
                     f"{result.images_before - result.images_after} image(s) could "
                     "not be preserved on this page."
                 )
+            # Signature redaction intentionally removes the ink inside an
+            # accepted region.  Do not report that removal as lost page art.
+            signature_rects = [
+                _expand_rect(pymupdf.Rect(region.bbox), 1.0)
+                for region in (getattr(layout_page, "signature_regions", None) or [])
+                if getattr(region, "status", "candidate") != "uncertain"
+                and float(getattr(region, "confidence", 0.0) or 0.0) > 0.0
+            ]
+            expected_removed_drawings = {
+                signature
+                for signature in drawing_signatures_before
+                if any(
+                    _rect_fits_inside(pymupdf.Rect(signature), region)
+                    for region in signature_rects
+                )
+            }
             missing_drawings = len(
-                drawing_signatures_before - drawing_signatures_after
+                (drawing_signatures_before - expected_removed_drawings)
+                - drawing_signatures_after
             )
             if missing_drawings:
                 page_warnings.append(
                     f"{missing_drawings} original vector drawing(s) could not be "
                     "located after reconstruction; check borders or table lines."
                 )
-            if result.drawings_after < result.drawings_before:
+            if (
+                result.drawings_after
+                < result.drawings_before - len(expected_removed_drawings)
+            ):
                 page_warnings.append(
-                    f"{result.drawings_before - result.drawings_after} vector "
-                    "drawing(s) fewer than before reconstruction."
+                    f"{result.drawings_before - len(expected_removed_drawings) - result.drawings_after} "
+                    "vector drawing(s) fewer than before reconstruction."
                 )
             if page.rotation != original_rotation:
                 page_warnings.append(
                     "The page rotation changed during reconstruction."
                 )
             current_mediabox = pymupdf.Rect(page.mediabox)
+            current_page_rect = _unrotated_page_rect(page)
             if (
                 abs(current_mediabox.width - original_mediabox.width) > 0.1
                 or abs(current_mediabox.height - original_mediabox.height) > 0.1
+                or abs(current_page_rect.width - original_page_rect.width) > 0.1
+                or abs(current_page_rect.height - original_page_rect.height) > 0.1
             ):
                 page_warnings.append(
                     "The page dimensions changed during reconstruction."
@@ -1657,6 +2107,8 @@ def reconstruct_document(
             elapsed_seconds=time.perf_counter() - started,
             output_size=len(output),
             metadata={
+                "ocr_safety_decisions": ocr_safety_decisions,
+                "signature_safety_decisions": signature_safety_decisions,
                 "elements_translated": len(translated_elements),
                 "elements_inserted": sum(
                     page.elements_inserted for page in page_results
@@ -1684,6 +2136,9 @@ def reconstruct_document(
                 "images_after": sum(page.images_after for page in page_results),
                 "drawings_before": sum(page.drawings_before for page in page_results),
                 "drawings_after": sum(page.drawings_after for page in page_results),
+                "signatures_replaced": sum(
+                    page.signatures_replaced for page in page_results
+                ),
             },
         )
     finally:

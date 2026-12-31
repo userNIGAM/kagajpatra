@@ -21,6 +21,9 @@ import pymupdf
 
 from app.config import Settings, get_settings
 from app.services import ocr_service
+from app.services.language_service import classify_text
+from app.services.signature_service import SignatureRegion, detect_signature_regions
+from app.services.pdf_encoding import DecodeStats, PageTextDecoder
 from app.services.pdf_extractor import (
     EncryptedPDFError,
     InvalidPDFError,
@@ -64,6 +67,8 @@ class SpanInfo:
     origin: tuple[float, float] | None
     font: FontInfo
     direction: tuple[float, float] | None = None
+    confidence: float = 1.0
+    source_bbox_px: tuple[float, float, float, float] | None = None
 
 
 @dataclass
@@ -87,12 +92,17 @@ class LayoutElement:
     block_number: int | None = None
     line_number: int | None = None
     translated_text: str | None = None
+    initial_translation: str | None = None
+    verification: dict | None = None
     translation_status: str = "pending"
     translation_error: str | None = None
     direction: tuple[float, float] | None = None
     spans: list[SpanInfo] = field(default_factory=list)
     lines: list[LineInfo] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
+    detected_language: str = "unknown"
+    content_kind: str = "text"
+    classification_confidence: float = 0.0
 
     @property
     def width(self) -> float:
@@ -120,6 +130,14 @@ class LayoutPage:
     ocr_used: bool = False
     ocr_confidence: float | None = None
     ocr_languages: str | None = None
+    ocr_low_confidence_words: int = 0
+    ocr_invalid_bbox_words: int = 0
+    ocr_clipped_bbox_words: int = 0
+    ocr_effective_dpi: float | None = None
+    ocr_preprocessing: list[str] = field(default_factory=list)
+    ocr_rotation_correction: int = 0
+    ocr_detected_language: str | None = None
+    signature_regions: list[SignatureRegion] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
 
     @property
@@ -146,6 +164,54 @@ class DocumentLayout:
     def to_dict(self) -> dict:
         return asdict(self)
 
+    @classmethod
+    def from_dict(cls, payload: dict) -> DocumentLayout:
+        pages: list[LayoutPage] = []
+        for page_data in payload.get("pages", []):
+            elements: list[LayoutElement] = []
+            for element_data in page_data.get("elements", []):
+                element = dict(element_data)
+                element["bbox"] = tuple(element["bbox"])
+                element["font"] = FontInfo(**element["font"])
+                element["direction"] = (
+                    tuple(element["direction"])
+                    if element.get("direction") is not None
+                    else None
+                )
+                element["spans"] = [
+                    _span_from_dict(span) for span in element.get("spans", [])
+                ]
+                element["lines"] = [
+                    _line_from_dict(line) for line in element.get("lines", [])
+                ]
+                elements.append(LayoutElement(**element))
+
+            page = dict(page_data)
+            page["elements"] = elements
+            page["signature_regions"] = [
+                SignatureRegion(**region)
+                if isinstance(region, dict)
+                else region
+                for region in page.get("signature_regions", [])
+            ]
+            pages.append(LayoutPage(**page))
+
+        return cls(
+            document_id=payload["document_id"],
+            filename=payload["filename"],
+            total_pages=payload["total_pages"],
+            pages=pages,
+            source_language=payload.get("source_language"),
+            target_language=payload.get("target_language"),
+            direction=payload.get("direction"),
+            coordinate_space=payload.get(
+                "coordinate_space", "unrotated_pdf_points"
+            ),
+            created_at=payload["created_at"],
+            warnings=list(payload.get("warnings", [])),
+            metadata=dict(payload.get("metadata", {})),
+        )
+
     def iter_elements(self) -> Iterable[LayoutElement]:
         for page in self.pages:
             yield from page.elements
@@ -153,6 +219,30 @@ class DocumentLayout:
     @property
     def text_element_count(self) -> int:
         return sum(len(page.elements) for page in self.pages)
+
+
+def _span_from_dict(payload: dict) -> SpanInfo:
+    return SpanInfo(
+        text=payload["text"],
+        bbox=tuple(payload["bbox"]),
+        origin=tuple(payload["origin"]) if payload.get("origin") else None,
+        font=FontInfo(**payload["font"]),
+        direction=tuple(payload["direction"])
+        if payload.get("direction") is not None
+        else None,
+        confidence=payload.get("confidence", 1.0),
+        source_bbox_px=tuple(payload["source_bbox_px"])
+        if payload.get("source_bbox_px") is not None
+        else None,
+    )
+
+
+def _line_from_dict(payload: dict) -> LineInfo:
+    return LineInfo(
+        bbox=tuple(payload["bbox"]),
+        text=payload["text"],
+        spans=[_span_from_dict(span) for span in payload.get("spans", [])],
+    )
 
 
 class LayoutAnalysisError(PDFExtractionError):
@@ -258,17 +348,21 @@ def _alignment_for_block(
 
 
 def _text_blocks(page: pymupdf.Page) -> list[dict]:
-    data = page.get_text("dict")
+    # TEXT_INHIBIT_SPACES stops PyMuPDF from synthesising U+0020 characters for
+    # visual gaps.  Legacy Nepali fonts often use code 32 for a real letter, so
+    # an invented space would be decoded as that letter.
+    flags = pymupdf.TEXTFLAGS_DICT | pymupdf.TEXT_INHIBIT_SPACES
+    data = page.get_text("dict", flags=flags)
     return [block for block in data.get("blocks", []) if block.get("type") == 0]
 
 
 def _page_geometry(page: pymupdf.Page) -> tuple[float, float]:
-    box = page.mediabox
+    box = page.cropbox
     return float(box.width), float(box.height)
 
 
 def _image_metrics(page: pymupdf.Page) -> tuple[float, int]:
-    page_area = max(1.0, page.mediabox.width * page.mediabox.height)
+    page_area = max(1.0, page.cropbox.width * page.cropbox.height)
     rects: list[tuple[float, float, float, float]] = []
     try:
         for info in page.get_image_info():
@@ -285,12 +379,23 @@ def _digital_elements(
     page: pymupdf.Page,
     page_number: int,
     page_bbox: tuple[float, float, float, float],
-) -> tuple[list[LayoutElement], int, float, list[str]]:
+) -> tuple[list[LayoutElement], int, float, list[str], DecodeStats]:
     # PyMuPDF reports text-dict geometry in unrotated page coordinates, which is
     # exactly the space used for redaction and reinsertion.  Only OCR results
     # need de-rotation because they start from a rendered (rotated) bitmap.
     blocks = _text_blocks(page)
     warnings: list[str] = []
+    decoder = PageTextDecoder(page)
+    if decoder.has_legacy_fonts:
+        # Decode the legacy ASCII font layer in place before any downstream
+        # grouping or language detection sees the text.
+        for block in blocks:
+            for line in block.get("lines", []):
+                for span in line.get("spans", []):
+                    span["text"] = decoder.decode(
+                        span.get("text", ""), str(span.get("font", ""))
+                    )
+
     spans_for_area: list[tuple[float, float, float, float]] = []
     char_count = 0
     all_blocks: list[dict] = []
@@ -298,10 +403,11 @@ def _digital_elements(
         block_spans: list[dict] = []
         for line in block.get("lines", []):
             for span in line.get("spans", []):
-                if _clean_text(span.get("text", "")):
+                text = _clean_text(span.get("text", ""))
+                if text:
                     block_spans.append(span)
                     spans_for_area.append(tuple(float(v) for v in span["bbox"]))
-                    char_count += len(_clean_text(span.get("text", "")))
+                    char_count += len(text)
         if block_spans:
             all_blocks.append(block)
 
@@ -439,9 +545,24 @@ def _digital_elements(
         )
         elements.append(element)
 
+    if decoder.has_legacy_fonts:
+        stats = decoder.stats
+        if stats.legacy_without_devanagari:
+            warnings.append(
+                f"Page {page_number}: legacy Nepali fonts were found but the "
+                "text layer did not decode into Devanagari; OCR will be used "
+                "instead of translating unreadable glyph codes."
+            )
+        elif stats.bad_ratio > 0.15:
+            warnings.append(
+                f"Page {page_number}: legacy Nepali text decoded with "
+                f"{stats.bad_ratio * 100:.0f}% unmapped characters; review the "
+                "translated text for artefacts."
+            )
+
     page_area = max(1.0, page_bbox[2] * page_bbox[3])
     text_area = min(page_area, sum(_rect_area(rect) for rect in spans_for_area))
-    return elements, char_count, text_area / page_area, warnings
+    return elements, char_count, text_area / page_area, warnings, decoder.stats
 
 
 def _split_line_spans(
@@ -547,25 +668,33 @@ def _make_ocr_element(
     heights = [max(1.0, word.bbox[3] - word.bbox[1]) for word in words]
     size = _ocr_font_size(content, heights)
     font = FontInfo(name="OCR", size=size, color=0, flags=0)
-    span = SpanInfo(
-        text=content,
-        bbox=bbox,
-        origin=None,
-        font=font,
-        direction=(1.0, 0.0),
-    )
+    word_spans = [
+        SpanInfo(
+            text=word.text,
+            bbox=word.bbox,
+            origin=None,
+            font=font,
+            direction=(1.0, 0.0),
+            confidence=round(word.confidence / 100.0, 4),
+            source_bbox_px=word.pixel_bbox,
+        )
+        for word in words
+    ]
     line_infos = [
         LineInfo(
             bbox=line.bbox,
             text=line.text,
             spans=[
                 SpanInfo(
-                    text=line.text,
-                    bbox=line.bbox,
+                    text=word.text,
+                    bbox=word.bbox,
                     origin=None,
                     font=font,
                     direction=(1.0, 0.0),
+                    confidence=round(word.confidence / 100.0, 4),
+                    source_bbox_px=word.pixel_bbox,
                 )
+                for word in line.words
             ],
         )
         for line in source_lines
@@ -583,7 +712,7 @@ def _make_ocr_element(
         block_number=block_num,
         line_number=par_num,
         direction=(1.0, 0.0),
-        spans=[span],
+        spans=word_spans,
         lines=line_infos,
         notes=notes,
     )
@@ -594,7 +723,7 @@ def _ocr_elements(
     page_number: int,
     page_bbox: tuple[float, float, float, float],
     settings: Settings,
-) -> tuple[list[LayoutElement], float | None, list[str], str]:
+) -> tuple[list[LayoutElement], ocr_service.OCRPageResult, list[str]]:
     result = ocr_service.ocr_page(page, settings)
     warnings = list(result.warnings)
     groups: dict[tuple[int, int], list] = {}
@@ -643,25 +772,34 @@ def _ocr_elements(
         confidence = sum(line.confidence for line in lines) / len(lines)
         size = _ocr_font_size(content, heights)
         font = FontInfo(name="OCR", size=size, color=0, flags=0)
-        span = SpanInfo(
-            text=content,
-            bbox=bbox,
-            origin=None,
-            font=font,
-            direction=(1.0, 0.0),
-        )
+        word_spans = [
+            SpanInfo(
+                text=word.text,
+                bbox=word.bbox,
+                origin=None,
+                font=font,
+                direction=(1.0, 0.0),
+                confidence=round(word.confidence / 100.0, 4),
+                source_bbox_px=word.pixel_bbox,
+            )
+            for line in lines
+            for word in line.words
+        ]
         line_infos = [
             LineInfo(
                 bbox=line.bbox,
                 text=line.text,
                 spans=[
                     SpanInfo(
-                        text=line.text,
-                        bbox=line.bbox,
+                        text=word.text,
+                        bbox=word.bbox,
                         origin=None,
                         font=font,
                         direction=(1.0, 0.0),
+                        confidence=round(word.confidence / 100.0, 4),
+                        source_bbox_px=word.pixel_bbox,
                     )
+                    for word in line.words
                 ],
             )
             for line in lines
@@ -685,7 +823,7 @@ def _ocr_elements(
                 block_number=block_num,
                 line_number=par_num,
                 direction=(1.0, 0.0),
-                spans=[span],
+                spans=word_spans,
                 lines=line_infos,
                 notes=notes,
             )
@@ -694,7 +832,7 @@ def _ocr_elements(
         warnings.append(
             f"OCR found no usable text on page {page_number} at {result.dpi} DPI."
         )
-    return elements, result.mean_confidence, warnings, result.languages
+    return elements, result, warnings
 
 
 def _infer_language(elements: list[LayoutElement]) -> str | None:
@@ -757,9 +895,19 @@ def analyze_pdf(
             except Exception:  # pragma: no cover - defensive
                 pass
 
-            digital_elements, char_count, text_area_ratio, digital_warnings = (
-                _digital_elements(page, page_number, page_bbox)
-            )
+            (
+                digital_elements,
+                char_count,
+                text_area_ratio,
+                digital_warnings,
+                decode_stats,
+            ) = _digital_elements(page, page_number, page_bbox)
+            legacy_decode_failed = decode_stats.legacy_without_devanagari
+            if legacy_decode_failed:
+                # Treat undecodable legacy glyphs as if there were no text so
+                # the OCR branch can recover the page instead of translating
+                # control characters.
+                char_count = 0
             has_digital = char_count >= settings.min_digital_text_chars
             has_sparse_digital = 0 < char_count < settings.min_digital_text_chars
             has_images = image_area_ratio >= 0.15
@@ -769,7 +917,7 @@ def analyze_pdf(
                 page_type = "mixed"
             elif has_digital:
                 page_type = "digital"
-            elif has_images or has_sparse_digital:
+            elif legacy_decode_failed or has_images or has_sparse_digital:
                 page_type = "scanned"
             elif char_count > 0:
                 page_type = "digital"
@@ -780,6 +928,13 @@ def analyze_pdf(
             ocr_used = False
             ocr_confidence: float | None = None
             ocr_languages: str | None = None
+            ocr_low_confidence_words = 0
+            ocr_invalid_bbox_words = 0
+            ocr_clipped_bbox_words = 0
+            ocr_effective_dpi: float | None = None
+            ocr_preprocessing: list[str] = []
+            ocr_rotation_correction = 0
+            ocr_detected_language: str | None = None
 
             # Use digital text whenever it is substantive.  OCR only sparse or
             # image-only pages to avoid duplicating an existing text layer.
@@ -794,9 +949,18 @@ def analyze_pdf(
                     )
                 else:
                     try:
-                        ocr_elements, ocr_confidence, ocr_warnings, ocr_languages = (
+                        ocr_elements, ocr_result, ocr_warnings = (
                             _ocr_elements(page, page_number, page_bbox, settings)
                         )
+                        ocr_confidence = ocr_result.mean_confidence
+                        ocr_languages = ocr_result.languages
+                        ocr_low_confidence_words = ocr_result.low_confidence_words
+                        ocr_invalid_bbox_words = ocr_result.invalid_bbox_words
+                        ocr_clipped_bbox_words = ocr_result.clipped_bbox_words
+                        ocr_effective_dpi = ocr_result.effective_dpi
+                        ocr_preprocessing = list(ocr_result.preprocessing)
+                        ocr_rotation_correction = ocr_result.rotation_correction
+                        ocr_detected_language = _infer_language(ocr_elements)
                         page_warnings.extend(ocr_warnings)
                         elements.extend(ocr_elements)
                         ocr_used = True
@@ -828,6 +992,28 @@ def analyze_pdf(
                     f"Page {page_number} has no translatable text elements."
                 )
 
+            for element in elements:
+                classification = classify_text(element.content)
+                element.detected_language = classification.language
+                element.content_kind = classification.kind
+                element.classification_confidence = classification.confidence
+                if classification.language == "ambiguous":
+                    element.notes.append(
+                        "Devanagari content was classified as ambiguous and will "
+                        "be preserved unless document context establishes Nepali."
+                    )
+
+            signature_regions = detect_signature_regions(
+                page, page_number, elements
+            )
+            for region in signature_regions:
+                if region.confidence < settings.signature_auto_replace_min_confidence:
+                    region.status = "uncertain"
+                    page_warnings.append(
+                        f"Page {page_number}: signature candidate {region.id} "
+                        "was flagged as uncertain and left unchanged."
+                    )
+
             pages.append(
                 LayoutPage(
                     page_number=page_number,
@@ -853,6 +1039,14 @@ def analyze_pdf(
                     ocr_used=ocr_used,
                     ocr_confidence=ocr_confidence,
                     ocr_languages=ocr_languages,
+                    ocr_low_confidence_words=ocr_low_confidence_words,
+                    ocr_invalid_bbox_words=ocr_invalid_bbox_words,
+                    ocr_clipped_bbox_words=ocr_clipped_bbox_words,
+                    ocr_effective_dpi=ocr_effective_dpi,
+                    ocr_preprocessing=ocr_preprocessing,
+                    ocr_rotation_correction=ocr_rotation_correction,
+                    ocr_detected_language=ocr_detected_language,
+                    signature_regions=signature_regions,
                     warnings=page_warnings,
                 )
             )
@@ -896,6 +1090,12 @@ def analyze_pdf(
                 "scanned_pages": sum(1 for page in pages if page.source == "ocr"),
                 "mixed_pages": sum(1 for page in pages if page.source == "mixed"),
                 "text_elements": sum(len(page.elements) for page in pages),
+                "ambiguous_elements": sum(
+                    1
+                    for page in pages
+                    for element in page.elements
+                    if element.detected_language == "ambiguous"
+                ),
             },
         )
         return layout

@@ -29,11 +29,27 @@ def upload(content: bytes, name: str = "sample.pdf"):
 
 def test_health_and_model_status(client):
     assert client.get("/api/health").json()["status"] == "ok"
+    assert client.get("/health").json()["status"] == "ok"
 
     status = client.get("/api/translation/status").json()
     assert status["provider"] == "nllb"
     assert status["directions"] == ["ne_to_en", "en_to_ne"]
     assert status["loaded"] is False
+    verifier_status = client.get("/api/translation/verification/status")
+    assert verifier_status.status_code == 200
+    assert verifier_status.json()["enabled"] is False
+
+    models_response = client.get("/v1/models")
+    assert models_response.status_code == 200
+    models = models_response.json()
+    assert models["object"] == "list"
+    assert isinstance(models["data"], list)
+    if status["dependencies_available"]:
+        assert [model["id"] for model in models["data"]] == [status["model"]]
+        assert models["data"][0]["object"] == "model"
+        assert models["data"][0]["root"] == status["model"]
+    else:
+        assert models["data"] == []
 
 
 def test_text_translation_endpoint(client, monkeypatch):

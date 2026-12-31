@@ -1,4 +1,4 @@
-"""Kachuwa FastAPI application.
+﻿"""Kachuwa FastAPI application.
 
 Run from the ``backend`` directory with:
 
@@ -17,6 +17,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.config import get_settings
 from app.routes.pdf_routes import router as pdf_router
 from app.routes.translation_routes import router as translation_router
+from app.routes.openai_routes import router as openai_router
+from app.routes.translation_package_routes import router as translation_package_router
 
 logger = logging.getLogger(__name__)
 
@@ -70,6 +72,8 @@ app.add_middleware(
 
 app.include_router(pdf_router)
 app.include_router(translation_router)
+app.include_router(openai_router)
+app.include_router(translation_package_router)
 
 
 @app.get("/api/health")
@@ -80,6 +84,12 @@ async def health() -> dict:
         "pdf_only": True,
         "max_pdf_mb": get_settings().max_pdf_mb,
     }
+
+
+@app.get("/health")
+async def health_compatibility() -> dict:
+    """Compatibility alias for deployments that probe the conventional path."""
+    return await health()
 
 
 @app.get("/")
@@ -99,5 +109,10 @@ async def root() -> dict:
             "GET /api/pdf/jobs/{job_id}/download",
             "POST /api/translation/text",
             "GET /api/translation/status",
+            "GET /api/translation/verification/status",
+            "GET /api/pdf/jobs/{job_id}/translation-package",
+            "POST /api/pdf/jobs/{job_id}/translation-import",
+            "POST /api/pdf/jobs/{job_id}/reconstruct-imported",
+            "GET /v1/models",
         ],
     }

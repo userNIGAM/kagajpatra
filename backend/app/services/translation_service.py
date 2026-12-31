@@ -28,6 +28,13 @@ from typing import Callable, Literal, Protocol, Sequence
 
 from app.config import Settings, get_settings
 from app.services.pdf_extractor import ExtractedPage
+from app.services.terminology_service import (
+    apply_terminology,
+    build_terminology_metadata,
+    infer_contexts,
+    relevant_terminology,
+)
+from app.services.language_service import should_translate_nepali
 
 logger = logging.getLogger(__name__)
 
@@ -91,7 +98,7 @@ _PHONE_CANDIDATE_RE = re.compile(
     r"[0-9\u0966-\u096f])(?![\w])"
 )
 _NUMERIC_VALUE_RE = re.compile(
-    r"(?<![\w])\d[\d,]*(?:\.\d+)?%?(?![\w])"
+    r"(?<![A-Za-z0-9_])[0-9०-९][0-9०-९,]*(?:\.[0-9०-९]+)?%?(?![A-Za-z0-9_])"
 )
 
 
@@ -297,7 +304,12 @@ def _preserve_numeric_values(
     )
     missing_counts = source_counts - translated_counts
     extra_counts = translated_counts - source_counts
-    if sum(missing_counts.values()) != sum(extra_counts.values()):
+    if direction == "en_to_ne" and sum(missing_counts.values()) != sum(
+        extra_counts.values()
+    ):
+        # Keep the existing strict validation behavior for English→Nepali:
+        # an output that drops a source number must be rejected rather than
+        # silently appending a value to an otherwise failed translation.
         return translated
 
     missing_values: list[str] = []
@@ -315,13 +327,29 @@ def _preserve_numeric_values(
             extra_matches.append(match)
             extra_counts[key] -= 1
 
-    for source_value, translated_match in reversed(
-        list(zip(missing_values, extra_matches))
-    ):
+    # NLLB can hallucinate a citation number or omit a source numeral.  Do
+    # not abandon numeric protection just because the two sides have different
+    # counts: replace surplus target numerals with missing source values, then
+    # remove any remaining surplus numerals.  Missing source values are
+    # appended when the model emitted no numeric token at all.
+    for index, translated_match in enumerate(reversed(extra_matches)):
+        source_index = len(missing_values) - 1 - index
+        source_value = (
+            missing_values[source_index] if source_index >= 0 else None
+        )
+        replacement = (
+            _target_digits(source_value, direction) if source_value else ""
+        )
         translated = (
             translated[: translated_match.start()]
-            + _target_digits(source_value, direction)
+            + replacement
             + translated[translated_match.end() :]
+        )
+    if len(missing_values) > len(extra_matches):
+        translated = (
+            translated.rstrip()
+            + " "
+            + " ".join(_target_digits(value, direction) for value in missing_values[len(extra_matches):])
         )
     return translated
 
@@ -395,8 +423,45 @@ def _apply_contextual_terms(
     return translated
 
 
+_STRUCTURED_LABEL_RE = re.compile(r"^\s*([^:：\n]{1,80})\s*[:：]\s*(\S.*)$")
+_DEVANAGARI_PROSE_RE = re.compile(r"[\u0900-\u0965\u0970-\u097F]")
+
+
+def _rebuild_structured_label(
+    source: str,
+    translated: str,
+    direction: Direction,
+    contexts: frozenset[str] | set[str] | None = None,
+) -> str:
+    """Rebuild a known ``label: value`` form line deterministically.
+
+    NLLB can turn a short field line such as ``पत्र संख्या: २०८१/०५/१२`` into
+    an unrelated sentence.  When the label is a catalogue entry and the value
+    contains no Devanagari prose (numbers, dates, identifiers, or Latin text),
+    the preferred label plus the preserved value is safer than the model
+    output.
+    """
+    if direction != "ne_to_en":
+        return translated
+    match = _STRUCTURED_LABEL_RE.match(source or "")
+    if not match:
+        return translated
+    label = match.group(1).strip()
+    value = match.group(2).strip()
+    if not label or not value or _DEVANAGARI_PROSE_RE.search(value):
+        return translated
+    entries = relevant_terminology(label, contexts, direction)
+    if not entries or not entries[0].preferred:
+        return translated
+    preserved_value = value.translate(_DEVANAGARI_TO_ASCII)
+    return f"{entries[0].preferred}: {preserved_value}"
+
+
 def _normalise_translated_text(
-    source: str, translated: str, direction: Direction
+    source: str,
+    translated: str,
+    direction: Direction,
+    contexts: frozenset[str] | set[str] | None = None,
 ) -> str:
     translated = _apply_contextual_terms(source, translated, direction)
     if direction == "en_to_ne" and source.strip().casefold() == "share":
@@ -436,6 +501,8 @@ def _normalise_translated_text(
     translated = _preserve_identifiers(source, translated, direction)
     translated = _preserve_contact_literals(source, translated)
     translated = _preserve_numeric_values(source, translated, direction)
+    translated = apply_terminology(source, translated, contexts, direction)
+    translated = _rebuild_structured_label(source, translated, direction, contexts)
     return translated
 
 
@@ -733,6 +800,7 @@ class NLLBEngine:
     """Lazy CPU/GPU NLLB-200 engine using Hugging Face Transformers."""
 
     provider_name = "nllb"
+    supported_directions = frozenset(VALID_DIRECTIONS)
 
     def __init__(self, settings: Settings | None = None) -> None:
         self.settings = settings or get_settings()
@@ -758,6 +826,27 @@ class NLLBEngine:
             if self.is_loaded:
                 return
             self._load()
+
+    def unload(self) -> None:
+        """Release model resources before a sequential verifier is loaded."""
+        with self._lock:
+            model, tokenizer, torch = self._model, self._tokenizer, self._torch
+            self._model = None
+            self._tokenizer = None
+            self._torch = None
+            if model is not None:
+                del model
+            if tokenizer is not None:
+                del tokenizer
+            if torch is not None:
+                try:
+                    if self.settings.translation_device.startswith("cuda"):
+                        torch.cuda.empty_cache()
+                except Exception:  # pragma: no cover - cleanup best effort
+                    logger.debug("Could not empty translation device cache", exc_info=True)
+        import gc
+
+        gc.collect()
 
     def _load(self) -> None:
         started = time.perf_counter()
@@ -894,6 +983,12 @@ class NLLBEngine:
         source_lang, target_lang = DIRECTION_LANGUAGE_CODES[direction]
         tokenizer = self._tokenizer
         tokenizer.src_lang = source_lang
+        source_token_id = tokenizer.convert_tokens_to_ids(source_lang)
+        if source_token_id is None or source_token_id == tokenizer.unk_token_id:
+            raise TranslationGenerationError(
+                f"Source language token '{source_lang}' is missing from "
+                "the tokenizer."
+            )
         target_token_id = tokenizer.convert_tokens_to_ids(target_lang)
         if target_token_id is None or target_token_id == tokenizer.unk_token_id:
             raise TranslationGenerationError(
@@ -986,7 +1081,14 @@ class TranslationService:
         settings: Settings | None = None,
     ) -> None:
         self.settings = settings or get_settings()
-        self.engine: TranslationEngine = engine or NLLBEngine(self.settings)
+        if engine is not None:
+            self.engine: TranslationEngine = engine
+        else:
+            # Imported lazily so translation_models can reuse this module's
+            # engine protocol and error types without a circular import.
+            from app.services.translation_models import create_engine
+
+            self.engine = create_engine(self.settings)
 
     @property
     def provider_name(self) -> str:
@@ -996,10 +1098,35 @@ class TranslationService:
     def model_name(self) -> str:
         return self.engine.model_id
 
+    def supports_direction(self, direction: str) -> bool:
+        supported = getattr(self.engine, "supported_directions", None)
+        return supported is None or direction in supported
+
+    def _unsupported_direction_message(self, direction: str) -> str:
+        supported = sorted(
+            getattr(self.engine, "supported_directions", VALID_DIRECTIONS)
+        )
+        return (
+            f"The configured {self.provider_name} checkpoint supports "
+            f"{', '.join(supported)} but not {direction}. Select a compatible "
+            "model or use the NLLB provider."
+        )
+
     def status(self) -> dict:
         return self.engine.status()
 
-    def translate_text(self, text: str, direction: str) -> TranslationOutcome:
+    def unload_model(self) -> None:
+        """Release a model when the configured engine supports unloading."""
+        unload = getattr(self.engine, "unload", None)
+        if callable(unload):
+            unload()
+
+    def translate_text(
+        self,
+        text: str,
+        direction: str,
+        contexts: frozenset[str] | set[str] | None = None,
+    ) -> TranslationOutcome:
         started = time.perf_counter()
         parsed = parse_direction(direction)
 
@@ -1009,6 +1136,18 @@ class TranslationService:
                 status="empty",
                 model=self.model_name,
                 provider=self.provider_name,
+                elapsed_seconds=time.perf_counter() - started,
+            )
+
+        if not self.supports_direction(parsed):
+            message = self._unsupported_direction_message(parsed)
+            return TranslationOutcome(
+                text="",
+                status="failed",
+                model=self.model_name,
+                provider=self.provider_name,
+                warnings=[message],
+                error=message,
                 elapsed_seconds=time.perf_counter() - started,
             )
 
@@ -1100,7 +1239,7 @@ class TranslationService:
 
         translated_text = reassemble_chunks(chunks, results)
         translated_text = _normalise_translated_text(
-            text, translated_text, parsed
+            text, translated_text, parsed, contexts=contexts
         )
         if skipped_count == len(chunks):
             warnings.append(
@@ -1341,7 +1480,9 @@ class TranslationService:
             for element in elements
         )
         model_error: str | None = None
-        if needs_model:
+        if not self.supports_direction(parsed):
+            model_error = self._unsupported_direction_message(parsed)
+        elif needs_model:
             try:
                 self.engine.ensure_loaded()
             except ModelLoadError as exc:
@@ -1353,10 +1494,30 @@ class TranslationService:
         processed = 0
         batch_size = max(1, int(getattr(self.settings, "translation_batch_size", 8)))
 
+        page_text_parts: dict[int, list[str]] = {}
+        for element in elements:
+            page_number = getattr(element, "page_number", None)
+            if page_number is None:
+                continue
+            content = (getattr(element, "content", "") or "").strip()
+            if content:
+                page_text_parts.setdefault(int(page_number), []).append(content)
+        page_contexts = {
+            page_number: infer_contexts("\n".join(parts))
+            for page_number, parts in page_text_parts.items()
+        }
+
+        def contexts_for(element) -> frozenset[str]:
+            page_number = getattr(element, "page_number", None)
+            contexts = set(page_contexts.get(page_number, frozenset()))
+            contexts |= set(infer_contexts(getattr(element, "content", "") or ""))
+            return frozenset(contexts)
+
         def apply_outcome(element, outcome: TranslationOutcome) -> None:
             nonlocal first_error
             if outcome.status == "success" and outcome.text.strip():
                 element.translated_text = outcome.text
+                element.initial_translation = outcome.text
                 element.translation_status = "success"
                 element.translation_error = None
                 counts["translated"] += 1
@@ -1373,6 +1534,29 @@ class TranslationService:
                 counts["failed"] += 1
                 first_error = first_error or element.translation_error
 
+        def preserve_ambiguous_source(element) -> bool:
+            if parsed != "ne_to_en":
+                return False
+            detected = getattr(element, "detected_language", "unknown")
+            if detected != "ambiguous":
+                return False
+            text = (getattr(element, "content", "") or "").strip()
+            if not text or should_translate_nepali(text, detected):
+                return False
+            element.translated_text = text
+            element.translation_status = "skipped"
+            element.translation_error = None
+            element.notes.append(
+                "Preserved ambiguous Devanagari content; language confidence "
+                "was insufficient to translate it safely."
+            )
+            counts["skipped"] += 1
+            warnings.append(
+                f"Element {getattr(element, 'id', '?')}: "
+                "[ambiguous-language] Devanagari content was preserved."
+            )
+            return True
+
         index = 0
         while index < total:
             element = elements[index]
@@ -1382,6 +1566,13 @@ class TranslationService:
                 element.translation_status = "empty"
                 element.translation_error = None
                 counts["empty"] += 1
+                index += 1
+                processed += 1
+                if progress:
+                    progress(processed, total, "translating")
+                continue
+
+            if preserve_ambiguous_source(element):
                 index += 1
                 processed += 1
                 if progress:
@@ -1436,6 +1627,11 @@ class TranslationService:
                         not candidate_text
                         or "\n" in candidate_text
                         or not _supports_horizontal_reconstruction(candidate)
+                        or (
+                            parsed == "ne_to_en"
+                            and getattr(candidate, "detected_language", "unknown")
+                            == "ambiguous"
+                        )
                     ):
                         break
                     if combined_length + len(candidate_text) > 400:
@@ -1449,7 +1645,7 @@ class TranslationService:
                 joined = "\n".join(
                     (getattr(item, "content", "") or "").strip() for item in group
                 )
-                outcome = self.translate_text(joined, parsed)
+                outcome = self.translate_text(joined, parsed, contexts=contexts_for(element))
                 pieces = (
                     [piece.strip() for piece in outcome.text.split("\n")]
                     if outcome.status == "success"
@@ -1465,7 +1661,9 @@ class TranslationService:
                         getattr(item, "content", "") or "",
                         translated,
                         parsed,
+                        contexts=contexts_for(item),
                     )
+                    item.initial_translation = item.translated_text
                     item.translation_status = "success"
                     item.translation_error = None
                     counts["translated"] += 1
@@ -1473,7 +1671,9 @@ class TranslationService:
                 processed += len(group)
             else:
                 outcome = self.translate_text(
-                    getattr(element, "content", "") or "", parsed
+                    getattr(element, "content", "") or "",
+                    parsed,
+                    contexts=contexts_for(element),
                 )
                 apply_outcome(element, outcome)
                 if outcome.status == "failed" and outcome.error:
@@ -1535,6 +1735,12 @@ class TranslationService:
                 "provider",
             )
         }
+        if parsed == "en_to_ne":
+            layout.metadata["terminology"] = build_terminology_metadata(layout)
+        else:
+            layout.metadata["terminology"] = build_terminology_metadata(
+                layout, direction="ne_to_en"
+            )
         if summary.get("translation_error"):
             layout.warnings.append(
                 f"Some elements could not be translated: {summary['translation_error']}"

@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from typing import Literal
+from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 
 class FontSchema(BaseModel):
@@ -26,12 +26,25 @@ class SpanSchema(BaseModel):
     origin: tuple[float, float] | None = None
     font: FontSchema
     direction: tuple[float, float] | None = None
+    confidence: float = Field(default=1.0, ge=0, le=1)
+    source_bbox_px: tuple[float, float, float, float] | None = None
 
 
 class LineSchema(BaseModel):
     bbox: tuple[float, float, float, float]
     text: str
     spans: list[SpanSchema] = Field(default_factory=list)
+
+
+class SignatureRegionSchema(BaseModel):
+    id: str
+    page_number: int = Field(..., ge=1)
+    bbox: tuple[float, float, float, float]
+    confidence: float = Field(..., ge=0, le=1)
+    source: str
+    status: str = "candidate"
+    reason: str = ""
+    replacement: str = "[signature]"
 
 
 class LayoutElementSchema(BaseModel):
@@ -47,12 +60,17 @@ class LayoutElementSchema(BaseModel):
     block_number: int | None = None
     line_number: int | None = None
     translated_text: str | None = None
+    initial_translation: str | None = None
+    verification: dict | None = None
     translation_status: str = "pending"
     translation_error: str | None = None
     direction: tuple[float, float] | None = None
     spans: list[SpanSchema] = Field(default_factory=list)
     lines: list[LineSchema] = Field(default_factory=list)
     notes: list[str] = Field(default_factory=list)
+    detected_language: str = "unknown"
+    content_kind: str = "text"
+    classification_confidence: float = Field(default=0.0, ge=0, le=1)
 
 
 class LayoutPageSchema(BaseModel):
@@ -71,6 +89,14 @@ class LayoutPageSchema(BaseModel):
     ocr_used: bool = False
     ocr_confidence: float | None = None
     ocr_languages: str | None = None
+    ocr_low_confidence_words: int = Field(default=0, ge=0)
+    ocr_invalid_bbox_words: int = Field(default=0, ge=0)
+    ocr_clipped_bbox_words: int = Field(default=0, ge=0)
+    ocr_effective_dpi: float | None = Field(default=None, ge=0)
+    ocr_preprocessing: list[str] = Field(default_factory=list)
+    ocr_rotation_correction: int = 0
+    ocr_detected_language: str | None = None
+    signature_regions: list[SignatureRegionSchema] = Field(default_factory=list)
     warnings: list[str] = Field(default_factory=list)
 
 
@@ -96,15 +122,57 @@ class LayoutAnalysisResponse(DocumentLayoutSchema):
 class JobAnalysisSummary(BaseModel):
     total_pages: int = Field(..., ge=0)
     text_elements: int = Field(..., ge=0)
+    nepali_elements_detected: int = Field(default=0, ge=0)
+    english_elements_detected: int = Field(default=0, ge=0)
+    ocr_generated_elements: int = Field(default=0, ge=0)
     digital_pages: int = Field(..., ge=0)
     scanned_pages: int = Field(..., ge=0)
     mixed_pages: int = Field(..., ge=0)
     empty_pages: int = Field(..., ge=0)
     ocr_pages: int = Field(..., ge=0)
     mean_ocr_confidence: float | None = None
+    ocr_low_confidence_words: int = Field(default=0, ge=0)
+    ocr_low_resolution_pages: int = Field(default=0, ge=0)
+    ocr_invalid_bbox_words: int = Field(default=0, ge=0)
+    ocr_clipped_bbox_words: int = Field(default=0, ge=0)
+    signature_candidates: int = Field(default=0, ge=0)
+    signature_candidates_uncertain: int = Field(default=0, ge=0)
+    ambiguous_language_elements: int = Field(default=0, ge=0)
     source_language: str | None = None
     target_language: str | None = None
     warnings: list[str] = Field(default_factory=list)
+
+
+class JobTranslationReviewItem(BaseModel):
+    page_number: int = Field(..., ge=1)
+    element_id: str
+    source_text: str
+    translated_text: str
+    machine_translation: str | None = None
+    bbox: tuple[float, float, float, float] = (0, 0, 0, 0)
+    review_status: Literal["pending", "accepted", "corrected"] = "pending"
+    initial_translation: str | None = None
+    verified_translation: str | None = None
+    verification_status: Literal[
+        "passed", "corrected", "needs_review", "failed"
+    ] | None = None
+    verification_issues: list[str] = Field(default_factory=list)
+    verification_confidence: float | None = Field(default=None, ge=0, le=1)
+    correction_reason: str | None = None
+    proposed_translation: str | None = None
+    verification_failure_code: str | None = None
+
+
+class JobTranslationCorrection(BaseModel):
+    translated_text: str = Field(..., min_length=1, max_length=20000)
+
+    @field_validator("translated_text")
+    @classmethod
+    def require_nonempty_text(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("A corrected translation cannot be empty.")
+        return value
 
 
 class JobTranslationSummary(BaseModel):
@@ -118,6 +186,22 @@ class JobTranslationSummary(BaseModel):
     provider: str | None = None
     elapsed_seconds: float = Field(default=0.0, ge=0)
     translation_error: str | None = None
+    # ``required`` is retained for persisted jobs created before review became
+    # optional; new jobs use ``available``.
+    review_status: Literal[
+        "not_required", "available", "required", "reviewed"
+    ] = "not_required"
+    review_items: list["JobTranslationReviewItem"] = Field(default_factory=list)
+    verification_status: str = "disabled"
+    verification_provider: str | None = None
+    verification_model: str | None = None
+    verification_total: int = Field(default=0, ge=0)
+    verification_passed: int = Field(default=0, ge=0)
+    verification_corrected: int = Field(default=0, ge=0)
+    verification_needs_review: int = Field(default=0, ge=0)
+    verification_failed: int = Field(default=0, ge=0)
+    verification_review_required: bool = False
+    verification_items: list[dict] = Field(default_factory=list)
 
 
 class JobPDFBoundingBoxComparison(BaseModel):
@@ -140,6 +224,13 @@ class JobPDFValidationSummary(BaseModel):
     translated_text_elements_expected: int = Field(default=0, ge=0)
     translated_text_elements_found: int = Field(default=0, ge=0)
     translated_text_elements_missing: int = Field(default=0, ge=0)
+    translated_text_elements_not_changed: int = Field(default=0, ge=0)
+    translation_not_applied: int = Field(default=0, ge=0)
+    unchanged_translations: int = Field(default=0, ge=0)
+    ambiguous_language_preserved: int = Field(default=0, ge=0)
+    skipped_translations: int = Field(default=0, ge=0)
+    original_text_remaining: int = Field(default=0, ge=0)
+    target_english_chars: int = Field(default=0, ge=0)
     bbox_elements_measured: int = Field(default=0, ge=0)
     bbox_comparisons_truncated: bool = False
     bbox_comparisons: list[JobPDFBoundingBoxComparison] = Field(
@@ -159,6 +250,10 @@ class JobPDFValidationSummary(BaseModel):
     images_after: int = Field(default=0, ge=0)
     drawings_before: int = Field(default=0, ge=0)
     drawings_after: int = Field(default=0, ge=0)
+    signature_candidates: int = Field(default=0, ge=0)
+    signature_candidates_uncertain: int = Field(default=0, ge=0)
+    signature_replacements_expected: int = Field(default=0, ge=0)
+    signature_replacements_found: int = Field(default=0, ge=0)
     issue_counts: dict[str, int] = Field(default_factory=dict)
     issues: list["JobPDFValidationIssue"] = Field(default_factory=list)
     pages: list["JobPDFPageValidationSummary"] = Field(default_factory=list)
@@ -170,6 +265,34 @@ class JobPDFValidationIssue(BaseModel):
     message: str
     page_number: int | None = Field(default=None, ge=1)
     element_id: str | None = None
+
+
+class JobProcessingReport(BaseModel):
+    report_version: int = 1
+    filename: str
+    page_count: int = Field(default=0, ge=0)
+    extracted_text_elements: int = Field(default=0, ge=0)
+    nepali_elements_detected: int = Field(default=0, ge=0)
+    english_elements_detected: int = Field(default=0, ge=0)
+    english_elements_preserved: int = Field(default=0, ge=0)
+    ambiguous_language_elements: int = Field(default=0, ge=0)
+    translated_elements: int = Field(default=0, ge=0)
+    ocr_generated_elements: int = Field(default=0, ge=0)
+    signature_replacements: int = Field(default=0, ge=0)
+    uncertain_signature_detections: int = Field(default=0, ge=0)
+    failed_translations: int = Field(default=0, ge=0)
+    skipped_translations: int = Field(default=0, ge=0)
+    empty_translations: int = Field(default=0, ge=0)
+    validation_status: Literal["pending", "passed", "warning", "critical"] = "pending"
+    validation_warnings: list[JobPDFValidationIssue] = Field(default_factory=list)
+    critical_errors: list[JobPDFValidationIssue] = Field(default_factory=list)
+    output_pdf_generated: bool = False
+    output_pdf_downloadable: bool = False
+    output_pdf_size_bytes: int = Field(default=0, ge=0)
+    processing_error: str | None = None
+    processing_duration_seconds: float = Field(default=0.0, ge=0)
+    peak_memory_bytes: int | None = Field(default=None, ge=0)
+    peak_memory_status: Literal["not_measured"] = "not_measured"
 
 
 class JobPDFPageValidationSummary(BaseModel):
@@ -185,6 +308,7 @@ class JobPDFPageValidationSummary(BaseModel):
     translated_text_elements_expected: int = Field(default=0, ge=0)
     translated_text_elements_found: int = Field(default=0, ge=0)
     translated_text_elements_missing: int = Field(default=0, ge=0)
+    translated_text_elements_not_changed: int = Field(default=0, ge=0)
     bbox_elements_measured: int = Field(default=0, ge=0)
     mean_bbox_anchor_shift_pt: float | None = Field(default=None, ge=0)
     max_bbox_anchor_shift_pt: float | None = Field(default=None, ge=0)
@@ -193,6 +317,10 @@ class JobPDFPageValidationSummary(BaseModel):
     images_after: int = Field(default=0, ge=0)
     drawings_before: int = Field(default=0, ge=0)
     drawings_after: int = Field(default=0, ge=0)
+    signature_candidates: int = Field(default=0, ge=0)
+    signature_uncertain: int = Field(default=0, ge=0)
+    signature_replacements_expected: int = Field(default=0, ge=0)
+    signature_replacements_found: int = Field(default=0, ge=0)
     font_size_reductions: int = Field(default=0, ge=0)
     elements_expanded: int = Field(default=0, ge=0)
     elements_truncated: int = Field(default=0, ge=0)
@@ -209,6 +337,7 @@ class JobReconstructionSummary(BaseModel):
     elements_spacing_adjusted: int = Field(default=0, ge=0)
     elements_shifted: int = Field(default=0, ge=0)
     elements_truncated: int = Field(default=0, ge=0)
+    signatures_replaced: int = Field(default=0, ge=0)
     overlaps: int = Field(default=0, ge=0)
     output_size: int = Field(default=0, ge=0)
     images_before: int = Field(default=0, ge=0)
@@ -216,6 +345,7 @@ class JobReconstructionSummary(BaseModel):
     drawings_before: int = Field(default=0, ge=0)
     drawings_after: int = Field(default=0, ge=0)
     elapsed_seconds: float = Field(default=0.0, ge=0)
+    safety_decisions: dict[str, Any] = Field(default_factory=dict)
     validation: JobPDFValidationSummary | None = None
 
 
@@ -229,6 +359,13 @@ class JobPageSummary(BaseModel):
     ocr_used: bool = False
     ocr_confidence: float | None = None
     ocr_languages: str | None = None
+    ocr_low_confidence_words: int = Field(default=0, ge=0)
+    ocr_invalid_bbox_words: int = Field(default=0, ge=0)
+    ocr_clipped_bbox_words: int = Field(default=0, ge=0)
+    ocr_effective_dpi: float | None = Field(default=None, ge=0)
+    ocr_preprocessing: list[str] = Field(default_factory=list)
+    ocr_rotation_correction: int = 0
+    ocr_detected_language: str | None = None
     element_count: int = Field(default=0, ge=0)
     translated_elements: int = Field(default=0, ge=0)
     failed_elements: int = Field(default=0, ge=0)
@@ -243,7 +380,7 @@ class JobStatusResponse(BaseModel):
     filename: str
     direction: Literal["ne_to_en", "en_to_ne"]
     status: Literal[
-        "queued", "analyzing", "translating", "reconstructing", "completed",
+        "queued", "analyzing", "translating", "verifying", "reconstructing", "completed",
         "failed", "cancelled",
     ]
     stage: str
@@ -259,10 +396,21 @@ class JobStatusResponse(BaseModel):
     analysis: JobAnalysisSummary | None = None
     translation: JobTranslationSummary | None = None
     reconstruction: JobReconstructionSummary | None = None
+    report: JobProcessingReport
+    translation_status: Literal[
+        "pending", "processing", "completed", "failed"
+    ] = "pending"
+    review_status: Literal[
+        "not_required", "available", "required", "completed", "reviewed"
+    ] = "not_required"
+    validation_status: Literal[
+        "pending", "passed", "warning", "critical"
+    ] = "pending"
     pages: list[JobPageSummary] = Field(default_factory=list)
     original_text: str = ""
     translated_text: str = ""
     preview_available: bool = False
+    translated_preview_available: bool = False
     download_available: bool = False
     layout_available: bool = False
     preview_url: str | None = None

@@ -145,6 +145,72 @@ export async function getJobLayout(jobId) {
   return parseResponse(response);
 }
 
+export async function markTranslationReviewed(jobId) {
+  let response;
+  try {
+    response = await fetch(`${API_URL}/api/pdf/jobs/${jobId}/review`, {
+      method: "POST",
+      cache: "no-store",
+      credentials: "include",
+    });
+  } catch (error) {
+    throw new ApiError(
+      "Unable to connect to the backend to record translation review.",
+      0,
+      error
+    );
+  }
+  return parseResponse(response);
+}
+
+export async function acceptTranslationReviewItem(jobId, elementId) {
+  let response;
+  try {
+    response = await fetch(
+      `${API_URL}/api/pdf/jobs/${jobId}/review/items/${encodeURIComponent(elementId)}/accept`,
+      {
+        method: "POST",
+        cache: "no-store",
+        credentials: "include",
+      }
+    );
+  } catch (error) {
+    throw new ApiError(
+      "Unable to connect to the backend to save this review.",
+      0,
+      error
+    );
+  }
+  return parseResponse(response);
+}
+
+export async function correctTranslationReviewItem(
+  jobId,
+  elementId,
+  translatedText
+) {
+  let response;
+  try {
+    response = await fetch(
+      `${API_URL}/api/pdf/jobs/${jobId}/review/items/${encodeURIComponent(elementId)}`,
+      {
+        method: "PUT",
+        cache: "no-store",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ translated_text: translatedText }),
+      }
+    );
+  } catch (error) {
+    throw new ApiError(
+      "Unable to connect to the backend to save this correction.",
+      0,
+      error
+    );
+  }
+  return parseResponse(response);
+}
+
 export function jobPreviewUrl(jobId, page = 1, source = "auto") {
   return `${API_URL}/api/pdf/jobs/${jobId}/preview?page=${page}&source=${source}`;
 }

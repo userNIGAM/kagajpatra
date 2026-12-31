@@ -69,3 +69,12 @@ class TranslationModelStatus(BaseModel):
     max_new_tokens: int
     num_beams: int
     detail: str
+
+
+class VerificationModelStatus(BaseModel):
+    enabled: bool
+    provider: str
+    model: str | None = None
+    loaded: bool = False
+    configured: bool = False
+    detail: str

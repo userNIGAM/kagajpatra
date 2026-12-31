@@ -14,9 +14,16 @@ import {
   Loader2,
   ScanLine,
 } from "lucide-react";
-import { downloadTranslatedPdf, jobLayoutUrl, jobPreviewUrl } from "@/lib/api";
+import {
+  downloadTranslatedPdf,
+  acceptTranslationReviewItem,
+  correctTranslationReviewItem,
+  jobLayoutUrl,
+  jobPreviewUrl,
+  markTranslationReviewed,
+} from "@/lib/api";
 
-const ACTIVE_STATUSES = new Set(["queued", "analyzing", "translating", "reconstructing"]);
+const ACTIVE_STATUSES = new Set(["queued", "analyzing", "translating", "verifying", "reconstructing"]);
 
 function safeBase(filename) {
   return (filename || "document").replace(/\.pdf$/i, "") || "document";
@@ -72,9 +79,10 @@ function statusLabel(status) {
     queued: "Queued",
     analyzing: "Analysing layout",
     translating: "Translating",
+    verifying: "Verifying translations",
     reconstructing: "Reconstructing PDF",
     completed: "Completed",
-    failed: "Failed",
+    failed: "PDF validation failed",
     cancelled: "Cancelled",
   };
   return labels[status] || status;
@@ -126,6 +134,17 @@ export default function JobResultsPanel({ job }) {
   const [showAllPages, setShowAllPages] = useState(false);
   const [downloadStatus, setDownloadStatus] = useState("idle");
   const [downloadError, setDownloadError] = useState("");
+  const [reviewConfirmed, setReviewConfirmed] = useState(false);
+  const [reviewSubmitting, setReviewSubmitting] = useState(false);
+  const [reviewError, setReviewError] = useState("");
+  const [reviewOverride, setReviewOverride] = useState(null);
+  const [reviewItemsState, setReviewItemsState] = useState(
+    job.translation?.review_items || []
+  );
+  const [reviewDrafts, setReviewDrafts] = useState({});
+  const [reviewFilter, setReviewFilter] = useState("all");
+  const [savingElementId, setSavingElementId] = useState("");
+  const [reviewItemError, setReviewItemError] = useState("");
 
   useEffect(() => {
     setPreviewPage(1);
@@ -134,29 +153,84 @@ export default function JobResultsPanel({ job }) {
     setShowAllPages(false);
     setDownloadStatus("idle");
     setDownloadError("");
-  }, [job.job_id, job.download_available]);
+    setReviewConfirmed(false);
+    setReviewSubmitting(false);
+    setReviewError("");
+    setReviewOverride(null);
+    setReviewItemsState(job.translation?.review_items || []);
+    setReviewDrafts({});
+    setReviewFilter("all");
+    setSavingElementId("");
+    setReviewItemError("");
+  }, [job.job_id, job.updated_at]);
 
-  const pages = job.pages || [];
-  const analysis = job.analysis || {};
-  const translation = job.translation || {};
-  const reconstruction = job.reconstruction || {};
+  const displayJob = reviewOverride || job;
+  const pages = displayJob.pages || [];
+  const analysis = displayJob.analysis || {};
+  const translation =
+    displayJob.translation || {};
+  const reconstruction =
+    displayJob.reconstruction || {};
   const validation = reconstruction.validation || {};
-  const isActive = ACTIVE_STATUSES.has(job.status);
-  const hasOriginal = !!job.original_text?.trim();
-  const hasTranslated = !!job.translated_text?.trim();
-  const canPreview = job.preview_available && (job.total_pages || analysis.total_pages || pages.length);
-  const totalPages = job.total_pages || analysis.total_pages || pages.length || 1;
+  const translationStatus = displayJob.translation_status || (
+    translation.status === "failed" ? "failed" : translation.total ? "completed" : "pending"
+  );
+  const reviewStatus = displayJob.review_status || translation.review_status || "not_required";
+  const validationStatus = displayJob.validation_status || validation.status || "pending";
+  const reviewItems = reviewItemsState.length
+    ? reviewItemsState
+    : translation.review_items || [];
+  const reviewRequired =
+    translation.review_status === "available" ||
+    translation.review_status === "required" ||
+    translation.review_status === "reviewed";
+  const verificationReviewRequired = !!translation.verification_review_required;
+  const reviewComplete = reviewStatus === "completed" || reviewStatus === "reviewed";
+  const translatedPreviewAvailable =
+    displayJob.translated_preview_available || displayJob.download_available;
+  const canDownload = displayJob.download_available;
+  const isActive = ACTIVE_STATUSES.has(displayJob.status);
+  const hasOriginal = !!displayJob.original_text?.trim();
+  const hasTranslated = !!displayJob.translated_text?.trim();
+  const canPreview = displayJob.preview_available && (displayJob.total_pages || analysis.total_pages || pages.length);
+  const totalPages = displayJob.total_pages || analysis.total_pages || pages.length || 1;
 
   useEffect(() => {
     if (previewPage > totalPages) setPreviewPage(1);
   }, [previewPage, totalPages]);
   const previewUrl = jobPreviewUrl(job.job_id, previewPage, previewSource);
   const pagesToShow = showAllPages ? pages : pages.slice(0, 20);
-  const warnings = job.warnings || [];
+  const warnings = displayJob.warnings || [];
+  const translationWarnings = warnings.filter((warning) =>
+    /translation|translated|model|ocr|legacy|font encoding|source language/i.test(
+      warning
+    )
+  );
+  const layoutWarnings = warnings.filter(
+    (warning) => !translationWarnings.includes(warning)
+  );
+  const criticalValidationIssues = (validation.issues || []).filter(
+    (issue) => issue.severity === "critical"
+  );
   const isDownloading = downloadStatus === "downloading";
+  const pendingReviewCount = reviewItems.filter(
+    (item) => (item.review_status || "pending") === "pending"
+  ).length;
+  const layoutIssueIds = new Set(
+    (validation.issues || [])
+      .filter((issue) => issue.element_id)
+      .map((issue) => issue.element_id)
+  );
+  const filteredReviewItems = reviewItems.filter((item) => {
+    const status = item.review_status || "pending";
+    if (reviewFilter === "problematic") {
+      return status === "pending" || layoutIssueIds.has(item.element_id);
+    }
+    return reviewFilter === "all" || status === reviewFilter;
+  });
 
   async function handleTranslatedDownload() {
-    if (!job.download_available || isDownloading) return;
+    if (!canDownload || isDownloading) return;
     setDownloadStatus("downloading");
     setDownloadError("");
     try {
@@ -179,19 +253,103 @@ export default function JobResultsPanel({ job }) {
     }
   }
 
+  async function handleTranslationReview() {
+    if (!reviewConfirmed || reviewSubmitting || pendingReviewCount > 0) return;
+    setReviewSubmitting(true);
+    setReviewError("");
+    try {
+      const updated = await markTranslationReviewed(job.job_id);
+      setReviewOverride(updated);
+      setReviewItemsState(updated.translation?.review_items || []);
+      if (updated.translated_preview_available) setPreviewSource("translated");
+      setReviewConfirmed(false);
+    } catch (error) {
+      setReviewError(
+        error?.message || "Translation review could not be recorded."
+      );
+    } finally {
+      setReviewSubmitting(false);
+    }
+  }
+
+  async function handleAcceptTranslation(item) {
+    if (savingElementId) return;
+    setSavingElementId(item.element_id);
+    setReviewItemError("");
+    try {
+      const updated = await acceptTranslationReviewItem(
+        job.job_id,
+        item.element_id
+      );
+      setReviewOverride(updated);
+      setReviewItemsState(updated.translation?.review_items || []);
+      setReviewConfirmed(false);
+    } catch (error) {
+      setReviewItemError(
+        error?.message || `Could not accept ${item.element_id}.`
+      );
+    } finally {
+      setSavingElementId("");
+    }
+  }
+
+  async function handleSaveCorrection(item) {
+    const translatedText =
+      reviewDrafts[item.element_id] ?? item.translated_text ?? "";
+    if (!translatedText.trim() || savingElementId) return;
+    setSavingElementId(item.element_id);
+    setReviewItemError("");
+    try {
+      const updated = await correctTranslationReviewItem(
+        job.job_id,
+        item.element_id,
+        translatedText
+      );
+      setReviewOverride(updated);
+      setReviewItemsState(updated.translation?.review_items || []);
+      if (updated.translated_preview_available) setPreviewSource("translated");
+      setReviewDrafts((current) => ({
+        ...current,
+        [item.element_id]: translatedText.trim(),
+      }));
+      setReviewConfirmed(false);
+    } catch (error) {
+      setReviewItemError(
+        error?.message || `Could not save the correction for ${item.element_id}.`
+      );
+    } finally {
+      setSavingElementId("");
+    }
+  }
+
   return (
     <div className="space-y-6">
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0">
             <h2 className="text-lg font-semibold text-slate-900">Layout-preserving translation</h2>
-            <p className="break-all text-sm text-slate-500">{job.filename}</p>
+            <p className="break-all text-sm text-slate-500">{displayJob.filename}</p>
             <div className="mt-2 flex flex-wrap gap-2 text-xs">
               <span className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-2.5 py-1 font-medium text-indigo-700">
-                <Languages size={13} /> {dirLabel(job.direction)}
+                <Languages size={13} /> {dirLabel(displayJob.direction)}
               </span>
-              <span className={`rounded-full px-2.5 py-1 font-medium ${statusTone(job.status)}`}>
-                {statusLabel(job.status)}
+              <span className={`rounded-full px-2.5 py-1 font-medium ${statusTone(displayJob.status)}`}>
+                {validationStatus === "critical"
+                  ? "PDF validation failed"
+                  : statusLabel(displayJob.status)}
+              </span>
+              <span className="rounded-full bg-emerald-50 px-2.5 py-1 font-medium text-emerald-700">
+                Translation: {translationStatus}
+              </span>
+              <span className="rounded-full bg-slate-100 px-2.5 py-1 font-medium text-slate-700">
+                Review: {reviewStatus}
+              </span>
+              <span className={`rounded-full px-2.5 py-1 font-medium ${
+                validationStatus === "critical"
+                  ? "bg-red-100 text-red-700"
+                  : "bg-slate-100 text-slate-700"
+              }`}>
+                PDF: {validationStatus}
               </span>
               {translation.provider && (
                 <span className="rounded-full bg-slate-100 px-2.5 py-1 font-medium text-slate-700">
@@ -201,23 +359,27 @@ export default function JobResultsPanel({ job }) {
             </div>
           </div>
           <div className="flex flex-wrap gap-2">
-            {job.download_available && (
+            {translatedPreviewAvailable && (
               <button
                 type="button"
                 onClick={handleTranslatedDownload}
-                disabled={isDownloading}
+                disabled={!canDownload || isDownloading}
                 aria-busy={isDownloading}
-                className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:cursor-wait disabled:opacity-70"
+                className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {isDownloading ? (
                   <Loader2 size={16} className="animate-spin" />
                 ) : (
                   <FileDown size={16} />
                 )}
-                {isDownloading ? "Preparing PDF…" : "Download Translated PDF"}
+                {isDownloading
+                  ? "Preparing PDF…"
+                  : canDownload
+                    ? "Download Translated PDF"
+                   : "Download unavailable"}
               </button>
             )}
-            {job.layout_available && (
+            {displayJob.layout_available && (
               <a
                 href={jobLayoutUrl(job.job_id)}
                 className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
@@ -240,30 +402,302 @@ export default function JobResultsPanel({ job }) {
           </div>
         )}
 
+        {reviewRequired && (
+          <div className="mt-4 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950">
+              <p className="font-semibold">
+                {reviewComplete
+                ? "Human translation review recorded"
+                : "Optional human review and editing"}
+            </p>
+            <p className="mt-1">
+                Automated translation and verification can be incorrect. Review
+                each source and translation
+                {" to improve quality; element IDs, source text, and original bounding boxes remain unchanged. "
+                  + "Review findings do not block PDF generation or download."}
+            </p>
+            <details className="mt-3 rounded-md border border-amber-200 bg-white/70 p-3">
+              <summary className="cursor-pointer font-medium">
+                Inspect {reviewItems.length} element(s) · {pendingReviewCount} pending
+              </summary>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {[
+                  ["all", "All"],
+                  ["problematic", "Problematic"],
+                  ["pending", "Pending"],
+                  ["accepted", "Accepted"],
+                  ["corrected", "Corrected"],
+                ].map(([filter, label]) => (
+                  <button
+                    key={filter}
+                    type="button"
+                    onClick={() => setReviewFilter(filter)}
+                    aria-pressed={reviewFilter === filter}
+                    className={`rounded-full border px-3 py-1 text-xs font-medium ${
+                      reviewFilter === filter
+                        ? "border-amber-900 bg-amber-900 text-white"
+                        : "border-amber-200 bg-white text-amber-900 hover:bg-amber-100"
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+              <ol className="mt-3 space-y-3">
+                {filteredReviewItems.map((item) => {
+                  const itemStatus = item.review_status || "pending";
+                  const itemIssues = (validation.issues || []).filter(
+                    (issue) => issue.element_id === item.element_id
+                  );
+                  const itemHasLayoutIssue =
+                    itemIssues.length > 0 || layoutIssueIds.has(item.element_id);
+                  const draft =
+                    reviewDrafts[item.element_id] ?? item.translated_text ?? "";
+                  const isSaving = savingElementId === item.element_id;
+                  return (
+                  <li
+                    key={`${item.page_number}-${item.element_id}`}
+                    className={`grid gap-3 rounded-md border p-3 sm:grid-cols-2 ${
+                      itemHasLayoutIssue
+                        ? "border-red-300 bg-red-50/60"
+                        : itemStatus === "pending"
+                          ? "border-amber-300 bg-white"
+                          : "border-slate-200 bg-white"
+                    }`}
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2 sm:col-span-2">
+                      <p className="text-xs font-medium text-slate-600">
+                        Page {item.page_number} · {item.element_id}
+                      </p>
+                      <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
+                        itemHasLayoutIssue
+                          ? "bg-red-100 text-red-800"
+                          : itemStatus === "accepted"
+                            ? "bg-emerald-100 text-emerald-800"
+                            : itemStatus === "corrected"
+                              ? "bg-indigo-100 text-indigo-800"
+                              : "bg-amber-100 text-amber-800"
+                      }`}>
+                        {itemHasLayoutIssue
+                          ? "Layout issue"
+                          : item.verification_status === "needs_review"
+                            ? "Verification review"
+                            : item.verification_status === "corrected"
+                              ? "Model 2 corrected"
+                          : itemStatus[0].toUpperCase() + itemStatus.slice(1)}
+                      </span>
+                    </div>
+                    {itemIssues.map((issue, index) => (
+                      <p
+                        key={`${issue.code}-${index}`}
+                        className="text-xs text-red-800 sm:col-span-2"
+                      >
+                        {issue.message}
+                      </p>
+                    ))}
+                    <div>
+                      <p className="font-medium text-slate-700">Source</p>
+                      <p className="mt-1 whitespace-pre-wrap break-words text-slate-800">
+                        {item.source_text}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="font-medium text-slate-700">Translation</p>
+                      {item.initial_translation &&
+                        item.initial_translation !== item.translated_text && (
+                          <p className="mt-1 text-xs text-slate-500">
+                            Initial NLLB translation: {item.initial_translation}
+                          </p>
+                        )}
+                      {item.machine_translation &&
+                        item.machine_translation !== item.translated_text && (
+                          <p className="mt-1 text-xs text-slate-500">
+                            NLLB suggestion: {item.machine_translation}
+                          </p>
+                        )}
+                      {item.proposed_translation && (
+                        <div className="mt-2 rounded-md border border-indigo-200 bg-indigo-50 p-2 text-xs text-indigo-950">
+                          <p className="font-semibold">
+                            Gemini suggestion · {item.verification_status || "review"}
+                          </p>
+                          <p className="mt-1 whitespace-pre-wrap break-words">
+                            {item.proposed_translation}
+                          </p>
+                          {item.verification_issues?.length > 0 && (
+                            <p className="mt-1">
+                              Review: {item.verification_issues.join("; ")}
+                            </p>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setReviewDrafts((current) => ({
+                                ...current,
+                                [item.element_id]: item.proposed_translation,
+                              }))
+                            }
+                            disabled={isActive || !!savingElementId}
+                            className="mt-2 rounded border border-indigo-300 bg-white px-2 py-1 font-semibold hover:bg-indigo-100 disabled:cursor-not-allowed disabled:opacity-50"
+                          >
+                            Use Gemini suggestion
+                          </button>
+                        </div>
+                      )}
+                      {!item.proposed_translation &&
+                        item.verification_issues?.length > 0 && (
+                          <ul className="mt-2 list-disc pl-5 text-xs text-amber-800">
+                            {item.verification_issues.map((issue, index) => (
+                              <li key={`${item.element_id}-verification-${index}`}>
+                                {issue}
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      <textarea
+                        value={draft}
+                        disabled={isActive || !!savingElementId}
+                        onChange={(event) =>
+                          setReviewDrafts((current) => ({
+                            ...current,
+                            [item.element_id]: event.target.value,
+                          }))
+                        }
+                        rows={Math.min(5, Math.max(2, draft.split("\n").length))}
+                        aria-label={`Corrected translation for ${item.element_id}`}
+                        className="mt-2 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+                      />
+                      {item.bbox && (
+                        <p className="mt-1 text-xs text-slate-500">
+                          Original box: {item.bbox.map((value) => Number(value).toFixed(1)).join(", ")} pt
+                        </p>
+                      )}
+                    </div>
+                    <div className="flex flex-wrap gap-2 sm:col-span-2">
+                      <button
+                        type="button"
+                        onClick={() => handleAcceptTranslation(item)}
+                        disabled={
+                          isActive ||
+                          !!savingElementId ||
+                          itemStatus === "accepted" ||
+                          draft.trim() !== (item.translated_text || "").trim()
+                        }
+                        className="rounded-md border border-emerald-300 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-100 disabled:cursor-not-allowed disabled:opacity-50"
+                      >
+                        Accept translation
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleSaveCorrection(item)}
+                        disabled={
+                          isActive ||
+                          !!savingElementId ||
+                          !draft.trim() ||
+                          draft.trim() === (item.translated_text || "").trim()
+                        }
+                        className="rounded-md bg-indigo-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-800 disabled:cursor-not-allowed disabled:opacity-50"
+                      >
+                        {isSaving ? "Saving and revalidating…" : "Save correction"}
+                      </button>
+                    </div>
+                  </li>
+                  );
+                })}
+              </ol>
+              {filteredReviewItems.length === 0 && (
+                <p className="mt-3 text-sm text-slate-600">
+                  No elements match this filter.
+                </p>
+              )}
+              {reviewItemError && (
+                <p role="alert" className="mt-3 text-red-700">
+                  {reviewItemError}
+                </p>
+              )}
+            </details>
+            {reviewComplete ? (
+              <p className={`mt-3 rounded-md border px-3 py-2 ${
+                validation.status === "critical"
+                  ? "border-red-300 bg-red-50 text-red-800"
+                  : "border-emerald-200 bg-emerald-50 text-emerald-800"
+              }`}>
+                Translation review recorded. PDF layout validation:{" "}
+                {validation.status || "not yet available"}.
+                {validation.status === "critical"
+                  ? " Structural layout issues remain; download availability is unchanged by human review."
+                  : canDownload
+                    ? " The PDF passed validation and is available for download."
+                    : " The generated PDF is available for download."}
+              </p>
+            ) : (
+              <>
+                <label className="mt-3 flex items-start gap-2">
+                  <input
+                    type="checkbox"
+                    checked={reviewConfirmed}
+                    onChange={(event) => setReviewConfirmed(event.target.checked)}
+                    disabled={isActive || pendingReviewCount > 0}
+                    className="mt-1"
+                  />
+                  <span>
+                    Record that I reviewed the currently listed elements. This is
+                    optional and does not affect PDF generation or download.
+                  </span>
+                </label>
+                {reviewError && (
+                  <p role="alert" className="mt-2 text-red-700">{reviewError}</p>
+                )}
+                <button
+                  type="button"
+                  onClick={handleTranslationReview}
+                  disabled={
+                    !reviewConfirmed ||
+                    isActive ||
+                    reviewSubmitting ||
+                    pendingReviewCount > 0
+                  }
+                  className="mt-3 rounded-lg bg-amber-900 px-3 py-2 font-medium text-white hover:bg-amber-800 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  {reviewSubmitting
+                    ? "Rebuilding and validating…"
+                    : pendingReviewCount > 0
+                      ? `Record review (${pendingReviewCount} pending)`
+                      : verificationReviewRequired
+                        ? "Record optional review"
+                        : "Finish optional review"}
+                </button>
+              </>
+            )}
+          </div>
+        )}
+
         <div className="mt-5">
           <div className="flex items-center justify-between gap-3 text-sm">
             <span className="flex items-center gap-2 font-medium text-slate-700">
               {isActive && <Loader2 size={15} className="animate-spin text-indigo-600" />}
-              {job.message || statusLabel(job.status)}
+              {displayJob.message || statusLabel(displayJob.status)}
             </span>
-            <span className="shrink-0 font-mono text-xs text-slate-500">{job.progress.toFixed(0)}%</span>
+            <span className="shrink-0 font-mono text-xs text-slate-500">{displayJob.progress.toFixed(0)}%</span>
           </div>
           <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-100">
             <div
-              className={`h-full rounded-full transition-all duration-500 ${job.status === "failed" ? "bg-red-500" : "bg-indigo-600"}`}
-              style={{ width: `${Math.max(0, Math.min(100, job.progress))}%` }}
+              className={`h-full rounded-full transition-all duration-500 ${displayJob.status === "failed" ? "bg-red-500" : "bg-indigo-600"}`}
+              style={{ width: `${Math.max(0, Math.min(100, displayJob.progress))}%` }}
             />
           </div>
           <div className="mt-2 flex flex-wrap justify-between gap-2 text-xs text-slate-500">
-            <span>{job.pages_processed}/{job.total_pages || analysis.total_pages || 0} pages processed</span>
-            <span>Elapsed {formatSeconds(job.elapsed_seconds)}</span>
+            <span>{displayJob.pages_processed}/{displayJob.total_pages || analysis.total_pages || 0} pages processed</span>
+            <span>Elapsed {formatSeconds(displayJob.elapsed_seconds)}</span>
           </div>
         </div>
 
-        {job.error && (
+        {displayJob.error && (
           <div className="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
-            <p className="font-medium">Processing failed</p>
-            <p className="mt-1 break-words">{job.error}</p>
+            <p className="font-medium">
+              {translationStatus === "completed" && validationStatus === "critical"
+                ? "Translation completed; PDF generation did not pass validation"
+                : "Processing failed"}
+            </p>
+            <p className="mt-1 break-words">{displayJob.error}</p>
             {hasOriginal && (
               <p className="mt-2 text-xs">The extracted original text is preserved below and can still be downloaded.</p>
             )}
@@ -271,7 +705,7 @@ export default function JobResultsPanel({ job }) {
         )}
 
         <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-          <Stat label="Pages" value={job.total_pages || analysis.total_pages || 0} />
+          <Stat label="Pages" value={displayJob.total_pages || analysis.total_pages || 0} />
           <Stat
             label="Translated elements"
             value={`${translation.translated ?? 0}/${translation.total ?? analysis.text_elements ?? 0}`}
@@ -281,6 +715,7 @@ export default function JobResultsPanel({ job }) {
             label="OCR pages"
             value={analysis.ocr_pages ?? 0}
             tone={analysis.ocr_pages ? "amber" : "slate"}
+            detail={`${analysis.ocr_low_confidence_words ?? 0} low-confidence words · ${analysis.ocr_low_resolution_pages ?? 0} low-resolution pages`}
           />
           <Stat
             label="Visuals preserved"
@@ -317,6 +752,26 @@ export default function JobResultsPanel({ job }) {
             }
             detail={`${validation.issue_counts?.critical ?? 0} critical · ${validation.issue_counts?.warning ?? 0} warnings`}
           />
+          <Stat
+            label="Model 2 verification"
+            value={translation.verification_status || "disabled"}
+            tone={
+              translation.verification_status === "passed"
+                ? "green"
+                : translation.verification_status === "corrected"
+                  ? "indigo"
+                  : ["needs_review", "failed"].includes(
+                      translation.verification_status
+                    )
+                    ? "amber"
+                    : "slate"
+            }
+            detail={
+              translation.verification_status === "disabled"
+                ? "NLLB output retained"
+                : `${translation.verification_corrected ?? 0} corrected · ${translation.verification_needs_review ?? 0} needs review`
+            }
+          />
         </div>
 
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
@@ -327,7 +782,11 @@ export default function JobResultsPanel({ job }) {
 
         <div className="mt-3 grid gap-3 sm:grid-cols-3">
           <MiniStat
-            label="Bounding boxes measured"
+            label="Recognized text elements"
+            value={analysis.text_elements ?? 0}
+          />
+          <MiniStat
+            label="Translated elements positioned"
             value={`${validation.bbox_elements_measured ?? 0}/${validation.translated_text_elements_expected ?? 0}`}
           />
           <MiniStat
@@ -342,6 +801,25 @@ export default function JobResultsPanel({ job }) {
             label="Text elements missing"
             value={validation.translated_text_elements_missing ?? 0}
           />
+          <MiniStat
+            label="OCR unchanged"
+            value={validation.translated_text_elements_not_changed ?? 0}
+          />
+        </div>
+
+        <div className="mt-3 grid gap-3 sm:grid-cols-3">
+          <MiniStat
+            label="Signatures replaced"
+            value={`${reconstruction.signatures_replaced ?? 0}/${analysis.signature_candidates ?? 0}`}
+          />
+          <MiniStat
+            label="Signature review"
+            value={analysis.signature_candidates_uncertain ?? 0}
+          />
+          <MiniStat
+            label="Ambiguous language"
+            value={analysis.ambiguous_language_elements ?? 0}
+          />
         </div>
 
         <div className="mt-3 grid gap-3 sm:grid-cols-3 lg:grid-cols-7">
@@ -354,17 +832,65 @@ export default function JobResultsPanel({ job }) {
           <MiniStat label="Possible clipping" value={validation.text_overflow_elements ?? 0} />
         </div>
 
-        {warnings.length > 0 && (
-          <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
-            <p className="flex items-center gap-2 font-medium"><AlertTriangle size={16} /> Layout / translation warnings</p>
+        {criticalValidationIssues.length > 0 && (
+          <div className="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+            <p className="flex items-center gap-2 font-medium">
+              <AlertTriangle size={16} /> Critical PDF validation errors
+            </p>
             <ul className="mt-1 list-disc space-y-1 pl-5">
-              {warnings.slice(0, 12).map((warning, index) => (
+              {criticalValidationIssues.slice(0, 8).map((issue, index) => (
+                <li key={`${issue.code}-${index}`} className="break-words">
+                  {issue.message}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2 text-xs">
+              Download remains disabled until the PDF passes structural validation.
+            </p>
+          </div>
+        )}
+        {(analysis.signature_candidates_uncertain ?? 0) > 0 && (
+          <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+            <p className="flex items-center gap-2 font-medium">
+              <AlertTriangle size={16} /> Signature review needed
+            </p>
+            <p className="mt-1">
+              {analysis.signature_candidates_uncertain} signature candidate(s)
+              were uncertain and were deliberately left unchanged. Printed names,
+              labels, stamps, and handwritten notes are preserved.
+            </p>
+          </div>
+        )}
+        {(analysis.ambiguous_language_elements ?? 0) > 0 && (
+          <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700">
+            <p className="font-medium">Ambiguous Devanagari content preserved</p>
+            <p className="mt-1">
+              {analysis.ambiguous_language_elements} element(s) could be Nepali,
+              Hindi, Sanskrit, or a name. They were kept in the original script
+              rather than translated without language evidence.
+            </p>
+          </div>
+        )}
+        {translationWarnings.length > 0 && (
+          <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+            <p className="flex items-center gap-2 font-medium">
+              <AlertTriangle size={16} /> Translation warnings
+            </p>
+            <ul className="mt-1 list-disc space-y-1 pl-5">
+              {translationWarnings.slice(0, 12).map((warning, index) => (
                 <li key={index} className="break-words">{warning}</li>
               ))}
             </ul>
-            {warnings.length > 12 && (
-              <p className="mt-2 text-xs">{warnings.length - 12} additional warning(s). Export the layout JSON for the full record.</p>
-            )}
+          </div>
+        )}
+        {layoutWarnings.length > 0 && (
+          <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700">
+            <p className="font-medium">Layout warnings</p>
+            <ul className="mt-1 list-disc space-y-1 pl-5">
+              {layoutWarnings.slice(0, 12).map((warning, index) => (
+                <li key={index} className="break-words">{warning}</li>
+              ))}
+            </ul>
           </div>
         )}
       </div>
@@ -394,7 +920,7 @@ export default function JobResultsPanel({ job }) {
                 <button
                   type="button"
                   onClick={() => { setPreviewSource("translated"); setPreviewError(""); }}
-                  disabled={!job.download_available}
+                  disabled={!translatedPreviewAvailable}
                   className={`rounded-md px-3 py-1.5 text-xs font-medium disabled:cursor-not-allowed disabled:opacity-50 ${previewSource === "translated" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`}
                 >
                   Translated
@@ -451,18 +977,18 @@ export default function JobResultsPanel({ job }) {
             ))}
           </div>
           <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={() => copyText(job.original_text, setCopiedOriginal)} disabled={!hasOriginal} className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50">
+            <button type="button" onClick={() => copyText(displayJob.original_text, setCopiedOriginal)} disabled={!hasOriginal} className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50">
               {copiedOriginal ? <CheckCircle2 size={16} className="text-emerald-600" /> : <Copy size={16} />}
               {copiedOriginal ? "Copied" : "Copy original"}
             </button>
-            <button type="button" onClick={() => downloadText(job.filename, job.original_text, "original")} disabled={!hasOriginal} className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50">
+            <button type="button" onClick={() => downloadText(displayJob.filename, displayJob.original_text, "original")} disabled={!hasOriginal} className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50">
               <Download size={16} /> Original TXT
             </button>
-            <button type="button" onClick={() => copyText(job.translated_text, setCopiedTranslated)} disabled={!hasTranslated} className="inline-flex items-center gap-2 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-2 text-sm font-medium text-indigo-700 hover:bg-indigo-100 disabled:opacity-50">
+            <button type="button" onClick={() => copyText(displayJob.translated_text, setCopiedTranslated)} disabled={!hasTranslated} className="inline-flex items-center gap-2 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-2 text-sm font-medium text-indigo-700 hover:bg-indigo-100 disabled:opacity-50">
               {copiedTranslated ? <CheckCircle2 size={16} className="text-emerald-600" /> : <Copy size={16} />}
               {copiedTranslated ? "Copied" : "Copy translated"}
             </button>
-            <button type="button" onClick={() => downloadText(job.filename, job.translated_text, "translated")} disabled={!hasTranslated} className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50">
+            <button type="button" onClick={() => downloadText(displayJob.filename, displayJob.translated_text, "translated")} disabled={!hasTranslated} className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50">
               <Download size={16} /> Translated TXT
             </button>
           </div>
@@ -473,18 +999,18 @@ export default function JobResultsPanel({ job }) {
         {(view === "both" || view === "stacked" || view === "original") && (
           <TextBlock
             title="Original extracted text"
-            text={job.original_text}
+            text={displayJob.original_text}
             empty={isActive ? "Text appears here as pages are analysed." : "No text was extracted from this PDF."}
           />
         )}
         {(view === "both" || view === "stacked" || view === "translated") && (
           <TextBlock
             title="Translated text"
-            text={job.translated_text}
+            text={displayJob.translated_text}
             empty={
               isActive
                 ? "Translation appears here as elements are processed."
-                : job.error
+                : displayJob.error
                   ? "No translated text was produced. The original text is preserved."
                   : "No translated text is available."
             }
@@ -509,6 +1035,10 @@ export default function JobResultsPanel({ job }) {
                   {page.ocr_used && (
                     <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-1 text-xs font-medium text-amber-700">
                       <ScanLine size={13} /> OCR {formatConfidence(page.ocr_confidence) || ""}
+                      {page.ocr_languages ? ` · ${page.ocr_languages}` : ""}
+                      {page.ocr_detected_language
+                        ? ` · detected ${page.ocr_detected_language}`
+                        : ""}
                     </span>
                   )}
                   <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">
@@ -526,6 +1056,23 @@ export default function JobResultsPanel({ job }) {
                   {page.warnings.map((warning, index) => (
                     <p key={index} className="break-words">{warning}</p>
                   ))}
+                  {page.ocr_used && (
+                    <p className="mt-1">
+                      {page.ocr_low_confidence_words ?? 0} low-confidence word(s)
+                      {page.ocr_effective_dpi
+                        ? ` · ${page.ocr_effective_dpi} effective DPI`
+                        : ""}
+                      {(page.ocr_invalid_bbox_words ?? 0) > 0
+                        ? ` · ${page.ocr_invalid_bbox_words} invalid box(es)`
+                        : ""}
+                      {(page.ocr_clipped_bbox_words ?? 0) > 0
+                        ? ` · ${page.ocr_clipped_bbox_words} clipped box(es)`
+                        : ""}
+                      {page.ocr_preprocessing?.length
+                        ? ` · preprocessing: ${page.ocr_preprocessing.join(", ")}`
+                        : ""}
+                    </p>
+                  )}
                 </div>
               )}
               {view === "both" ? (

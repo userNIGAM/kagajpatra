@@ -13,6 +13,7 @@ from fastapi.responses import Response
 from app.config import get_settings
 from app.schemas.layout_schema import (
     DocumentLayoutSchema,
+    JobTranslationCorrection,
     JobStatusResponse,
     LayoutAnalysisResponse,
 )
@@ -328,6 +329,66 @@ async def get_translation_job_layout(
         sum(len(page.get("elements", [])) for page in payload.get("pages", [])),
     )
     return DocumentLayoutSchema.model_validate(payload)
+
+
+@router.post("/jobs/{job_id}/review", response_model=JobStatusResponse)
+async def review_translation_job(
+    job_id: str = Path(..., pattern=_JOB_ID_PATTERN),
+) -> JobStatusResponse:
+    """Optionally record review and rebuild after user edits."""
+    try:
+        status = await asyncio.to_thread(
+            job_service.get_job_manager().mark_translation_reviewed,
+            job_id,
+        )
+    except job_service.JobError as exc:
+        _raise_http_for_job_error(exc)
+        raise  # pragma: no cover
+    return JobStatusResponse.model_validate(status)
+
+
+@router.post(
+    "/jobs/{job_id}/review/items/{element_id}/accept",
+    response_model=JobStatusResponse,
+)
+async def accept_translation_review_item(
+    job_id: str = Path(..., pattern=_JOB_ID_PATTERN),
+    element_id: str = Path(..., min_length=1, max_length=80),
+) -> JobStatusResponse:
+    """Mark one unchanged machine translation as accepted."""
+    try:
+        status = await asyncio.to_thread(
+            job_service.get_job_manager().update_translation_review_item,
+            job_id,
+            element_id,
+        )
+    except job_service.JobError as exc:
+        _raise_http_for_job_error(exc)
+        raise  # pragma: no cover
+    return JobStatusResponse.model_validate(status)
+
+
+@router.put(
+    "/jobs/{job_id}/review/items/{element_id}",
+    response_model=JobStatusResponse,
+)
+async def correct_translation_review_item(
+    correction: JobTranslationCorrection,
+    job_id: str = Path(..., pattern=_JOB_ID_PATTERN),
+    element_id: str = Path(..., min_length=1, max_length=80),
+) -> JobStatusResponse:
+    """Save a human correction and rebuild/revalidate the PDF."""
+    try:
+        status = await asyncio.to_thread(
+            job_service.get_job_manager().update_translation_review_item,
+            job_id,
+            element_id,
+            translated_text=correction.translated_text,
+        )
+    except job_service.JobError as exc:
+        _raise_http_for_job_error(exc)
+        raise  # pragma: no cover
+    return JobStatusResponse.model_validate(status)
 
 
 @router.get("/jobs/{job_id}/preview")
